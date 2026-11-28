@@ -34,6 +34,7 @@ const portion = {
   ISA: { testament: 'ot', chapters: 66 },
   JER: { testament: 'ot', chapters: 52 },
   LAM: { testament: 'ot', chapters: 5 },
+  EZK: { testament: 'ot', chapters: 48 },
   MAT: { testament: 'nt', chapters: 28 },
   MRK: { testament: 'nt', chapters: 16 },
   LUK: { testament: 'nt', chapters: 24 },
