@@ -89,3 +89,26 @@ test('public navigation omits the editorial workbench and acquisition notes', as
     await expect(page.getByText('Coverage and editorial workbench', { exact: true })).toHaveCount(0);
   }
 });
+
+test('retry keeps the same mode and revisiting a translated passage uses its result', async ({ page }) => {
+  let attempts = 0;
+  await page.route('**/api/reader-translation', async route => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { available: true } });
+    const { tone, verse } = route.request().postDataJSON();
+    if (++attempts === 1) return route.fulfill({ status: 429 });
+    return route.fulfill({ json: [{ number: verse, text: `Translation ${tone} ${verse}` }] });
+  });
+  await page.goto('#/read/GEN/1?verse=1&edition=eng-web');
+  const language = page.getByRole('combobox', { name: 'Reading language' });
+  await language.selectOption('gen-z');
+  await page.getByRole('button', { name: 'Retry translation' }).click();
+  await expect(page.getByText('Translation gen-z 1')).toBeVisible();
+  await page.getByRole('button', { name: 'Select verse 2', exact: true }).click();
+  await expect(page.getByText('Translation gen-z 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Select verse 1', exact: true }).click();
+  await expect(page.getByText('Translation gen-z 1')).toBeVisible();
+  expect(attempts).toBe(3);
+  await expect(language).toHaveValue('gen-z');
+  await expect(page.getByText('Source annotation coverage', { exact: false })).toHaveCount(0);
+  await expect(page.getByText('Context coverage:', { exact: false })).toHaveCount(0);
+});

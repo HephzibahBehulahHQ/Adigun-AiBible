@@ -98,7 +98,7 @@ export default function GreekStudyWorkspace({ locale = 'en' }: { locale?: Locale
   const title = locale === 'de' ? 'Griechische Quellentexte' : locale === 'yo' ? 'Ìkẹ́kọ̀ọ́ orísun Gíríìkì' : 'Greek source study';
 
   return <div className="page tool-page greek-workspace" lang="en">
-    <header className="panel"><p className="eyebrow">MorphGNT · SBL Greek New Testament</p><h1 lang={locale === 'pcm' ? 'en' : locale}>{title}</h1>
+    <header className="panel"><h1 lang={locale === 'pcm' ? 'en' : locale}>{title}</h1>
       <p>Read the exact supplied Greek tokens, punctuation, lemma fields and parsing annotations in 27 source books.</p>
       <p className="muted">This workspace has its own source selection. Your Bible path, edition and full selected range stay separate. No source token is automatically aligned with a translated word. Source descriptions and technical controls currently remain in English.</p>
     </header>
