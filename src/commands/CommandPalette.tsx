@@ -85,7 +85,7 @@ export default function CommandPalette({ commands, onClose }: {
           <button type="button" data-command-id={command.id} disabled={command.disabled}
             onClick={() => run(command)}>
             <span className="command-label">{command.label}</span>
-            {command.description && <span className="command-description">{command.description}</span>}
+
             {command.disabled && <span className="command-unavailable">Currently unavailable</span>}
           </button>
         </li>)}
