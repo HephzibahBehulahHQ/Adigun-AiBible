@@ -4,7 +4,7 @@
   "editions": [
     {
       "editionId": "adigun-edition",
-      "sourceSha256": "35f529465cfe951f4577e3f98d721c3d498f8026c317ea8718c331e69b06519e",
+      "sourceSha256": "da92beab6db439f2a135b0eabc0ee71ca0d735c88a55dd48ad3a9f46ee43aea5",
       "status": "publisher-metadata",
       "marker": "none",
       "offsetUnit": "not-applicable",
@@ -211,6 +211,12 @@
         },
         {
           "bookId": "NAM",
+          "spans": 0,
+          "verses": 0,
+          "rejectedMetadata": 0
+        },
+        {
+          "bookId": "HAB",
           "spans": 0,
           "verses": 0,
           "rejectedMetadata": 0
