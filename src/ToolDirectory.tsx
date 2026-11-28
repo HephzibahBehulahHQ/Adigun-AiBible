@@ -12,7 +12,6 @@ const tools = [
   { view: 'interpretation', icon: NotebookPen, title: 'Blind interpretation workspace', description: 'Compare two historical readings, save your own reasoning, then reveal the sources and revisit your judgment.' },
   { view: 'nearby', icon: HeartHandshake, title: 'Nearby study room', description: 'Try a local host-and-guest connection with manual pairing, explicit approval and permitted passage sharing.' },
   { view: 'speakers', icon: BookMarked, title: 'Speaker Explorer', description: 'Find sayings in the selected edition.' },
-  { view: 'editorial-workbench', icon: NotebookPen, title: 'Coverage and editorial workbench', description: 'Inspect actual source coverage and prepare private comparison or paraphrase drafts for independent review.' },
   { view: 'widget', icon: BookMarked, title: 'Lock-screen verse card', description: 'Create a verse image for your lock screen.' },
   { view: 'ministry', icon: NotebookPen, title: 'Teaching workspace', description: 'Prepare private outlines, source quotations, series and participant handouts on this device.' },
   { view: 'law-diary', icon: ScrollText, title: 'Law Diary', description: 'Explore source-led timelines, social laws, money, sermons, evangelism, apostles, and Second Coming texts.' },
