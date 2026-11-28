@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "EZK",
+  "bookName": "Ezekiel",
+  "chapterNumber": 41,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:EZK:41:1",
+      "text": "He brought me into the main hall and measured its posts. Each was six cubits wide, the width of the tent."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:EZK:41:2",
+      "text": "The entrance was ten cubits wide, with five cubits on either side. He measured the hall at forty cubits long and twenty cubits wide."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:EZK:41:3",
+      "text": "Then he went farther inside and measured the entrance posts at two cubits each, the entrance at six cubits, and the width of the entrance at seven cubits."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:EZK:41:4",
+      "text": "He measured the room beyond the main hall at twenty cubits long and twenty wide. He told me, “This is the Most Holy Place.”"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:EZK:41:5",
+      "text": "Then he measured the temple wall at six cubits thick and the side rooms at four cubits wide all around the temple."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:EZK:41:6",
+      "text": "The side rooms were stacked in three stories, thirty rooms on each level. They rested on the surrounding wall built for them without cutting into the temple wall itself."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:EZK:41:7",
+      "text": "The higher side rooms were wider because the walls narrowed as they rose. So the structure widened upward, and you went from the lowest story through the middle to the highest."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:EZK:41:8",
+      "text": "I saw that the temple stood on a raised base all around. The side rooms rested on foundations a full reed high, six long cubits."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:EZK:41:9",
+      "text": "The outside wall of the side rooms was five cubits thick. The remaining space lay beside the temple's side rooms."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:EZK:41:10",
+      "text": "Between the rooms was a space twenty cubits wide around the temple on every side."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:EZK:41:11",
+      "text": "The side rooms opened onto the space left clear, with one door facing north and another facing south. The open space was five cubits wide all around."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:EZK:41:12",
+      "text": "The building facing the separate area on the west was seventy cubits wide and ninety cubits long. Its wall was five cubits thick all around."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:EZK:41:13",
+      "text": "He measured the temple at a hundred cubits long, and the separate area and building with its walls at a hundred cubits long."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:EZK:41:14",
+      "text": "The front of the temple and the separate area on the east measured a hundred cubits across."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:EZK:41:15",
+      "text": "He measured the building behind the separate area, including the galleries on both sides. It measured a hundred cubits from the inner temple and the porches of the court."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:EZK:41:16",
+      "text": "The thresholds, closed windows, and galleries on all three levels opposite the threshold had wood ceilings all around. The woodwork reached from the ground to the windows, which were covered,"
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:EZK:41:17",
+      "text": "and up above the doorway, into the inner temple and outside, along all the walls inside and out, according to their measurements."
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:EZK:41:18",
+      "text": "Cherubim and palm trees decorated it. A palm tree stood between each pair of cherubim, and each cherub had two faces."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:EZK:41:19",
+      "text": "A human face looked toward the palm tree on one side, and the face of a young lion looked toward the palm tree on the other. The design went all the way around the temple."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:EZK:41:20",
+      "text": "Cherubim and palm trees covered the temple wall from the ground to above the doorway."
+    },
+    {
+      "number": 21,
+      "sourceRef": "eng-web:EZK:41:21",
+      "text": "The doorposts of the main hall were square. The front of the main hall looked like the front of the temple."
+    },
+    {
+      "number": 22,
+      "sourceRef": "eng-web:EZK:41:22",
+      "text": "The wooden altar stood three cubits high and two cubits long. Its corners, base, and sides were all wood. He told me, “This is the table that stands before the LORD.”"
+    },
+    {
+      "number": 23,
+      "sourceRef": "eng-web:EZK:41:23",
+      "text": "There were two doors, one for the temple and one for the sanctuary."
+    },
+    {
+      "number": 24,
+      "sourceRef": "eng-web:EZK:41:24",
+      "text": "Each door had two swinging panels, two on one door and two on the other."
+    },
+    {
+      "number": 25,
+      "sourceRef": "eng-web:EZK:41:25",
+      "text": "The doors of the main hall had cherubim and palm trees like those on the walls. A wooden threshold stood in front of the porch outside."
+    },
+    {
+      "number": 26,
+      "sourceRef": "eng-web:EZK:41:26",
+      "text": "There were closed windows and palm trees on both sides of the porch. The temple's side rooms and thresholds were arranged this way."
+    }
+  ]
+}
