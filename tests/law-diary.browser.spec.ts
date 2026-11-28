@@ -15,7 +15,7 @@ test('Law Diary opens exact source quotes, surrounding context and the selected 
   await justice.locator('.ld-source > summary').filter({ hasText: 'Quran 4:135' }).click();
   await expect(justice.locator('.ld-source-text').last()).toContainText(expectedQuran);
   await expect(justice.getByText('Relationship: unreviewed.', { exact: true })).toBeVisible();
-  await expect(justice.locator('.ld-trust')).toContainText('editor-assigned');
+  await expect(justice.locator('.ld-trust')).toHaveCount(0);
   await justice.locator('.ld-context > summary').first().click();
   await expect(justice.locator('.ld-context[open]')).toContainText('20:14');
   await justice.getByRole('button', { name: 'Open Exodus 20:16 in reader', exact: true }).click();

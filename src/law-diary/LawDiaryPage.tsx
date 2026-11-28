@@ -12,10 +12,6 @@ import './law-diary.css';
 const sectionIcons = { timeline: Hourglass, social: Scale, money: Coins, sermons: MessageSquareText, evangelism: Globe2, apostles: Users, 'second-coming': BookOpen };
 const sourceTypes = { bible: 'Biblical text', quran: 'Quran text', church_tradition: 'Later church tradition · not recorded in the Bible', rabbinic: 'Rabbinic source · distinct from biblical text', hadith: 'Hadith tradition · not Quranic text', scholarship: 'Named scholarly source', fiqh: 'Fiqh · human juristic interpretation' };
 
-function TrustBadge() {
-  return <p className="ld-trust">AI-assisted, human review status: pending · Comparison relationships are editor-assigned · This app does not proselytize or call for conversion.</p>;
-}
-
 function Quotation({ citation, editionId, onOpenReference }: { citation: BibleCitation | QuranCitation; editionId: string; onOpenReference: (ref: Reference) => void }) {
   const key = `${citation.type}:${sourceLabel(citation)}:${citation.type === 'bible' ? editionId : 'eng-clearquran'}`;
   const [state, setState] = useState<{ key: string; excerpt?: LawExcerpt; error?: string }>();
@@ -77,7 +73,6 @@ function EntryCard({ entry, editionId, locale, onOpenReference }: { entry: LawEn
     <TorahCategories entry={entry} editionId={editionId} onOpenReference={onOpenReference}/>
     {other.length > 0 && <section className="ld-later-sources" aria-label={`Separate source traditions for ${entry.title}`}><h4>{other.every(source => source.type === 'hadith') ? 'Hadith tradition (not Quranic text)' : 'Separately identified sources'}</h4>{other.map(source => <Source key={sourceLabel(source)} source={source} editionId={editionId} onOpenReference={onOpenReference}/>)}</section>}
     {entry.researchGap && <p className="ld-gap"><strong>Research still needed:</strong> {entry.researchGap}</p>}
-    <TrustBadge/>
   </article>;
 }
 
