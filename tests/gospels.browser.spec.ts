@@ -15,7 +15,7 @@ const rows = (card: Locator) => card.locator(':scope > .gospel-source > p');
 async function exactPassage(page: Page, book: Gospel, edition: string, chapter: number, start: number, end: number) {
   const card = pane(page, book), expected = sourceBook(edition, book).chapters.find(row => row.number === chapter)!.verses.filter(verse => verse.number >= start && verse.number <= end);
   await expect(card.locator('.gospel-reference')).toHaveText(`${gospelNames[book]} ${chapter}:${start}${end === start ? '' : `–${end}`} · ${edition}`);
-  await expect(card.locator('.gospel-edition')).toHaveText(`${manifest(edition).edition.name} · ${manifest(edition).edition.language} · exact source wording`);
+  await expect(card.locator('.gospel-edition')).toHaveText(`${manifest(edition).edition.name}`);
   await expect(rows(card)).toHaveCount(expected.length);
   expect(await rows(card).locator('span').allTextContents()).toEqual(expected.map(verse => verse.text));
   expect(await rows(card).evaluateAll(elements => elements.map(element => Number(element.getAttribute('data-verse'))))).toEqual(expected.map(verse => verse.number));

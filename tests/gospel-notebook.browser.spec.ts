@@ -20,7 +20,7 @@ const bookData = (edition: string, book: Gospel): Book => JSON.parse(readFileSyn
 async function exactPassage(page: Page, book: Gospel, edition: string, chapter: number, first: number, last: number) {
   const card = pane(page, book), expected = bookData(edition, book).chapters.find(value => value.number === chapter)!.verses.filter(verse => verse.number >= first && verse.number <= last);
   await expect(card.locator('.gospel-reference')).toHaveText(`${names[book]} ${chapter}:${first}${first === last ? '' : `–${last}`} · ${edition}`);
-  await expect(card.locator('.gospel-edition')).toHaveText(`${manifest(edition).edition.name} · ${manifest(edition).edition.language} · exact source wording`);
+  await expect(card.locator('.gospel-edition')).toHaveText(`${manifest(edition).edition.name}`);
   await expect.poll(() => sourceRows(card).locator('span').allTextContents()).toEqual(expected.map(value => value.text));
   expect(await sourceRows(card).evaluateAll(elements => elements.map(element => Number(element.getAttribute('data-verse'))))).toEqual(expected.map(value => value.number));
 }

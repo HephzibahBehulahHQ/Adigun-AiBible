@@ -73,7 +73,7 @@ function GospelPaneCard({ selection, pane, editions, savedPassages, disabled, on
     </form>}
     <p className="gospel-reference">{referenceLabel(reference)} · {reference.editionId}</p>
     {error ? <div className="gospel-error"><p role="alert">{error} No other edition or range has been substituted.</p><button className="secondary" onClick={() => { setResult(undefined); setAttempt(value => value + 1); }}>Retry Gospel passage</button></div> : !excerpt ? <p role="status">Opening this exact Gospel passage…</p> : <>
-      <p className="source-label gospel-edition">{excerpt.edition.name} · {excerpt.edition.language} · exact source wording</p>
+      <p className="source-label gospel-edition">{excerpt.edition.name}</p>
       {excerpt.gaps.length > 0 && <div className="availability-note" role="status"><p>Source numbering and gaps are preserved.</p><ul>{excerpt.gaps.map(gap => <li key={gap.number}>{reference.chapter}:{gap.number} — {gap.reason === 'absent' ? 'No verse record in this edition.' : 'The numbered source record has no wording.'}</li>)}</ul></div>}
       <div className="gospel-source" lang={excerpt.edition.language} dir={sourceDirection(excerpt.edition.language)} style={{ fontFamily: sourceFont(excerpt.edition.language) }}>
         {excerpt.verses.map(verse => <p key={verse.number} data-verse={verse.number}><sup>{reference.chapter}:{verse.number}</sup> <span>{verse.text}</span></p>)}
