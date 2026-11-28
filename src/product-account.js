@@ -19,20 +19,14 @@ const errors = {
   "wait-and-retry": "Too many requests. Wait a minute and try again.",
 };
 
-export function mountProductAccount() {
+export function mountProductAccount({ gateWorkspace }) {
   const workspace = document.querySelector("#root");
-  const accountButton = document.createElement("button");
-  accountButton.type = "button";
-  accountButton.className = "aibible-account-launch";
-  accountButton.textContent = "Account";
-  document.body.append(accountButton);
 
   const dialog = document.createElement("dialog");
   dialog.className = "product-account";
   dialog.setAttribute("aria-labelledby", "product-account-title");
   dialog.innerHTML = `
     <h2 id="product-account-title">AdigunAiBible account</h2>
-    <p>Use your own AiBible account, or try the tools for four minutes.</p>
     <form>
       <div data-credentials>
         <label>Action <select name="mode">
@@ -52,7 +46,7 @@ export function mountProductAccount() {
     <p role="status"></p>
     <div class="product-account-actions">
       <button type="button" data-guest>Start four-minute trial</button>
-      <button type="button" data-close hidden>Back to tools</button>
+      <button type="button" data-close>Close</button>
       <button type="button" data-signout hidden>Sign out</button>
     </div>`;
   document.body.append(dialog);
@@ -94,24 +88,27 @@ export function mountProductAccount() {
     if (!dialog.open) dialog.showModal();
   }
 
-  function updateAccess(result) {
+  function updateAccess(result, dismiss = true) {
     clearTimeout(timer);
     signedIn = result.step === "signed-in";
     if (typeof result.trialAvailable === "boolean") trialAvailable = result.trialAvailable;
     const remaining = Number(result.remainingMs) || 0;
-    workspace.inert = !signedIn && remaining <= 0;
+    workspace.inert = gateWorkspace && !signedIn && remaining <= 0;
     if (workspace.inert) {
       showAccount();
       return;
     }
-    if (dialog.open) dialog.close();
-    if (remaining > 0) {
+    if (dialog.open) {
+      if (dismiss) dialog.close();
+      else showAccount();
+    }
+    if (remaining > 0 && (signedIn || gateWorkspace)) {
       if (!signedIn) trialAvailable = false;
       timer = setTimeout(() => {
         message.textContent = signedIn
           ? "Your session ended. Sign in to continue."
           : "Your guest trial ended. Sign in to continue.";
-        updateAccess({ step: "guest", remainingMs: 0 });
+        updateAccess({ step: "guest", remainingMs: 0 }, false);
       }, remaining);
     }
   }
@@ -127,11 +124,21 @@ export function mountProductAccount() {
     }
   }
 
-  workspace.inert = true;
+  workspace.inert = gateWorkspace;
   mode.addEventListener("change", () => {
     password.autocomplete = mode.value === "sign-in" ? "current-password" : "new-password";
   });
-  accountButton.addEventListener("click", showAccount);
+  function refreshAccess() {
+    return accountRequest({ step: "guest" }).then(result => updateAccess(result, false), () => {
+      message.textContent = "Account service unavailable. Try again.";
+      if (gateWorkspace) showAccount();
+    });
+  }
+  document.addEventListener("aibible:open-account", () => {
+    message.textContent = "";
+    showAccount();
+    if (!verifying) void refreshAccess();
+  });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
@@ -174,8 +181,5 @@ export function mountProductAccount() {
       }
     });
   });
-  void accountRequest({ step: "guest" }).then(updateAccess, () => {
-    message.textContent = "Account service unavailable. Try again.";
-    showAccount();
-  });
+  if (gateWorkspace) void refreshAccess();
 }

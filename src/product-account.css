@@ -15,4 +15,3 @@
 .product-account input, .product-account select { width: 100%; }
 .product-account button { margin: .25rem .25rem .25rem 0; }
 .product-account [role="status"] { min-height: 1.5em; }
-.aibible-account-launch { position: fixed; inset: auto 1rem 1rem auto; z-index: 20; padding: .65rem 1rem; background: #13283a; color: #e9f4fb; border: 1px solid #55cade; border-radius: .5rem; }
