@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JON",
+  "bookName": "Jonah",
+  "chapterNumber": 4,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JON:4:1",
+      "text": "Jonah was deeply upset by this and became angry."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JON:4:2",
+      "text": "He prayed to the LORD, \"Please, LORD, isn't this what I said while I was still at home? That's why I hurried to flee to Tarshish. I knew you were a gracious and merciful God, slow to anger, full of faithful love, and willing to relent from bringing disaster."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JON:4:3",
+      "text": "Now, LORD, please take my life. I'd rather die than live.\""
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JON:4:4",
+      "text": "The LORD asked, \"Is it right for you to be angry?\""
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JON:4:5",
+      "text": "Jonah went out and sat east of the city. He built himself a shelter and sat in its shade to see what would happen to the city."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JON:4:6",
+      "text": "The LORD God provided a vine and made it grow over Jonah to shade his head and relieve his discomfort. Jonah was overjoyed about the vine."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JON:4:7",
+      "text": "But at dawn the next day, God provided a worm that chewed through the vine, and it withered."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JON:4:8",
+      "text": "When the sun rose, God sent a hot east wind. The sun beat down on Jonah's head until he felt faint and asked to die. \"I'd rather die than live,\" he said."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JON:4:9",
+      "text": "God asked Jonah, \"Is it right for you to be angry about the vine?\" Jonah answered, \"I have every right to be angry, even to the point of death.\""
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JON:4:10",
+      "text": "The LORD said, \"You cared about the vine, though you didn't work for it or make it grow. It sprang up in a night and died in a night."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:JON:4:11",
+      "text": "Shouldn't I care about Nineveh, that great city, with more than a hundred twenty thousand people who can't tell their right hand from their left, and many animals besides?\""
+    }
+  ]
+}

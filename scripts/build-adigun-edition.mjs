@@ -40,6 +40,7 @@ const portion = {
   JOL: { testament: 'ot', chapters: 3 },
   AMO: { testament: 'ot', chapters: 9 },
   OBA: { testament: 'ot', chapters: 1 },
+  JON: { testament: 'ot', chapters: 4 },
   MAT: { testament: 'nt', chapters: 28 },
   MRK: { testament: 'nt', chapters: 16 },
   LUK: { testament: 'nt', chapters: 24 },

@@ -38,6 +38,7 @@ const expectedBooks = [
   { id: 'JOL', testament: 'ot', chapters: [1, 2, 3] },
   { id: 'AMO', testament: 'ot', chapters: Array.from({ length: 9 }, (_, index) => index + 1) },
   { id: 'OBA', testament: 'ot', chapters: [1] },
+  { id: 'JON', testament: 'ot', chapters: [1, 2, 3, 4] },
   ...sourceManifest.books.slice(39).map(book => ({
     id: book.id, testament: 'nt', chapters: Array.from({ length: book.chapters }, (_, index) => index + 1),
   })),
@@ -48,10 +49,10 @@ test('reader edition contains only complete, source-aligned Adigun chapters in c
   assert.equal(manifest.edition.scope, 'portion');
   assert.equal(manifest.edition.revision, expectedBooks.map(({ id, chapters }) =>
     sourceManifest.books.find(book => book.id === id).name+' 1–'+chapters.length).join('; '));
-  assert.equal(manifest.edition.canonProfile.oldTestamentBookCount, 31);
+  assert.equal(manifest.edition.canonProfile.oldTestamentBookCount, 32);
   assert.equal(manifest.sourceManifestSha256, sourceManifest.edition.sha256);
   assert.deepEqual(manifest.books.map(row => row.id), expectedBooks.map(book => book.id));
-  assert.deepEqual(manifest.totals, { books: 58, chapters: 1149, verses: 30490 });
+  assert.deepEqual(manifest.totals, { books: 59, chapters: 1153, verses: 30538 });
   const installedBooks = [];
   for (const expected of expectedBooks) {
     const source = sourceManifest.books.find(row => row.id === expected.id);

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JON",
+  "bookName": "Jonah",
+  "chapterNumber": 1,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JON:1:1",
+      "text": "The word of the LORD came to Jonah son of Amittai."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JON:1:2",
+      "text": "\"Get up and go to Nineveh, that great city. Speak out against it, because its wickedness has come before me.\""
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JON:1:3",
+      "text": "Instead Jonah set out for Tarshish to flee from the LORD's presence. He went down to Joppa and found a ship bound for Tarshish. He paid the fare and went aboard to sail with them, away from the LORD's presence."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JON:1:4",
+      "text": "But the LORD sent a powerful wind over the sea. The storm was so fierce that the ship was about to break apart."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JON:1:5",
+      "text": "The sailors were terrified, and each cried out to his own god. They threw the cargo into the sea to lighten the ship. Jonah had gone below deck, where he lay fast asleep."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JON:1:6",
+      "text": "The captain went down to him and said, \"How can you sleep? Get up and call on your God! Maybe your God will take notice of us so we don't die.\""
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JON:1:7",
+      "text": "The sailors said to each other, \"Come on, let's cast lots to find out who's responsible for this disaster.\" So they cast lots, and the lot fell on Jonah."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JON:1:8",
+      "text": "They asked him, \"Please tell us who brought this disaster on us. What do you do? Where do you come from? What's your country? Who are your people?\""
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JON:1:9",
+      "text": "Jonah answered, \"I'm a Hebrew. I fear the LORD, the God of heaven, who made the sea and the dry land.\""
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JON:1:10",
+      "text": "The men were terrified and asked him, \"What have you done?\" They knew he was fleeing from the LORD's presence because he had told them."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:JON:1:11",
+      "text": "They asked, \"What should we do to you to make the sea calm down for us?\" The sea was getting rougher by the minute."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:JON:1:12",
+      "text": "He answered, \"Pick me up and throw me into the sea. Then it will calm down for you. I know this great storm has come on you because of me.\""
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:JON:1:13",
+      "text": "The men rowed hard to get back to land anyway, but they couldn't. The sea only grew rougher against them."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:JON:1:14",
+      "text": "So they cried out to the LORD, \"Please, LORD, don't let us die for taking this man's life. Don't hold us guilty of shedding innocent blood. You, LORD, have done as you pleased.\""
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:JON:1:15",
+      "text": "They picked up Jonah and threw him into the sea, and the raging sea grew calm."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:JON:1:16",
+      "text": "The men were filled with fear of the LORD. They offered him a sacrifice and made vows."
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:JON:1:17",
+      "text": "The LORD provided a huge fish to swallow Jonah, and Jonah was in the fish's belly for three days and three nights."
+    }
+  ]
+}
