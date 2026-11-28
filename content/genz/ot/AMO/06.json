@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "AMO",
+  "bookName": "Amos",
+  "chapterNumber": 6,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:AMO:6:1",
+      "text": "Woe to you who live at ease in Zion and feel secure on the mountain of Samaria! You are the prominent men of the leading nation, the ones the people of Israel come to."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:AMO:6:2",
+      "text": "Go to Calneh and see. From there go to great Hamath, then go down to Gath of the Philistines. Are they better than these kingdoms? Is their territory larger than yours?"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:AMO:6:3",
+      "text": "Woe to you who push the day of disaster far away while bringing the rule of violence near!"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:AMO:6:4",
+      "text": "You lie on ivory beds and stretch out on your couches. You eat lambs from the flock and calves from the stall."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:AMO:6:5",
+      "text": "You strum the harp and invent musical instruments for yourselves, like David."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:AMO:6:6",
+      "text": "You drink wine by the bowl and anoint yourselves with the finest oils, but you don't grieve over Joseph's suffering."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:AMO:6:7",
+      "text": "So you will be among the first to go into captivity. Your feasting and lounging will end."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:AMO:6:8",
+      "text": "The Lord GOD has sworn by himself. The LORD, the God of Armies, says, \"I loathe Jacob's pride and detest his fortresses. I will hand over the city and everything in it."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:AMO:6:9",
+      "text": "If ten people remain in one house, they will all die."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:AMO:6:10",
+      "text": "When a relative who is to burn the bodies comes to carry them out of the house, he will ask someone in the farthest part of the house, 'Is anyone else with you?' When the person answers, 'No,' he will say, 'Hush! We must not mention the LORD's name.'"
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:AMO:6:11",
+      "text": "Look, the LORD gives the command, and the large house will be smashed to pieces and the small house to bits."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:AMO:6:12",
+      "text": "Do horses run on rocky cliffs? Does anyone plow there with oxen? Yet you have turned justice into poison and the fruit of righteousness into bitterness."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:AMO:6:13",
+      "text": "You celebrate something that amounts to nothing and say, 'Didn't we win these horns by our own strength?'"
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:AMO:6:14",
+      "text": "Look, house of Israel, I will raise up a nation against you,\" says the LORD, the God of Armies. \"They will oppress you from the entrance of Hamath to the brook of the Arabah.\""
+    }
+  ]
+}
