@@ -1,1 +1,1 @@
-export function mountProductAccount(): void;
+export function mountProductAccount(options: { gateWorkspace: boolean }): void;
