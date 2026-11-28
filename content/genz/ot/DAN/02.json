@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "DAN",
+  "bookName": "Daniel",
+  "chapterNumber": 2,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:DAN:2:1",
+      "text": "In the second year of his reign, Nebuchadnezzar had dreams that troubled him so much he couldn't sleep."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:DAN:2:2",
+      "text": "He summoned the magicians, enchanters, sorcerers, and Chaldeans to tell him his dreams. They came and stood before him."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:DAN:2:3",
+      "text": "The king said, \"I had a dream, and I'm deeply troubled. I need to know what it was.\""
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:DAN:2:4",
+      "text": "The Chaldeans answered the king in Aramaic, \"May the king live forever! Tell us your dream, and we'll explain it.\""
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:DAN:2:5",
+      "text": "The king replied, \"The dream is gone from me. If you can't tell me both the dream and what it means, you'll be cut to pieces and your houses turned into dung heaps."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:DAN:2:6",
+      "text": "But if you tell me the dream and explain it, I'll give you gifts, rewards, and great honor. So tell me what I dreamed and what it means.\""
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:DAN:2:7",
+      "text": "They answered again, \"Let the king tell us the dream, and we'll explain it.\""
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:DAN:2:8",
+      "text": "The king replied, \"I know you're buying time because you can see the dream is gone from me."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:DAN:2:9",
+      "text": "If you don't tell me the dream, the same sentence applies to all of you. You've agreed to feed me lies until things change. Tell me the dream, and then I'll know you can explain it.\""
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:DAN:2:10",
+      "text": "The Chaldeans answered, \"No one on earth can do what the king asks. No king, lord, or ruler has ever asked this of a magician, enchanter, or Chaldean."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:DAN:2:11",
+      "text": "What the king asks is extraordinary. Only the gods could tell him, and they don't live among mortals.\""
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:DAN:2:12",
+      "text": "This made the king furious, and he ordered all the wise men of Babylon put to death."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:DAN:2:13",
+      "text": "The order went out to kill the wise men, and men went looking for Daniel and his companions to kill them too."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:DAN:2:14",
+      "text": "Daniel answered with tact and good judgment when Arioch, the captain of the royal guard, went out to kill Babylon's wise men."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:DAN:2:15",
+      "text": "He asked Arioch, \"Why did the king issue such an urgent order?\" So Arioch told Daniel what had happened."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:DAN:2:16",
+      "text": "Daniel went to the king and asked him to set a time for Daniel to explain the dream."
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:DAN:2:17",
+      "text": "Then Daniel went home and told his companions Hananiah, Mishael, and Azariah what had happened."
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:DAN:2:18",
+      "text": "He asked them to plead with the God of heaven for mercy about this mystery, so that they wouldn't die with the rest of Babylon's wise men."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:DAN:2:19",
+      "text": "That night the mystery was revealed to Daniel in a vision, and he blessed the God of heaven."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:DAN:2:20",
+      "text": "Daniel said, \"May God's name be blessed forever and ever, because wisdom and power belong to him."
+    },
+    {
+      "number": 21,
+      "sourceRef": "eng-web:DAN:2:21",
+      "text": "He changes times and seasons. He removes kings and raises up kings. He gives wisdom to the wise and knowledge to those who understand."
+    },
+    {
+      "number": 22,
+      "sourceRef": "eng-web:DAN:2:22",
+      "text": "He reveals deep and hidden things. He knows what lies in the dark, and light lives with him."
+    },
+    {
+      "number": 23,
+      "sourceRef": "eng-web:DAN:2:23",
+      "text": "I thank and praise you, God of my ancestors. You gave me wisdom and strength and showed me what we asked you to reveal. You made the king's matter known to us.\""
+    },
+    {
+      "number": 24,
+      "sourceRef": "eng-web:DAN:2:24",
+      "text": "Daniel went to Arioch, whom the king had ordered to kill Babylon's wise men. He said, \"Spare the wise men of Babylon. Take me to the king, and I'll explain the dream to him.\""
+    },
+    {
+      "number": 25,
+      "sourceRef": "eng-web:DAN:2:25",
+      "text": "Arioch hurried Daniel in before the king and said, \"I've found a man among the exiles from Judah who can explain the dream to the king.\""
+    },
+    {
+      "number": 26,
+      "sourceRef": "eng-web:DAN:2:26",
+      "text": "The king asked Daniel, also called Belteshazzar, \"Can you tell me the dream I saw and what it means?\""
+    },
+    {
+      "number": 27,
+      "sourceRef": "eng-web:DAN:2:27",
+      "text": "Daniel answered, \"No wise man, enchanter, magician, or fortune-teller can reveal the mystery the king has asked about."
+    },
+    {
+      "number": 28,
+      "sourceRef": "eng-web:DAN:2:28",
+      "text": "But there is a God in heaven who reveals mysteries. He has shown King Nebuchadnezzar what will happen in the days to come. This was your dream and what you saw as you lay in bed."
+    },
+    {
+      "number": 29,
+      "sourceRef": "eng-web:DAN:2:29",
+      "text": "As you lay there, Your Majesty, you thought about what would happen in the future. The one who reveals mysteries showed you what will happen."
+    },
+    {
+      "number": 30,
+      "sourceRef": "eng-web:DAN:2:30",
+      "text": "This mystery was revealed to me so that the king could learn what the dream means and understand the thoughts in his heart. It wasn't because I have more wisdom than anyone else alive."
+    },
+    {
+      "number": 31,
+      "sourceRef": "eng-web:DAN:2:31",
+      "text": "Your Majesty, there before you stood a huge statue, dazzlingly bright and terrifying to look at."
+    },
+    {
+      "number": 32,
+      "sourceRef": "eng-web:DAN:2:32",
+      "text": "Its head was made of pure gold, its chest and arms of silver, and its belly and thighs of bronze."
+    },
+    {
+      "number": 33,
+      "sourceRef": "eng-web:DAN:2:33",
+      "text": "Its legs were iron, and its feet were partly iron and partly clay."
+    },
+    {
+      "number": 34,
+      "sourceRef": "eng-web:DAN:2:34",
+      "text": "As you watched, a stone was cut out without human hands. It struck the statue on its iron-and-clay feet and smashed them."
+    },
+    {
+      "number": 35,
+      "sourceRef": "eng-web:DAN:2:35",
+      "text": "Then the iron, clay, bronze, silver, and gold were all crushed together. They became like chaff on a summer threshing floor. The wind swept them away without a trace. But the stone that struck the statue became a great mountain and filled the whole earth."
+    },
+    {
+      "number": 36,
+      "sourceRef": "eng-web:DAN:2:36",
+      "text": "That was the dream. Now we'll explain it to the king."
+    },
+    {
+      "number": 37,
+      "sourceRef": "eng-web:DAN:2:37",
+      "text": "Your Majesty, you are the king of kings. The God of heaven has given you the kingdom, power, strength, and glory."
+    },
+    {
+      "number": 38,
+      "sourceRef": "eng-web:DAN:2:38",
+      "text": "Wherever people live, he has put the wild animals and birds under your authority and made you ruler over them all. You are the head of gold."
+    },
+    {
+      "number": 39,
+      "sourceRef": "eng-web:DAN:2:39",
+      "text": "After you, a kingdom less powerful than yours will rise. Then a third kingdom, represented by bronze, will rule over the whole earth."
+    },
+    {
+      "number": 40,
+      "sourceRef": "eng-web:DAN:2:40",
+      "text": "The fourth kingdom will be strong as iron. Iron breaks and crushes everything, and that kingdom will smash and crush like iron."
+    },
+    {
+      "number": 41,
+      "sourceRef": "eng-web:DAN:2:41",
+      "text": "The feet and toes you saw, partly potter's clay and partly iron, mean it will be a divided kingdom. It will still have some of iron's strength, just as you saw iron mixed with wet clay."
+    },
+    {
+      "number": 42,
+      "sourceRef": "eng-web:DAN:2:42",
+      "text": "Just as the toes were partly iron and partly clay, the kingdom will be partly strong and partly brittle."
+    },
+    {
+      "number": 43,
+      "sourceRef": "eng-web:DAN:2:43",
+      "text": "The iron mixed with wet clay means they will mingle with other peoples, but they won't hold together, just as iron doesn't mix with clay."
+    },
+    {
+      "number": 44,
+      "sourceRef": "eng-web:DAN:2:44",
+      "text": "In the days of those kings, the God of heaven will set up a kingdom that will never be destroyed or handed over to another people. It will crush and bring all those kingdoms to an end, and it will stand forever."
+    },
+    {
+      "number": 45,
+      "sourceRef": "eng-web:DAN:2:45",
+      "text": "You saw a stone cut from the mountain without human hands, smashing the iron, bronze, clay, silver, and gold. In this way the great God has shown the king what will happen in the future. The dream is certain, and its meaning is sure.\""
+    },
+    {
+      "number": 46,
+      "sourceRef": "eng-web:DAN:2:46",
+      "text": "Then King Nebuchadnezzar fell facedown before Daniel in worship and ordered that an offering and incense be presented to him."
+    },
+    {
+      "number": 47,
+      "sourceRef": "eng-web:DAN:2:47",
+      "text": "The king told Daniel, \"Your God truly is the God of gods, the Lord of kings, and the one who reveals mysteries, since you were able to reveal this mystery.\""
+    },
+    {
+      "number": 48,
+      "sourceRef": "eng-web:DAN:2:48",
+      "text": "Then the king promoted Daniel, gave him many valuable gifts, and made him ruler over the whole province of Babylon and chief over all its wise men."
+    },
+    {
+      "number": 49,
+      "sourceRef": "eng-web:DAN:2:49",
+      "text": "At Daniel's request, the king put Shadrach, Meshach, and Abednego in charge of the province of Babylon, while Daniel remained at the royal court."
+    }
+  ]
+}
