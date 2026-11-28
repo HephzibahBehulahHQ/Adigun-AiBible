@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "EZK",
+  "bookName": "Ezekiel",
+  "chapterNumber": 15,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:EZK:15:1",
+      "text": "The LORD spoke to me:"
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:EZK:15:2",
+      "text": "“Son of man, what makes vine wood better than any other wood, that branch of a vine growing among the trees of the forest?"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:EZK:15:3",
+      "text": "Can you take wood from it to make anything? Would you even make a peg out of it to hang a pot on?"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:EZK:15:4",
+      "text": "Look, it’s thrown in the fire for fuel. The fire eats up both ends and chars the middle. Is it good for any kind of work then?"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:EZK:15:5",
+      "text": "When it was whole it wasn’t good for making anything. How much less could you do with it once the fire has burned and eaten it up?”"
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:EZK:15:6",
+      "text": "So the Lord GOD says, “I give vine wood from among the forest trees to the fire for fuel. That’s how I’ll hand over the people who live in Jerusalem."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:EZK:15:7",
+      "text": "I’ll set my face against them. They’ll come out of the fire and still be eaten up by fire. Then you’ll know I’m the LORD when I set my face against them."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:EZK:15:8",
+      "text": "I’ll leave the land ruined and empty, because they’ve been unfaithful,” says the Lord GOD."
+    }
+  ]
+}

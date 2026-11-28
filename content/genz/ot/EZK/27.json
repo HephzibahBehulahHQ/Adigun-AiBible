@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "EZK",
+  "bookName": "Ezekiel",
+  "chapterNumber": 27,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:EZK:27:1",
+      "text": "The LORD's word came to me again."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:EZK:27:2",
+      "text": "“Son of man, sing a lament over Tyre."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:EZK:27:3",
+      "text": "Tell Tyre, ‘You live at the gateway to the sea and trade with peoples on many islands. The Lord GOD says, “Tyre, you said, ‘My beauty is flawless.’"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:EZK:27:4",
+      "text": "Your borders are in the heart of the sea. Your builders made your beauty complete."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:EZK:27:5",
+      "text": "They made all your planks from the cypresses of Senir. They took a cedar from Lebanon to make your mast."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:EZK:27:6",
+      "text": "They made your oars from the oaks of Bashan. They inlaid your cypress benches with ivory from the islands of Kittim."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:EZK:27:7",
+      "text": "Your sail was fine embroidered linen from Egypt and served as your banner. Your awning was blue and purple cloth from the islands of Elishah."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:EZK:27:8",
+      "text": "The people of Sidon and Arvad rowed for you. Your own wise men, Tyre, were aboard as your pilots."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:EZK:27:9",
+      "text": "The elders and skilled men of Gebal repaired your seams. Ships from across the sea came with their sailors to trade in your goods."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:EZK:27:10",
+      "text": "Men from Persia, Lud, and Put fought in your army. They hung their shields and helmets in you and made your beauty stand out."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:EZK:27:11",
+      "text": "Men from Arvad and your own army lined your walls, and brave fighters stood in your towers. They hung shields all around your walls and made your beauty complete."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:EZK:27:12",
+      "text": "Tarshish traded with you because you had so many kinds of riches. They gave silver, iron, tin, and lead for your goods."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:EZK:27:13",
+      "text": "Javan, Tubal, and Meshech traded enslaved people and bronze vessels for your goods."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:EZK:27:14",
+      "text": "The house of Togarmah traded horses, war horses, and mules for your wares."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:EZK:27:15",
+      "text": "The people of Dedan traded with you. Many islands were your markets, bringing ivory tusks and ebony in exchange."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:EZK:27:16",
+      "text": "Syria traded with you because you made so many things. They gave emeralds, purple cloth, embroidered work, fine linen, coral, and rubies for your wares."
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:EZK:27:17",
+      "text": "Judah and the land of Israel traded wheat from Minnith, sweets, honey, oil, and balm for your goods."
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:EZK:27:18",
+      "text": "Damascus traded wine from Helbon and white wool for the many things you made and all the riches you had."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:EZK:27:19",
+      "text": "Vedan and Javan gave yarn for your wares. Worked iron, cassia, and calamus were among the goods they traded."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:EZK:27:20",
+      "text": "Dedan supplied fine blankets for riding saddles."
+    },
+    {
+      "number": 21,
+      "sourceRef": "eng-web:EZK:27:21",
+      "text": "Arabia and all Kedar's princes were your preferred traders in lambs, rams, and goats. That's what they sold you."
+    },
+    {
+      "number": 22,
+      "sourceRef": "eng-web:EZK:27:22",
+      "text": "The traders from Sheba and Raamah gave you the finest spices, all kinds of precious stones, and gold for your wares."
+    },
+    {
+      "number": 23,
+      "sourceRef": "eng-web:EZK:27:23",
+      "text": "Haran, Canneh, Eden, the traders of Sheba, Asshur, and Chilmad all traded with you."
+    },
+    {
+      "number": 24,
+      "sourceRef": "eng-web:EZK:27:24",
+      "text": "They brought fine goods, blue cloth and embroidered wrappings, and luxurious clothes in cedar chests tied with cords."
+    },
+    {
+      "number": 25,
+      "sourceRef": "eng-web:EZK:27:25",
+      "text": "The ships of Tarshish carried your goods like caravans. You were filled with cargo and glorious in the heart of the sea."
+    },
+    {
+      "number": 26,
+      "sourceRef": "eng-web:EZK:27:26",
+      "text": "Your rowers took you into deep waters, and the east wind broke you apart in the heart of the sea."
+    },
+    {
+      "number": 27,
+      "sourceRef": "eng-web:EZK:27:27",
+      "text": "Your riches, wares, and cargo, your sailors and pilots, your ship repairers and traders, every soldier aboard, and everyone with you will sink into the heart of the sea on the day you fall."
+    },
+    {
+      "number": 28,
+      "sourceRef": "eng-web:EZK:27:28",
+      "text": "The pastures will shake at the sound of your pilots crying out."
+    },
+    {
+      "number": 29,
+      "sourceRef": "eng-web:EZK:27:29",
+      "text": "All the rowers, sailors, and sea pilots will step down from their ships and stand on land."
+    },
+    {
+      "number": 30,
+      "sourceRef": "eng-web:EZK:27:30",
+      "text": "They'll raise their voices over you and cry bitterly. They'll throw dust on their heads and roll in the ashes."
+    },
+    {
+      "number": 31,
+      "sourceRef": "eng-web:EZK:27:31",
+      "text": "They'll shave their heads for you and put on sackcloth. They’ll weep for you with bitter hearts and mourn deeply."
+    },
+    {
+      "number": 32,
+      "sourceRef": "eng-web:EZK:27:32",
+      "text": "As they wail, they'll sing a lament over you. ‘Who was like Tyre, now silenced in the middle of the sea?’"
+    },
+    {
+      "number": 33,
+      "sourceRef": "eng-web:EZK:27:33",
+      "text": "When your goods came from across the seas, you satisfied many peoples. Your abundant riches and cargo made the kings of the earth wealthy."
+    },
+    {
+      "number": 34,
+      "sourceRef": "eng-web:EZK:27:34",
+      "text": "When the sea broke you apart in deep waters, your cargo and everyone aboard went down with you."
+    },
+    {
+      "number": 35,
+      "sourceRef": "eng-web:EZK:27:35",
+      "text": "Everyone on the islands is appalled at what happened to you. Their kings are terrified, and their faces show it."
+    },
+    {
+      "number": 36,
+      "sourceRef": "eng-web:EZK:27:36",
+      "text": "The merchants among the peoples hiss at you. You've come to a terrible end, and you'll be gone forever.”’”"
+    }
+  ]
+}
