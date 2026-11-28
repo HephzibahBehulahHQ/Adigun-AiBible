@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "MIC",
+  "bookName": "Micah",
+  "chapterNumber": 3,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:MIC:3:1",
+      "text": "I said, \"Listen, leaders of Jacob and rulers of the house of Israel! Aren't you the ones who should know what justice is?"
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:MIC:3:2",
+      "text": "You hate what is good and love what is evil. You tear the skin off my people and strip the flesh from their bones."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:MIC:3:3",
+      "text": "You eat my people's flesh, peel off their skin, break their bones, and chop them up like meat for a pot, like meat in a cauldron."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:MIC:3:4",
+      "text": "Then you'll cry out to the LORD, but he won't answer you. He'll hide his face from you then because of the evil you've done.\""
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:MIC:3:5",
+      "text": "This is what the LORD says about the prophets who lead my people astray. They cry, \"Peace!\" for anyone who feeds them and prepare for war against anyone who doesn't."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:MIC:3:6",
+      "text": "\"Night will close over you without a vision. Darkness will come upon you so you can no longer tell the future. The sun will set on the prophets, and the day will turn black over them."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:MIC:3:7",
+      "text": "The seers will be disappointed and the fortune-tellers disgraced. They'll all cover their lips because there is no answer from God.\""
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:MIC:3:8",
+      "text": "But the LORD's Spirit fills me with power, justice, and strength to tell Jacob about his rebellion and Israel about his sin."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:MIC:3:9",
+      "text": "Listen to this, leaders of the house of Jacob and rulers of the house of Israel. You despise justice and twist everything that is fair."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:MIC:3:10",
+      "text": "You build up Zion with bloodshed and Jerusalem with wrongdoing."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:MIC:3:11",
+      "text": "Jerusalem's leaders take bribes to pass judgment. Her priests teach for a price, and her prophets tell fortunes for money. Yet they lean on the LORD and say, \"Isn't the LORD among us? No disaster will come upon us.\""
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:MIC:3:12",
+      "text": "So because of you, Zion will be plowed like a field. Jerusalem will become heaps of rubble, and the temple mountain will become like the wooded heights."
+    }
+  ]
+}
