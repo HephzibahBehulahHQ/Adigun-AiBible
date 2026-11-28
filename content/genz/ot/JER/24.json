@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JER",
+  "bookName": "Jeremiah",
+  "chapterNumber": 24,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JER:24:1",
+      "text": "The LORD showed me two baskets of figs sitting in front of his temple. This was after King Nebuchadnezzar of Babylon took King Jeconiah of Judah, son of Jehoiakim, and Judah’s officials, craftspeople, and smiths captive from Jerusalem and brought them to Babylon."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JER:24:2",
+      "text": "One basket had excellent figs, like the first ones to ripen. The other basket had figs so rotten nobody could eat them."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JER:24:3",
+      "text": "Then the LORD asked me, “What do you see, Jeremiah?” I said, “Figs. The good ones look great. The bad ones are so bad you can’t eat them.”"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JER:24:4",
+      "text": "Then the LORD spoke to me:"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JER:24:5",
+      "text": "“The LORD, the God of Israel, says, ‘I’ll look on Judah’s captives as good, just like these good figs, the ones I sent away from here to the land of the Chaldeans."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JER:24:6",
+      "text": "I’ll keep my eyes on them to do them good, and I’ll bring them back to this land. I’ll build them up without tearing them down. I’ll plant them without pulling them up."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JER:24:7",
+      "text": "I’ll give them a heart to know me, to know I’m the LORD. They’ll be my people, and I’ll be their God. They’ll come back to me with their whole hearts."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JER:24:8",
+      "text": "“‘As for the bad figs, the ones too rotten to eat,’ the LORD says, ‘that’s how I’ll treat King Zedekiah of Judah and his officials, the survivors of Jerusalem left in this land, and those living in Egypt."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JER:24:9",
+      "text": "I’ll hand them over to be tossed around among all the kingdoms of the earth. Everywhere I drive them, they’ll be disgraced, a byword, a taunt, and a curse."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JER:24:10",
+      "text": "I’ll send the sword, hunger, and disease among them until they’re wiped off the land I gave them and their ancestors.’”"
+    }
+  ]
+}
