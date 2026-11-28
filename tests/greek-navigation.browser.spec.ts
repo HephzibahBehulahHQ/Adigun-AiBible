@@ -29,6 +29,7 @@ test('Greek tools and keyboard commands preserve the Bible range while source co
 });
 
 test.describe('Greek coverage source validation', () => {
+  test.skip(process.env.ADIGUN_EDITORIAL_PREVIEW !== 'true', 'Requires the editorial preview build.');
   test.use({ serviceWorkers: 'block' });
   test('a changed Greek inventory stays unknown, recovers verified counts and links without changing the Bible range', async ({ page }) => {
     await page.route('**/data/original-language/morphgnt-sblgnt/manifest.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"bookCount":27,"verseCount":7927,"tokenCount":137554}' }));

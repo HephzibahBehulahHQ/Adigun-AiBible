@@ -79,7 +79,8 @@ const ContextCard = lazy(() => import('./context/ContextCard'));
 const MinistryWorkspace = lazy(() => import('./ministry/MinistryWorkspace'));
 const WidgetCard = lazy(() => import('./widget/WidgetCard'));
 const SpeakerExplorer = lazy(() => import('./speakers/SpeakerExplorer'));
-const EditorialWorkbench = lazy(() => import('./editorial-workbench/EditorialWorkbench'));
+const editorialToolsEnabled = import.meta.env.DEV || import.meta.env.MODE === 'editorial';
+const EditorialWorkbench = editorialToolsEnabled ? lazy(() => import('./editorial-workbench/EditorialWorkbench')) : null;
 const LinguisticsWorkspace = lazy(() => import('./linguistics/LinguisticsWorkspace'));
 const TimeTravel = lazy(() => import('./time-travel/TimeTravel'));
 const NearbyRoom = lazy(() => import('./nearby/NearbyRoom'));
@@ -100,7 +101,12 @@ import { validateLayoutSources } from './reader-layouts/sources';
 
 const defaultPrefs: Preferences = { locale:'en',preset:'en',theme:'observatory',fontSize:20,lineHeight:1.8,focus:false };
 function initialPrefs(): Preferences { try { const p = JSON.parse(localStorage.getItem('adigun-bible-preferences') || '{}') as Partial<Preferences>; return { locale: ['en','de','yo','pcm'].includes(p.locale || '') ? p.locale! : 'en', preset:['en','de','yo','pcm'].includes(p.preset || '') ? p.preset! : 'en', theme:['observatory','light','parchment','night','retro'].includes(p.theme || '') ? p.theme! : 'observatory', fontSize:typeof p.fontSize === 'number' ? Math.min(28,Math.max(16,p.fontSize)) : 20, lineHeight:typeof p.lineHeight === 'number' ? Math.min(2.2,Math.max(1.5,p.lineHeight)) : 1.8,focus:p.focus === true }; } catch { return defaultPrefs; } }
-function routeState() { return parseRoute(location.hash); }
+function routeState() {
+  const route = parseRoute(location.hash);
+  return route.view === 'editorial-workbench' && !editorialToolsEnabled
+    ? { ...route, view: 'tools' as const }
+    : route;
+}
 function savedReference(r:Reference):Reference {return {...r,editionId:r.editionId||'eng-web'};}
 function referenceLabel(r: Reference, manifest: Manifest | null) { return `${manifest?.books.find(b => b.id === r.bookId)?.name || r.bookId} ${r.chapter}:${r.verse}${r.endVerse && r.endVerse !== r.verse ? `–${r.endVerse}` : ''}`; }
 function bibleDownloadPaths(manifest:Manifest, bookId:string, all:boolean) {
@@ -515,7 +521,7 @@ export default function App() {
         {route.view==='audio'&&<AudioReader reference={current} onOpenReference={openPassage}/>}
         {route.view==='law-diary'&&<LawDiary editionId={activeEditionId} locale={prefs.locale} reference={current} onOpenReference={openPassage} onOpenGospels={()=>navigate('gospels',current)}/>}
         {route.view==='speakers'&&<SpeakerExplorer reference={current} locale={prefs.locale} onOpenReference={openPassage}/>}
-        {route.view==='editorial-workbench'&&<EditorialWorkbench reference={current} locale={prefs.locale} onOpenReference={openPassage}/>}
+        {EditorialWorkbench&&route.view==='editorial-workbench'&&<EditorialWorkbench reference={current} locale={prefs.locale} onOpenReference={openPassage}/>}
         {route.view==='linguistics'&&<LinguisticsWorkspace reference={current} locale={prefs.locale} onOpenReference={openPassage}/>}
         {route.view==='hebrew-study'&&<HebrewStudyWorkspace locale={prefs.locale}/>}
         {route.view==='greek-study'&&<GreekStudyWorkspace locale={prefs.locale}/>}

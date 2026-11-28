@@ -83,4 +83,9 @@ test('public navigation omits the editorial workbench and acquisition notes', as
   await page.goto('#/settings/GEN/1?edition=eng-web');
   await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
   await expect(page.getByText(/documented acquisition and permission checks/)).toHaveCount(0);
+  if (process.env.ADIGUN_EDITORIAL_PREVIEW !== 'true') {
+    await page.goto('#/editorial-workbench/GEN/1?edition=eng-web');
+    await expect(page.getByRole('heading', { name: 'Study tools', exact: true })).toBeVisible();
+    await expect(page.getByText('Coverage and editorial workbench', { exact: true })).toHaveCount(0);
+  }
 });
