@@ -149,7 +149,7 @@ test('Adigun New Testament preserves empty source positions and opens Revelation
 test('reading language keeps the passage and uses the selected source editions', async ({ page }) => {
   await page.goto('#/read/JHN/3?verse=16&end=17&edition=eng-web');
   const language = page.getByRole('combobox', { name: 'Reading language' });
-  for (const edition of ['yor', 'deu1912', 'eng-web']) {
+  for (const edition of ['yor', 'deu1912', 'spaonbv', 'fra-lsg1910', 'hausa2020', 'igbo2020', 'eng-web']) {
     await language.selectOption(edition);
     await expect(page).toHaveURL(new RegExp('JHN/3.*verse=16.*end=17.*edition='+edition));
     const path = edition === 'eng-web' ? '../data/books/JHN.json' : '../data/editions/'+edition+'/books/JHN.json';
