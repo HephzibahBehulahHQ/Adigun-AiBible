@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HAG",
+  "bookName": "Haggai",
+  "chapterNumber": 1,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HAG:1:1",
+      "text": "In the second year of King Darius, on the first day of the sixth month, the LORD spoke through Haggai the prophet to Zerubbabel son of Shealtiel, governor of Judah, and to Joshua son of Jehozadak, the high priest."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HAG:1:2",
+      "text": "The LORD of Armies says, \"These people say, 'The time hasn't come yet to rebuild the LORD's house.'\""
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HAG:1:3",
+      "text": "Then the LORD spoke through Haggai the prophet:"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HAG:1:4",
+      "text": "\"Is this the time for you to live in your paneled houses while this house lies in ruins?"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HAG:1:5",
+      "text": "Now the LORD of Armies says, 'Think carefully about how you've been living."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HAG:1:6",
+      "text": "You plant a lot and harvest little. You eat but never have enough. You drink but never have your fill. You put on clothes but no one gets warm. You earn wages only to put them in a bag full of holes.'"
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HAG:1:7",
+      "text": "The LORD of Armies says, 'Think carefully about how you've been living."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HAG:1:8",
+      "text": "Go up into the hills, bring back wood, and build the house. I will take pleasure in it and be glorified,' says the LORD."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HAG:1:9",
+      "text": "'You expected much, but it came to little. When you brought it home, I blew it away. Why?' asks the LORD of Armies. 'Because my house lies in ruins while each of you is busy with your own house."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:HAG:1:10",
+      "text": "Because of you, the heavens have held back their dew and the earth has withheld its crops."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:HAG:1:11",
+      "text": "I called for a drought on the land and mountains, on the grain, new wine, and oil, on everything the ground produces, on people and livestock, and on all the work of your hands.'\""
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:HAG:1:12",
+      "text": "Then Zerubbabel son of Shealtiel, Joshua son of Jehozadak the high priest, and all the people who remained obeyed the voice of the LORD their God and the words of Haggai the prophet, whom the LORD their God had sent. The people feared the LORD."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:HAG:1:13",
+      "text": "Then Haggai, the LORD's messenger, gave the people this message from the LORD: \"I am with you,\" says the LORD."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:HAG:1:14",
+      "text": "The LORD stirred the spirit of Zerubbabel son of Shealtiel, governor of Judah, the spirit of Joshua son of Jehozadak, the high priest, and the spirit of all the people who remained. They came and worked on the house of the LORD of Armies, their God,"
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:HAG:1:15",
+      "text": "on the twenty-fourth day of the sixth month, in the second year of King Darius."
+    }
+  ]
+}
