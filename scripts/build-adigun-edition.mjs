@@ -47,6 +47,7 @@ const portion = {
   ZEP: { testament: 'ot', chapters: 3 },
   HAG: { testament: 'ot', chapters: 2 },
   ZEC: { testament: 'ot', chapters: 14 },
+  MAL: { testament: 'ot', chapters: 4 },
   MAT: { testament: 'nt', chapters: 28 },
   MRK: { testament: 'nt', chapters: 16 },
   LUK: { testament: 'nt', chapters: 24 },
@@ -117,7 +118,7 @@ const edition = {
     sourceUrl: sourceManifest.edition.sourceUrl, bookCount: totals.books,
     oldTestamentBookCount: editionBooks.filter(book => portion[book.id].testament === 'ot').length,
   },
-  id: 'adigun-edition', name: 'Adigun Edition', language: 'en', scope: 'portion', revision,
+  id: 'adigun-edition', name: 'Adigun Edition', language: 'en', scope: 'full-bible', revision,
   license: 'Project-authorized original edition',
   sourceUrl: 'https://adigun-aibible.hephzibahbehulah.com/',
   licenseUrl: 'https://github.com/HephzibahBehulahHQ/Adigun-AiBible/blob/main/data/editions/adigun-edition/NOTICE.txt',
@@ -157,7 +158,7 @@ const catalogPath = resolve(root, 'data/editions/catalog.json');
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 const catalogEdition = catalog.editions.find(row => row.id === edition.id);
 if (!catalogEdition) throw new Error('Adigun Edition is missing from the installed edition catalog.');
-Object.assign(catalogEdition, { sha256: edition.sha256, revision, totals, canonProfile: edition.canonProfile });
+Object.assign(catalogEdition, { sha256: edition.sha256, scope: edition.scope, revision, totals, canonProfile: edition.canonProfile });
 await writeFile(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 
 const rightsPath = resolve(root, 'data/editions/rights-register.json');

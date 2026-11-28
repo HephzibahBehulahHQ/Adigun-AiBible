@@ -229,6 +229,11 @@ test('Adigun Edition opens its own Genesis text without an overlay or fallback',
   await page.goto('#/read/ZEC/14?verse=21&edition=adigun-edition');
   await expectSourceVerse(page, 21, readAdigun('ZEC').chapters[13].verses[20].text);
   await page.getByRole('button', { name: 'Next chapter' }).click();
+  await expect(page.getByRole('heading', { name: 'Malachi 1', exact: true })).toBeVisible();
+  await expectSourceVerse(page, 1, readAdigun('MAL').chapters[0].verses[0].text);
+  await page.goto('#/read/MAL/4?verse=6&edition=adigun-edition');
+  await expectSourceVerse(page, 6, readAdigun('MAL').chapters[3].verses[5].text);
+  await page.getByRole('button', { name: 'Next chapter' }).click();
   await expect(page.getByRole('heading', { name: 'Matthew 1', exact: true })).toBeVisible();
   await expectSourceVerse(page, 1, readAdigun('MAT').chapters[0].verses[0].text);
 });
