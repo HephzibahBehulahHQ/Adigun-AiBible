@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JER",
+  "bookName": "Jeremiah",
+  "chapterNumber": 47,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JER:47:1",
+      "text": "The LORD gave this message to the prophet Jeremiah about the Philistines before Pharaoh attacked Gaza."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JER:47:2",
+      "text": "The LORD says, “Look, waters are rising from the north and turning into a flood. They’ll sweep over the land and everything in it, the city and all the people who live there. People will cry, and everyone in the land will wail."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JER:47:3",
+      "text": "At the pounding of the mighty horses’ hooves, the rushing chariots, and the rumbling wheels, fathers won’t even look back for their children. Their hands are limp with fear,"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JER:47:4",
+      "text": "because the day is coming to destroy all the Philistines and cut off every ally Tyre and Sidon still have. The LORD will destroy the Philistines, the survivors from the island of Caphtor."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JER:47:5",
+      "text": "Gaza has shaved its head in mourning. Ashkelon is brought to nothing. You survivors from their valley, how long will you keep cutting yourselves?"
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JER:47:6",
+      "text": "“‘Sword of the LORD, how long until you’re quiet? Go back into your sheath, rest, and stay still.’"
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JER:47:7",
+      "text": "“How can you be quiet when the LORD gave you an order? He’s sent you against Ashkelon and the coast.”"
+    }
+  ]
+}

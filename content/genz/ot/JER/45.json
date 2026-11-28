@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JER",
+  "bookName": "Jeremiah",
+  "chapterNumber": 45,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JER:45:1",
+      "text": "The prophet Jeremiah gave this message to Baruch son of Neriah when Baruch wrote the words on a scroll as Jeremiah spoke them, in the fourth year of Jehoiakim son of Josiah, king of Judah:"
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JER:45:2",
+      "text": "“Baruch, here’s what the LORD, the God of Israel, says to you:"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JER:45:3",
+      "text": "‘You said, “I’m in trouble now! The LORD’s piled grief on top of my pain. I’m worn out from groaning and can’t get any rest.”’"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JER:45:4",
+      "text": "“Tell him this, the LORD says, ‘Look, I’ll tear down what I built and pull up what I planted. That goes for the whole land."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JER:45:5",
+      "text": "Are you chasing big things for yourself? Drop that pursuit. Look, I’ll bring disaster on all humanity,’ says the LORD, ‘but wherever you go, I’ll let you escape with your life.’”"
+    }
+  ]
+}
