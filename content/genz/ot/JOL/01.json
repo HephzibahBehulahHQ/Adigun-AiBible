@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JOL",
+  "bookName": "Joel",
+  "chapterNumber": 1,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JOL:1:1",
+      "text": "This is the word of the LORD that came to Joel son of Pethuel."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JOL:1:2",
+      "text": "Hear this, elders! Listen, everyone who lives in the land! Has anything like this ever happened in your lifetime or in the days of your ancestors?"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JOL:1:3",
+      "text": "Tell your children about it. Have them tell their children, and have those children tell the next generation."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JOL:1:4",
+      "text": "What the swarming locust left, the great locust ate. What the great locust left, the grasshopper ate. What the grasshopper left, the caterpillar ate."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JOL:1:5",
+      "text": "Wake up and weep, you drunkards! Wail, all you wine drinkers, because sweet wine has been taken from your lips."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JOL:1:6",
+      "text": "A mighty, countless nation has invaded my land. It has the teeth of a lion and the fangs of a lioness."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JOL:1:7",
+      "text": "It ruined my vine and stripped my fig tree. It peeled off the bark and threw it away, leaving the branches white."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JOL:1:8",
+      "text": "Mourn like a young virgin dressed in sackcloth for the husband of her youth!"
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JOL:1:9",
+      "text": "Grain and drink offerings have stopped at the LORD's house. The priests who serve the LORD are mourning."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JOL:1:10",
+      "text": "The fields lie ruined and the land mourns. The grain is destroyed, the new wine has dried up, and the oil is failing."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:JOL:1:11",
+      "text": "Be dismayed, farmers! Wail, vineyard keepers, over the wheat and barley, because the harvest is ruined."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:JOL:1:12",
+      "text": "The vine has dried up and the fig tree has withered. The pomegranate, palm, and apple trees, all the trees of the field, have withered. Joy has withered among the people."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:JOL:1:13",
+      "text": "Put on sackcloth and mourn, priests! Wail, you who serve at the altar! Come spend the night in sackcloth, you who serve my God, because the grain and drink offerings have been withheld from your God's house."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:JOL:1:14",
+      "text": "Set apart a fast and call a solemn assembly. Gather the elders and everyone who lives in the land at the house of the LORD your God, and cry out to the LORD."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:JOL:1:15",
+      "text": "What a terrible day! The day of the LORD is near. It will come as destruction from the Almighty."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:JOL:1:16",
+      "text": "Hasn't our food been cut off right before our eyes, and joy and gladness from the house of our God?"
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:JOL:1:17",
+      "text": "Seeds rot beneath the clods of earth. The granaries lie empty and the barns are in ruins because the grain has withered."
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:JOL:1:18",
+      "text": "Listen to the animals groan! The herds wander in distress because there is no pasture. Even the flocks of sheep are suffering."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:JOL:1:19",
+      "text": "I cry out to you, LORD. Fire has consumed the wilderness pastures, and flames have burned all the trees of the field."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:JOL:1:20",
+      "text": "Even the wild animals pant toward you. The streams have dried up, and fire has consumed the wilderness pastures."
+    }
+  ]
+}
