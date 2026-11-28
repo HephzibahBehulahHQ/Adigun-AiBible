@@ -62,7 +62,7 @@ function GospelPaneCard({ selection, pane, editions, savedPassages, disabled, on
     } catch (reason) { setFormError(reason instanceof Error ? reason.message : 'Choose a valid Gospel passage.'); }
   }
   return <article className="panel gospel-pane" aria-label={`${gospelNames[pane.bookId]} comparison pane`}>
-    <header className="gospel-pane-heading"><div><span className="eyebrow">{pane.linked ? 'LINKED SOWER PASSAGE' : 'YOUR INDEPENDENT SELECTION'}</span><h2>{gospelNames[pane.bookId]}</h2></div><button className="text-button" disabled={disabled || selection.panes.length <= 2} onClick={onRemove} aria-label={`Remove ${gospelNames[pane.bookId]} pane`}>Remove</button></header>
+    <header className="gospel-pane-heading"><div><h2>{gospelNames[pane.bookId]}</h2></div><button className="text-button" disabled={disabled || selection.panes.length <= 2} onClick={onRemove} aria-label={`Remove ${gospelNames[pane.bookId]} pane`}>Remove</button></header>
     {pane.bookId !== 'JHN' ? <label className="gospel-link"><input type="checkbox" disabled={disabled} checked={pane.linked} onChange={event => onLinked(event.target.checked)}/>Follow the Sower selection</label> : <p className="muted small">John is an independent reading. No John counterpart is assigned to this selection.</p>}
     {!pane.linked && <form className="gospel-passage-form" onSubmit={apply}>
       <fieldset disabled={disabled} className="gospel-pane-fields"><legend className="visually-hidden">Independent {gospelNames[pane.bookId]} passage</legend>

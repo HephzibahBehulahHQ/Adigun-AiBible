@@ -62,3 +62,13 @@ test('the edition catalog prioritizes the five reading choices and omits acquisi
   await expect(page.getByText('Language content availability', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Acquisition inventory', { exact: true })).toHaveCount(0);
 });
+
+test('the sources page keeps publisher links and removes internal coverage and rights metadata', async ({ page }) => {
+  await page.goto('#/sources/GEN/1?edition=eng-web');
+  const source = page.getByRole('article', { name: /World English Bible.*source details/ }).first();
+  await expect(source.getByRole('link', { name: /publisher source/ })).toBeVisible();
+  await expect(source.getByRole('link', { name: /license/ }).first()).toBeVisible();
+  await expect(page.getByText('Availability by reading choice', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('How interpretation is reviewed', { exact: true })).toHaveCount(0);
+  await expect(source.getByRole('table')).toHaveCount(0);
+});
