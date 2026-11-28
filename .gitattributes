@@ -1,1 +1,3 @@
 data/editions/*/SOURCE_NOTICE.html.txt -text
+data/historical/didache-lightfoot.json text eol=lf
+data/historical/didache-lightfoot-notice.txt text eol=lf
