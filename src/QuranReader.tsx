@@ -159,7 +159,6 @@ export default function QuranReader({ initialRef = null }: QuranReaderProps) {
 
   return <section className="panel quran-reader" aria-labelledby="quran-reader-title">
     <h2 id="quran-reader-title">English Quran reader</h2>
-    <p className="muted">Standalone source reading. Comparison review status is shown in the Bible study panel.</p>
     {error && <div role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Retry Quran source</button></div>}
     {!source && !error && <p role="status">Loading English Quran source…</p>}
     {source && <>
