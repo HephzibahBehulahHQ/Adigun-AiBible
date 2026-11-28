@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 1,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:1:1",
+      "text": "This is the word of the LORD that came to Hosea son of Beeri during the reigns of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and during the reign of Jeroboam son of Joash, king of Israel."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:1:2",
+      "text": "When the LORD first spoke through Hosea, he said to him, \"Go marry a woman of prostitution and have children of unfaithfulness, because the land has committed great adultery by abandoning the LORD.\""
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:1:3",
+      "text": "So Hosea married Gomer daughter of Diblaim. She became pregnant and gave birth to his son."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:1:4",
+      "text": "The LORD told Hosea, \"Name him Jezreel. In a little while I will call Jehu's house to account for the bloodshed at Jezreel, and I will put an end to the kingdom of Israel."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:1:5",
+      "text": "On that day I will break Israel's bow in the valley of Jezreel.\""
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HOS:1:6",
+      "text": "Gomer became pregnant again and gave birth to a daughter. The LORD told Hosea, \"Name her Lo-Ruhamah, because I will no longer show mercy to the house of Israel or pardon them."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HOS:1:7",
+      "text": "But I will show mercy to the house of Judah. I will save them by the LORD their God, without bow or sword, battle, horses, or horsemen.\""
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HOS:1:8",
+      "text": "After Gomer weaned Lo-Ruhamah, she became pregnant and gave birth to a son."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HOS:1:9",
+      "text": "The LORD said, \"Name him Lo-Ammi, because you are not my people, and I will not be yours."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:HOS:1:10",
+      "text": "Yet the people of Israel will be as numerous as the sand of the sea, which no one can measure or count. In the very place where they were told, 'You are not my people,' they will be called 'children of the living God.'"
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:HOS:1:11",
+      "text": "The people of Judah and Israel will come together, appoint one leader over themselves, and go up from the land. Great will be the day of Jezreel.\""
+    }
+  ]
+}

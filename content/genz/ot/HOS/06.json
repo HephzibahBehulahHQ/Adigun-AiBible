@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 6,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:6:1",
+      "text": "Come, let's return to the LORD! He tore us apart, and he will heal us. He wounded us, and he will bandage our wounds."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:6:2",
+      "text": "After two days he will bring us back to life. On the third day he will raise us up, and we will live before him."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:6:3",
+      "text": "Let's acknowledge the LORD. Let's press on to know him. He will appear as surely as the sun rises. He will come to us like rain, like spring rain that waters the earth."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:6:4",
+      "text": "Ephraim, what am I to do with you? Judah, what am I to do with you? Your love is like a morning cloud, like dew that vanishes early."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:6:5",
+      "text": "So I cut them down through the prophets. I killed them with the words of my mouth. Your judgments flash like lightning."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HOS:6:6",
+      "text": "I want mercy rather than sacrifice, and I want people to know God more than I want burnt offerings."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HOS:6:7",
+      "text": "But like Adam, they broke the covenant. That's where they betrayed me."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HOS:6:8",
+      "text": "Gilead is a city of wrongdoers, stained with blood."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HOS:6:9",
+      "text": "As gangs of robbers lie in wait to ambush someone, a band of priests murders people on the road to Shechem and commits shameful crimes."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:HOS:6:10",
+      "text": "I have seen something horrible in the house of Israel. Ephraim practices prostitution, and Israel is defiled."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:HOS:6:11",
+      "text": "Judah, a harvest has been set for you too, when I restore my people's fortunes."
+    }
+  ]
+}

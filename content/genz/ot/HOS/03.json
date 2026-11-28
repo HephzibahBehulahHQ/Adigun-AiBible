@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 3,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:3:1",
+      "text": "The LORD told me, \"Go again and love a woman who is loved by another and commits adultery. Love her as the LORD loves the Israelites, even though they turn to other gods and love raisin cakes.\""
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:3:2",
+      "text": "So I bought her for myself for fifteen pieces of silver and a homer and a half of barley."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:3:3",
+      "text": "I told her, \"You must stay with me for many days. You must not sell yourself or be with another man, and I will act the same way toward you.\""
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:3:4",
+      "text": "The Israelites will spend many days without a king or prince, without sacrifices or sacred stones, and without an ephod or idols."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:3:5",
+      "text": "Afterward the Israelites will return and seek the LORD their God and David their king. In the last days they will come trembling to the LORD and to his blessings."
+    }
+  ]
+}

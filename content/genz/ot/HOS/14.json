@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 14,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:14:1",
+      "text": "Israel, return to the LORD your God. Your sin has brought you down."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:14:2",
+      "text": "Take these words with you and return to the LORD. Say to him, \"Forgive all our sins and accept what is good. Then we will offer the bulls we promised with our lips."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:14:3",
+      "text": "Assyria can't save us. We won't ride on horses or call what our hands have made 'our gods' anymore. In you the fatherless find mercy.\""
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:14:4",
+      "text": "\"I will heal their waywardness and love them freely, because my anger has turned away from them."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:14:5",
+      "text": "I will be like dew to Israel. He will blossom like a lily and send down roots like the trees of Lebanon."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HOS:14:6",
+      "text": "His branches will spread. He will be beautiful like an olive tree and fragrant like Lebanon."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HOS:14:7",
+      "text": "People will live in his shade. They will revive like grain and blossom like a vine. Their fragrance will be like the wine of Lebanon."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HOS:14:8",
+      "text": "Ephraim, what do I have to do with idols anymore? I answer him and will care for him. I am like a green cypress. Your fruit comes from me.\""
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HOS:14:9",
+      "text": "Who is wise enough to understand these things? Who has the good sense to know them? The LORD's ways are right. The righteous walk in them, and the rebellious stumble in them."
+    }
+  ]
+}

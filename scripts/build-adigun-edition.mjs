@@ -36,6 +36,7 @@ const portion = {
   LAM: { testament: 'ot', chapters: 5 },
   EZK: { testament: 'ot', chapters: 48 },
   DAN: { testament: 'ot', chapters: 12 },
+  HOS: { testament: 'ot', chapters: 14 },
   MAT: { testament: 'nt', chapters: 28 },
   MRK: { testament: 'nt', chapters: 16 },
   LUK: { testament: 'nt', chapters: 24 },

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 8,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:8:1",
+      "text": "Put the trumpet to your lips! Something like an eagle is over the LORD's house, because they broke my covenant and rebelled against my law."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:8:2",
+      "text": "They cry out to me, 'My God, we are Israel, and we acknowledge you!'"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:8:3",
+      "text": "Israel has rejected what is good. The enemy will chase him."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:8:4",
+      "text": "They set up kings without my approval and appointed princes I didn't authorize. They made idols for themselves out of silver and gold, only to be cut off."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:8:5",
+      "text": "Samaria, throw out your calf idol! My anger burns against them. How long before they can be pure?"
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HOS:8:6",
+      "text": "That calf came from Israel itself! A craftsman made it. It is no god. Samaria's calf will be smashed to pieces."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HOS:8:7",
+      "text": "They sow the wind and will harvest the whirlwind. There is no standing grain. The stalk will bear no head of grain. If it does produce anything, foreigners will swallow it up."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HOS:8:8",
+      "text": "Israel has been swallowed up. Now they are among the nations like something nobody wants."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HOS:8:9",
+      "text": "They went up to Assyria like a wild donkey wandering alone. Ephraim hired lovers for himself."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:HOS:8:10",
+      "text": "Though they sold themselves among the nations, I'll now gather them. They will begin to waste away under the oppression of the mighty king."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:HOS:8:11",
+      "text": "Ephraim built altar after altar for sinning, and those altars became places for him to sin."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:HOS:8:12",
+      "text": "I wrote down many things in my law for him, but they treated them as something foreign."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:HOS:8:13",
+      "text": "They slaughter meat for my offerings and eat it, but the LORD doesn't accept them. Now he will remember their wrongdoing and punish their sins. They will return to Egypt."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:HOS:8:14",
+      "text": "Israel forgot his Maker and built palaces, and Judah built many fortified cities. But I will send fire on his cities, and it will consume their fortresses.\""
+    }
+  ]
+}
