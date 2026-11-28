@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JON",
+  "bookName": "Jonah",
+  "chapterNumber": 3,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JON:3:1",
+      "text": "The word of the LORD came to Jonah a second time."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JON:3:2",
+      "text": "\"Get up and go to Nineveh, that great city. Announce to it the message I give you.\""
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JON:3:3",
+      "text": "Jonah got up and went to Nineveh, as the LORD had said. Nineveh was an enormous city, three days' journey across."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JON:3:4",
+      "text": "Jonah went a day's journey into the city and called out, \"In forty days Nineveh will be overthrown!\""
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JON:3:5",
+      "text": "The people of Nineveh believed God. They called a fast and put on sackcloth, from the greatest of them to the least."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JON:3:6",
+      "text": "When the news reached the king of Nineveh, he got up from his throne, took off his royal robe, put on sackcloth, and sat in ashes."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JON:3:7",
+      "text": "He issued this proclamation throughout Nineveh by decree of the king and his nobles: \"No person or animal, herd or flock, may taste anything. They must neither eat nor drink water."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JON:3:8",
+      "text": "People and animals must be covered with sackcloth. Let everyone cry out urgently to God and turn away from their evil ways and the violence in their hands."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JON:3:9",
+      "text": "Who knows? God may turn and relent. He may turn away from his fierce anger so we don't perish.\""
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JON:3:10",
+      "text": "God saw what they did and how they turned from their evil ways. He relented and did not bring on them the disaster he had threatened."
+    }
+  ]
+}
