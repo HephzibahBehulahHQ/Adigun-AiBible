@@ -121,7 +121,7 @@ export default function HebrewStudyWorkspace({ locale = 'en' }: { locale?: Local
   const title = locale === 'yo' ? 'Ìkẹ́kọ̀ọ́ orísun Hébérù àti Árámáíkì' : locale === 'de' ? 'Hebräische und aramäische Quellentexte' : 'Hebrew and Aramaic source study';
   const verseIndex = chapterDescriptor?.verseNumbers.indexOf(verseNumber) ?? -1;
   return <div className="page tool-page hebrew-workspace" lang="en">
-    <header className="panel"><p className="eyebrow">Open Scriptures Hebrew Bible</p><h1 lang={locale === 'pcm' ? 'en' : locale}>{title}</h1>
+    <header className="panel"><h1 lang={locale === 'pcm' ? 'en' : locale}>{title}</h1>
       <p>Explore the supplied Hebrew and Aramaic words, exact lemma fields, morphology annotations and reading alternatives in 39 source books.</p>
       <p className="muted">This workspace uses its own source numbering and selection. Your Bible reading context stays separate; a source verse is not automatically aligned with a translated verse. Source descriptions and technical controls are currently in English.</p>
     </header>

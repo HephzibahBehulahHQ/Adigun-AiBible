@@ -16,7 +16,7 @@ const tones = new Map([
 
 const fidelityInstructions = 'Preserve every claim, condition, contrast, negation, speaker, and verse boundary. Keep names, key theological terms, and meaningful imagery. Do not make a claim stronger or weaker, turn it into a different claim, or add an attitude the source does not express. Favor clear wording over forced slang. Read each verse against its source before returning it. Do not add commentary. Return a JSON object with a verses array of objects with number and text, in the original order.';
 
-export async function translateReadingPassage(request, env) {
+export async function translateReadingPassage(request, env, context) {
   if (request.method === 'GET') {
     return Response.json({ available: Boolean(env.AI && env.TRANSLATION_LIMITER) }, {
       headers: { 'Cache-Control': 'no-store' },
@@ -64,15 +64,27 @@ export async function translateReadingPassage(request, env) {
       .filter(row => row.number >= verse && row.number <= endVerse);
     if (!verses || verses.length !== endVerse - verse + 1 || verses.some(row => !row.text.trim()))
       return new Response(null, { status: 404 });
+    const sourceRows = verses.map(({ number, text }) => ({ number, text }));
+    const cache = globalThis.caches?.default;
+    let cacheKey;
+    if (cache) {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(
+        JSON.stringify([tones.get(tone), fidelityInstructions, sourceRows]),
+      ));
+      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+      cacheKey = new Request(new URL('/api/reader-translation/cache/' + digest, request.url));
+      const cached = await cache.match(cacheKey).catch(() => undefined);
+      if (cached) return Response.json(await cached.json(), { headers: { 'Cache-Control': 'no-store' } });
+    }
     const rate = await env.TRANSLATION_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') || 'anonymous' });
-    if (!rate.success) return new Response(null, { status: 429 });
+    if (!rate.success) return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
     const result = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
       max_tokens: 1800,
       temperature: 0.2,
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: tones.get(tone) + ' ' + fidelityInstructions },
-        { role: 'user', content: JSON.stringify(verses.map(({ number, text }) => ({ number, text }))) },
+        { role: 'user', content: JSON.stringify(sourceRows) },
       ],
     });
     const output = typeof result.response === 'string'
@@ -82,7 +94,13 @@ export async function translateReadingPassage(request, env) {
     if (!Array.isArray(rows) || rows.length !== verses.length || rows.some((row, index) =>
       row?.number !== verses[index].number || typeof row.text !== 'string' || !row.text.trim() || row.text.length > 3000))
       return new Response(null, { status: 502 });
-    return Response.json(rows.map(({ number, text }) => ({ number, text })), {
+    const cleaned = rows.map(({ number, text }) => ({ number, text }));
+    if (cache && cacheKey && context) {
+      context.waitUntil(cache.put(cacheKey, Response.json(cleaned, {
+        headers: { 'Cache-Control': 'public, max-age=86400' },
+      })).catch(() => {}));
+    }
+    return Response.json(cleaned, {
       headers: { 'Cache-Control': 'no-store' },
     });
   } catch (error) {

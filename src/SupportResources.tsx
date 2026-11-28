@@ -33,7 +33,6 @@ export default function SupportResources() {
         const call = supportContactUrl('call', resource.callNumber);
         const message = supportContactUrl('text', resource.textNumber);
         return <article className="panel" key={resource.id} aria-labelledby={`${resource.id}-title`}>
-          <span className="eyebrow">{resource.kind === 'emergency' ? 'EMERGENCY' : resource.kind === 'listening' ? 'SOMEONE TO TALK TO' : 'HEALTH SERVICES'}</span>
           <h3 id={`${resource.id}-title`}>{resource.name}</h3>
           <p>{resource.description}</p>
           <p className="small muted">Area: {resource.scope}</p>
