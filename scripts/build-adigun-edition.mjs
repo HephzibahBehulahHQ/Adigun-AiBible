@@ -44,6 +44,7 @@ const portion = {
   MIC: { testament: 'ot', chapters: 7 },
   NAM: { testament: 'ot', chapters: 3 },
   HAB: { testament: 'ot', chapters: 3 },
+  ZEP: { testament: 'ot', chapters: 3 },
   MAT: { testament: 'nt', chapters: 28 },
   MRK: { testament: 'nt', chapters: 16 },
   LUK: { testament: 'nt', chapters: 24 },
