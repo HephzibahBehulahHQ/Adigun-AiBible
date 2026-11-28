@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "NAM",
+  "bookName": "Nahum",
+  "chapterNumber": 1,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:NAM:1:1",
+      "text": "A message about Nineveh. This is the book of the vision of Nahum from Elkosh."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:NAM:1:2",
+      "text": "The LORD is a jealous God who takes vengeance. The LORD takes vengeance and is full of wrath. He avenges himself on his adversaries and holds on to his wrath against his enemies."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:NAM:1:3",
+      "text": "The LORD is slow to anger and great in power. He will certainly hold the guilty to account. He makes his way through the whirlwind and storm, and the clouds are the dust beneath his feet."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:NAM:1:4",
+      "text": "He rebukes the sea and makes it dry. He dries up every river. Bashan and Carmel wither, and the blossoms of Lebanon fade."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:NAM:1:5",
+      "text": "The mountains shake before him, and the hills melt away. The earth trembles in his presence, the whole world and everyone who lives in it."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:NAM:1:6",
+      "text": "Who can stand before his indignation? Who can endure the fierceness of his anger? He pours out his wrath like fire and breaks the rocks apart."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:NAM:1:7",
+      "text": "The LORD is good, a stronghold in times of trouble. He knows those who take refuge in him."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:NAM:1:8",
+      "text": "But with a sweeping flood he will bring Nineveh's place to an end and chase his enemies into darkness."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:NAM:1:9",
+      "text": "What are you plotting against the LORD? He will bring it to a complete end. Trouble won't rise a second time."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:NAM:1:10",
+      "text": "Though they are tangled like thorns and drunk with their own drink, they will be completely consumed like dry stubble."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:NAM:1:11",
+      "text": "Someone has come out of you who plots evil against the LORD and gives wicked advice."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:NAM:1:12",
+      "text": "The LORD says, \"Though they are many and at full strength, they will be cut down and pass away. Though I have afflicted you, I will afflict you no more."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:NAM:1:13",
+      "text": "Now I will break his yoke off you and tear your bonds apart.\""
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:NAM:1:14",
+      "text": "The LORD has given this command about you: \"No descendants will carry your name. I will remove the carved and cast idols from the temple of your gods. I will prepare your grave, because you are vile.\""
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:NAM:1:15",
+      "text": "Look! On the mountains are the feet of the one who brings good news and announces peace. Celebrate your festivals, Judah, and keep your vows. The wicked one will never pass through you again. He has been cut off completely."
+    }
+  ]
+}
