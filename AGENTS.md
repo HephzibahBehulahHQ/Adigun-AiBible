@@ -31,3 +31,7 @@ Adigun is creating an original English Bible edition called **Adigun Edition**. 
 - Each chapter file uses `schemaVersion`, `editionId`, `sourceEditionId`, `sourceManifestSha256`, `bookId`, `bookName`, `chapterNumber`, and a `verses` array with `number`, `sourceRef`, and `text`.
 - Each agent edits only its assigned book/chapter files and must not edit the other lane or shared files such as `AGENTS.md`, catalog/manifests, rights registers, editorial records, runtime code, import scripts, tests, or release ledgers. The primary integrator owns shared pipeline changes and final merging.
 - Commit only completed, source-aligned chapters. Report exact books, chapters, and verse counts. The owner has directed that finished Adigun text be readable as it is completed: install only complete chapters in an explicitly scoped portion manifest, never substitute another edition's wording or expose drafts, and do not claim a full Bible until every manifest verse is present and validated.
+
+## Public interface copy
+
+Keep developer notes, provider IDs, internal tags, review status, and acquisition commentary in repository records. Public views show reading content, edition names, controls, essential status messages, and required attribution.

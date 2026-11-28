@@ -7,7 +7,7 @@ export default function SupportResources() {
   const country = getSupportCountry(countryCode);
   return <div className="page tool-page" lang="en">
     <div className="page-heading">
-      <span className="eyebrow">PRACTICAL SUPPORT</span>
+
       <h1>Support resources</h1>
       <p>Find emergency, listening and health services for the country you choose. Seeking professional care, including therapy and prescribed medication, is not a lack of faith.</p>
     </div>

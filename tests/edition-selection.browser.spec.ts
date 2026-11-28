@@ -1,0 +1,64 @@
+import { expect, test } from '@playwright/test';
+
+test('selected edition and Pidgin follow the passage into another chapter', async ({ page }) => {
+  await page.route('**/api/reader-translation', async route => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ json: { available: true } });
+      return;
+    }
+    const { bookId, chapter, verse, tone } = route.request().postDataJSON();
+    await route.fulfill({ json: [{ number: verse, text: `${tone} ${bookId} ${chapter}:${verse}` }] });
+  });
+  await page.goto('#/read/GEN/1?verse=1&edition=eng-web');
+  const language = page.getByRole('combobox', { name: 'Reading language' });
+  await expect(language.locator('option').nth(5)).toHaveText('Nigerian Pidgin');
+  await expect(language.locator('option').evaluateAll(options => options.slice(1, 6).map(option => option.textContent)))
+    .resolves.toEqual(['English', 'Adigun', 'Deutsch', 'Yorùbá', 'Nigerian Pidgin']);
+  await language.selectOption('adigun-edition');
+  await expect(page).toHaveURL(/edition=adigun-edition/);
+  await page.getByRole('button', { name: 'Select verse 2', exact: true }).click();
+  await expect(language).toHaveValue('adigun-edition');
+  await language.selectOption('pcm');
+  await expect(page.getByText('pcm GEN 1:2')).toBeVisible();
+  await page.getByRole('button', { name: 'Next chapter', exact: true }).click();
+  await expect(language).toHaveValue('pcm');
+  await expect(page.getByText('pcm GEN 2:1')).toBeVisible();
+  await page.goto('#/read/EXO/1');
+  await expect(language).toHaveValue('pcm');
+  await expect(page.getByText('pcm EXO 1:1')).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Bible version' })).toHaveValue('pcm');
+  await language.selectOption('eng-web');
+  await expect(language).toHaveValue('eng-web');
+  await expect(page.getByText('pcm EXO 1:1')).toHaveCount(0);
+});
+
+test('Parallel Versions displays the selected verse from each version', async ({ page }) => {
+  await page.goto('#/read/GEN/1?verse=2&edition=eng-web');
+  await page.getByRole('button', { name: 'Parallel versions', exact: true }).click();
+  await expect(page).toHaveURL(/#\/compare\/GEN\/1/);
+  const panes = page.locator('.edition-pane');
+  await expect(panes).toHaveCount(2);
+  await expect(panes.nth(0).locator('sup').first()).toHaveText('2');
+  await expect(panes.nth(1).locator('sup').first()).toHaveText('2');
+  await page.getByRole('combobox', { name: 'Version 2', exact: true }).selectOption('adigun-edition');
+  await expect(panes.nth(1).getByRole('heading')).toHaveText('Adigun Edition');
+  await page.getByRole('button', { name: 'Select verse 3', exact: true }).click();
+  await expect(panes.nth(1).locator('sup').first()).toHaveText('3');
+  await expect(page.getByText('Review coverage', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Next chapter', exact: true }).click();
+  await expect(page).toHaveURL(/#\/compare\/GEN\/2/);
+  await expect(panes.nth(1).locator('sup').first()).toHaveText('1');
+});
+
+test('the edition catalog prioritizes the five reading choices and omits acquisition notes', async ({ page }) => {
+  await page.route('**/api/reader-translation', route => route.fulfill({ json: { available: true } }));
+  await page.goto('#/editions/GEN/1?edition=eng-web');
+  const titles = page.getByRole('region', { name: 'Installed Bible editions' }).getByRole('heading', { level: 2 });
+  await expect(titles.nth(0)).toContainText('World English Bible');
+  await expect(titles.nth(1)).toHaveText('Adigun Edition');
+  await expect(titles.nth(2)).toContainText('Luther');
+  await expect(titles.nth(3)).toContainText(/Yor|Bibeli/i);
+  await expect(titles.nth(4)).toHaveText('Nigerian Pidgin');
+  await expect(page.getByText('Language content availability', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Acquisition inventory', { exact: true })).toHaveCount(0);
+});

@@ -179,7 +179,7 @@ export default function EvidenceScanner({ onNavigate }: Props) {
 
   return <section className="page evidence-workspace" aria-labelledby="evidence-title">
     <header className="page-heading">
-      <span className="eyebrow">Scripture Observatory · evidence tools</span>
+
       <h1 id="evidence-title">Sermon Evidence Scanner</h1>
       <p>Check a text transcript against Scripture, inspect the surrounding passage, and record your own review.</p>
     </header>

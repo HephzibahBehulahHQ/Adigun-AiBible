@@ -110,7 +110,7 @@ export default function MinistryWorkspace({ reference, locale, onOpenReference }
   const visible = state?.outlines.filter(item => (!seriesFilter || item.series === seriesFilter) && `${item.title} ${item.series} ${item.summary}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())) || [];
   const calendar = calendarOutlines(state?.outlines || []);
   return <div className="page ministry-page" lang="en">
-    <div className="page-heading"><span className="eyebrow">PRIVATE PREPARATION</span><h1>Ministry workspace</h1><p>Prepare a sermon or lesson, keep exact source references, and create separate participant and facilitator editions. Writing stays on this device.</p></div>
+    <div className="page-heading"><h1>Ministry workspace</h1><p>Prepare a sermon or lesson, keep exact source references, and create separate participant and facilitator editions. Writing stays on this device.</p></div>
     {locale !== 'en' && <p className="availability-note">English interface fallback · native-language review for this tool is pending. Your writing and source passages keep their own languages.</p>}
     <p role="status" aria-live="polite">{status}</p>
     {storageError && <p className="error-message" role="alert">{storageError}</p>}

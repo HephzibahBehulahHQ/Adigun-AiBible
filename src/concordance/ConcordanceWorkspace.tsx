@@ -100,7 +100,7 @@ export default function ConcordanceWorkspace({ reference, locale = 'en', onOpenR
   const scopeLabel = scope === 'all' ? 'Whole edition' : scope === 'old' ? 'Old Testament' : scope === 'new' ? 'New Testament' : manifest?.books.find(book => `book:${book.id}` === scope)?.name || 'Selected book';
 
   return <div className="page tool-page concordance-workspace" lang="en">
-    <div className="page-heading"><span className="eyebrow">EXACT SOURCE WORDS · COMPLETE COUNTS</span><h1>Edition concordance</h1><p>Find every occurrence of a source word or consecutive phrase, see its distribution, and open the exact passage in context.</p></div>
+    <div className="page-heading"><h1>Edition concordance</h1><p>Find every occurrence of a source word or consecutive phrase, see its distribution, and open the exact passage in context.</p></div>
     {locale !== 'en' && <p className="availability-note">These controls use English. Scripture retains the selected edition’s original language and spelling.</p>}
     <section className="panel" aria-labelledby="concordance-query-heading">
       <h2 id="concordance-query-heading">Choose words and source</h2>

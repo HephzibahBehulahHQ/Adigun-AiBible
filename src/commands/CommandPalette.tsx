@@ -67,7 +67,7 @@ export default function CommandPalette({ commands, onClose }: {
       aria-labelledby="command-palette-title" aria-describedby="command-palette-help"
       tabIndex={-1} onKeyDown={handleKeys}>
       <header className="command-heading">
-        <div><span className="eyebrow">QUICK NAVIGATION</span><h2 id="command-palette-title">Command palette</h2></div>
+        <div><h2 id="command-palette-title">Command palette</h2></div>
         <button type="button" className="command-close" aria-label="Close command palette" onClick={onClose}>Close</button>
       </header>
       <label className="command-search-label" htmlFor="command-search">Find a command</label>

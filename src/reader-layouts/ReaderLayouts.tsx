@@ -97,7 +97,7 @@ export default function ReaderLayouts({ settings, onApply, onClose }: Props) {
 
   return <div className="dialog-backdrop layouts-backdrop" onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <section className="layouts-dialog" role="dialog" aria-modal="true" aria-labelledby="reader-layouts-title" tabIndex={-1}>
-      <header><div><span className="eyebrow">YOUR READING WORKSPACE</span><h2 id="reader-layouts-title">Saved reader layouts</h2></div>
+      <header><div><h2 id="reader-layouts-title">Saved reader layouts</h2></div>
         <button type="button" className="secondary" aria-label="Close saved layouts" onClick={onClose}>Close</button></header>
       <p className="muted">Keep up to {MAX_LAYOUTS} layouts on this device. Each saves appearance, publisher display, the study inspector and 2–4 comparison pane choices. Your current passage, notes and reading history stay in their own workspaces.</p>
       <p className="layouts-current">Current appearance: {settings.theme} · {settings.fontSize}px · {settings.lineHeight} spacing · {settings.source.layout} · {settings.panes.length} comparison panes</p>

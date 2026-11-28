@@ -16,7 +16,7 @@ export default class AppErrorBoundary extends Component<Props, State> {
     return (
       <main id="main" className="app" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: '24px' }}>
         <section className="panel" role="alert" aria-labelledby="app-recovery-title" style={{ maxWidth: '560px', width: '100%' }}>
-          <span className="eyebrow">Adigun-AiBible</span>
+
           <h1 id="app-recovery-title">This view could not be opened</h1>
           <p>A problem interrupted this view. You can reload the application or return to the Bible reader. Neither action clears your saved study data.</p>
           <div className="button-row">

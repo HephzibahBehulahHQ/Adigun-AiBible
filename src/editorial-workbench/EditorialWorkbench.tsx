@@ -73,7 +73,7 @@ export default function EditorialWorkbench({ reference, locale, onOpenReference 
   const previewCounts = workspace.state && incoming ? previewDraftImport(workspace.state, incoming) : null;
   const changes = draft ? writingDiff(draft.original, draft.writing) : [];
   return <div className="page tool-page editorial-workbench">
-    <div className="page-heading"><span className="eyebrow">SOURCE INVENTORY · PRIVATE EDITORIAL PREPARATION</span><h1>Coverage and editorial workbench</h1><p>Inspect real source coverage and prepare source-linked drafts for human review.</p></div>
+    <div className="page-heading"><h1>Coverage and editorial workbench</h1><p>Inspect real source coverage and prepare source-linked drafts for human review.</p></div>
     {locale !== 'en' && <p className="availability-note">Workbench controls currently use English. The writing language is recorded separately; no translation or native-language review is implied.</p>}
     <div className="button-row" aria-label="Editorial workbench sections">{([['coverage','Coverage explorer'],['drafts','Private author drafts'],['acquisition','Acquisition research']] as const).map(([value, label]) => <button key={value} className={tab === value ? 'primary' : 'secondary'} aria-pressed={tab === value} onClick={() => setTab(value)}>{label}</button>)}</div>
     <p className="availability-note">These are preparation tools. Authenticated reviewer access is not configured here. Human approval and publication remain controlled by the existing verified reviewer registry and publication checks.</p>
