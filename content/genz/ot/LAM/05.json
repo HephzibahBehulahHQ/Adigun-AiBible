@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "LAM",
+  "bookName": "Lamentations",
+  "chapterNumber": 5,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:LAM:5:1",
+      "text": "LORD, remember what happened to us. Look at us and see our disgrace."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:LAM:5:2",
+      "text": "Our inheritance went to strangers. Our homes went to foreigners."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:LAM:5:3",
+      "text": "We’re orphans with no fathers, and our mothers are like widows."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:LAM:5:4",
+      "text": "We have to pay for the water we drink. They sell us our own wood."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:LAM:5:5",
+      "text": "The people chasing us are right on our necks. We’re exhausted and get no rest."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:LAM:5:6",
+      "text": "We’ve reached out to Egypt and Assyria just to get enough bread to eat."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:LAM:5:7",
+      "text": "Our ancestors sinned and are gone. We’re carrying the weight of their wrongdoing."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:LAM:5:8",
+      "text": "Servants rule over us, and nobody can get us out of their grip."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:LAM:5:9",
+      "text": "We risk our lives to get bread because there’s a sword in the wilderness."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:LAM:5:10",
+      "text": "Our skin has gone dark like an oven because of the burning heat of hunger."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:LAM:5:11",
+      "text": "They raped women in Zion and young women in Judah’s towns."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:LAM:5:12",
+      "text": "They hung officials up by their hands. They showed no respect to the elders."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:LAM:5:13",
+      "text": "Young men haul millstones. Children trip under loads of wood."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:LAM:5:14",
+      "text": "The elders have stopped gathering at the gate, and the young men have stopped making music."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:LAM:5:15",
+      "text": "The joy in our hearts is gone. Our dancing has turned into mourning."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:LAM:5:16",
+      "text": "The crown has fallen off our heads. We’re in trouble because we’ve sinned!"
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:LAM:5:17",
+      "text": "That’s why our hearts are giving out. That’s why our eyes are growing dim:"
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:LAM:5:18",
+      "text": "Mount Zion has been left deserted. Foxes roam around on it."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:LAM:5:19",
+      "text": "You stay forever, LORD. Your throne lasts from generation to generation."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:LAM:5:20",
+      "text": "Why do you forget us forever? Why have you left us for so long?"
+    },
+    {
+      "number": 21,
+      "sourceRef": "eng-web:LAM:5:21",
+      "text": "Bring us back to you, LORD, and we’ll come back. Give us days like the ones we had before."
+    },
+    {
+      "number": 22,
+      "sourceRef": "eng-web:LAM:5:22",
+      "text": "But you’ve completely rejected us. You’re so angry with us."
+    }
+  ]
+}
