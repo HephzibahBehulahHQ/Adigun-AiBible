@@ -160,7 +160,10 @@ test('reading language keeps the passage and uses the selected source editions',
     await expect(page).toHaveURL(new RegExp('JHN/3.*verse=16.*end=17.*edition='+edition));
     const path = edition === 'eng-web' ? '../data/books/JHN.json' : '../data/editions/'+edition+'/books/JHN.json';
     const book = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-    await expectSourceVerse(page, 16, book.chapters[2].verses.find((row: { number: number }) => row.number === 16).text);
+    const chapter = book.chapters.find((row: { number: number }) => row.number === 3);
+    for (const verse of [16, 17]) {
+      await expectSourceVerse(page, verse, chapter.verses.find((row: { number: number }) => row.number === verse).text);
+    }
   }
 });
 
