@@ -1,6 +1,12 @@
 # Project status
 
-## Current release and active bounded continuation — 14 November 2026
+## Current product and release status
+
+The [public reader](https://adigun-aibible.hephzibahbehulah.com/) serves the complete 66-book Adigun Edition. The reading switch and edition catalog prioritize English, Adigun, Deutsch, Yorùbá, and Nigerian Pidgin. Browser and production checks verified that edition and Pidgin selection survive passage changes and that Parallel Versions displays linked passages. The header opens account sign-in while public reading remains available. The Editorial Workbench is local-only in the default production build.
+
+See [the current global menu audit](NEXT_TASKS.md) for remaining work. The dated entries below are release history.
+
+## Release history and then-active work — 14 November 2026
 
 - Adigun Edition authoring: the owner directed creation of an original edition from the project's public-domain WEB text, covering all 66 books. Genesis 1–21, all 548 verses, are staged as completed Old Testament chapter candidates; separate Old and New Testament authoring paths are defined in [AGENTS.md](../../AGENTS.md). Candidate text is not yet installed in the reader.
 - Current source review: eBible.org's King James (Authorized) Version (`eng-kjv2006`), standardized 1769 text, was structurally verified at 66 books, 1,189 chapters and 31,102 records. Its publisher grants public-domain status outside the UK but cites UK letters-patent restrictions; because the static release cannot select by country, the candidate remains metadata-only and is not installed. Evidence and hashes are in [the source review](../KJV_2006_SOURCE_REVIEW.md).

@@ -17,7 +17,7 @@ function initialGeometry() {
 export default function Copilot(props: Props) {
   const [open,setOpen]=useState(false), [max,setMax]=useState(false), [input,setInput]=useState('');
   const [geometry,setGeometry]=useState(initialGeometry), [geometryMessage,setGeometryMessage]=useState('');
-  const [reply,setReply]=useState('Choose a study tool. These actions work locally; a generative AI service is not connected.');
+  const [reply,setReply]=useState('Choose a study tool.');
   const launcher=useRef<HTMLButtonElement>(null), panel=useRef<HTMLDivElement>(null);
   const pointer=useRef<{x:number;y:number;geometry:BotGeometry;kind:'move'|'resize'}|null>(null);
   const changeGeometry=(next:Partial<BotGeometry>)=>setGeometry(previous=>clampGeometry({...previous,...next},viewport()));

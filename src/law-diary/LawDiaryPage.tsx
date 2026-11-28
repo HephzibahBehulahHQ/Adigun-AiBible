@@ -34,7 +34,7 @@ function Quotation({ citation, editionId, onOpenReference }: { citation: BibleCi
     <div className="ld-source-text" lang={excerpt.edition.language}>{excerpt.verses.map(verse => <p key={verse.number}><sup>{chapter}:{verse.number}</sup> {verse.text}</p>)}</div>
     <details className="ld-context"><summary>Surrounding source context</summary><p className="muted small">The selected passage with up to two available verses before and after it.</p><div lang={excerpt.edition.language}>{excerpt.context.map(verse => <p key={verse.number}><sup>{chapter}:{verse.number}</sup> {verse.text}</p>)}</div></details>
     {citation.type === 'bible' && <button className="secondary" onClick={() => onOpenReference(bibleReference(citation, editionId))}>Open {sourceLabel(citation)} in reader</button>}
-    <details className="ld-source-credit"><summary>Edition, revision and attribution</summary><p className="ld-credit-text">{sourceCredit(excerpt.edition)}</p><p className="ld-hash">Source SHA-256: {excerpt.edition.sha256 || 'Not supplied'}</p><a href={excerpt.edition.sourceUrl} target="_blank" rel="noreferrer">Publisher source</a></details>
+    <details className="ld-source-credit"><summary>Edition, revision and attribution</summary><p className="ld-credit-text">{sourceCredit(excerpt.edition)}</p><a href={excerpt.edition.sourceUrl} target="_blank" rel="noreferrer">Publisher source</a></details>
   </div>;
 }
 
