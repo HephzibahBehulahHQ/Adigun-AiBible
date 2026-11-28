@@ -72,3 +72,15 @@ test('the sources page keeps publisher links and removes internal coverage and r
   await expect(page.getByText('How interpretation is reviewed', { exact: true })).toHaveCount(0);
   await expect(source.getByRole('table')).toHaveCount(0);
 });
+
+test('public navigation omits the editorial workbench and acquisition notes', async ({ page }) => {
+  await page.goto('#/tools/GEN/1?edition=eng-web');
+  await expect(page.getByRole('heading', { name: 'Study tools', exact: true })).toBeVisible();
+  await expect(page.getByText('Coverage and editorial workbench', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Open command palette' }).click();
+  await page.getByRole('searchbox', { name: 'Find a command' }).fill('editorial workbench');
+  await expect(page.getByRole('button', { name: /Coverage and editorial workbench/ })).toHaveCount(0);
+  await page.goto('#/settings/GEN/1?edition=eng-web');
+  await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
+  await expect(page.getByText(/documented acquisition and permission checks/)).toHaveCount(0);
+});
