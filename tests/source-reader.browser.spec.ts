@@ -173,12 +173,21 @@ test('Adigun New Testament preserves empty source positions and opens Revelation
 test('reading language keeps the passage and uses the selected source editions', async ({ page }) => {
   await page.goto('#/read/JHN/3?verse=16&end=17&edition=eng-web');
   const language = page.getByRole('combobox', { name: 'Reading language' });
-  for (const edition of ['yor', 'deu1912', 'spaonbv', 'fra-lsg1910', 'hausa2020', 'igbo2020', 'eng-web']) {
+  for (const edition of [
+    'yor', 'deu1912', 'spaonbv', 'fra-lsg1910', 'hausa2020', 'igbo2020',
+    'arb-vandyck', 'mya-judson1840', 'ces-kralicka1613', 'hrv-saric', 'nld-1917',
+    'ldb-duya2024', 'epo-londona', 'hat-1985', 'haw-1868', 'ita-diodati1885',
+    'lat-clementine1598', 'mdyeth', 'rus-synodal', 'srp-danicic-karadzic', 'spa-simple2026',
+    'tdx-tandroy', 'thafb', 'ton-revised-west', 'ukr-kulish1905', 'vie-cadman', 'eng-web',
+  ]) {
     await language.selectOption(edition);
     await expect(page).toHaveURL(new RegExp('JHN/3.*verse=16.*end=17.*edition='+edition));
     const path = edition === 'eng-web' ? '../data/books/JHN.json' : '../data/editions/'+edition+'/books/JHN.json';
     const book = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-    await expectSourceVerse(page, 16, book.chapters[2].verses.find((row: { number: number }) => row.number === 16).text);
+    const chapter = book.chapters.find((row: { number: number }) => row.number === 3);
+    for (const verse of [16, 17]) {
+      await expectSourceVerse(page, verse, chapter.verses.find((row: { number: number }) => row.number === verse).text);
+    }
   }
 });
 
