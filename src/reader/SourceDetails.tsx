@@ -65,7 +65,7 @@ function SourceDetailsPanel({ detail, manifest, onClose, onOpenReference }: Sour
   const ranges = location ? sourceReferenceRanges(location, manifest) : null;
   const visiblePreview = preview.location === location ? preview : { location, loading: true, error: '', passages: [] };
   return <section className="source-detail-drawer" ref={panel} tabIndex={-1} aria-label="Publisher source details" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); } }}>
-    <div className="source-detail-heading"><div><span className="eyebrow">PUBLISHER {detail.kind === 'footnote' ? 'FOOTNOTE' : 'HEADING'}</span><h2>{detail.title}</h2></div><button type="button" className="text-button" onClick={onClose} aria-label="Close publisher source details">Close</button></div>
+    <div className="source-detail-heading"><div><h2>{detail.title}</h2></div><button type="button" className="text-button" onClick={onClose} aria-label="Close publisher source details">Close</button></div>
     <p className="source-note-body" lang={manifest.edition.language}>{detail.text}</p>
     <p className="source-detail-credit">{manifest.edition.name}. This annotation is supplied by the publisher and is separate from the verse wording.</p>
     {links.error && <p role="alert">{links.error}</p>}

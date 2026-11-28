@@ -127,7 +127,7 @@ export default function BlindInterpretationWorkspace({ reference, locale = 'en',
     <p>Two readings cannot represent all Christian traditions or the diversity within them. Source labels are withheld until you deliberately reveal them. This does not make the interpretations anonymous outside this exercise.</p>
     <section className="panel bi-scripture" aria-labelledby="bi-passage-heading"><h2 id="bi-passage-heading">1. Read the passage in context</h2><h3>{blindChallenge.title}</h3><p>{blindChallenge.question}</p>
       {loadError ? <div><p role="alert">{loadError} No alternative edition is substituted.</p><button className="secondary" disabled={pending} onClick={() => setAttempt(value => value + 1)}>Retry challenge source</button></div> : !passage ? <p role="status">Opening the exact selected Bible edition…</p> : <>
-        <p className="source-label">{passage.edition.name} · exact source wording</p>
+        <p className="source-label">{passage.edition.name}</p>
         {passage.missing.length > 0 && <p role="alert">This edition lacks verse number(s) {passage.missing.join(', ')} required by the exercise. Available wording is shown unchanged; a new reflection and source reveal are unavailable.</p>}
         <div lang={passage.edition.language}>{passage.verses.map(verse => <p key={verse.number}><sup>5:{verse.number}</sup> {verse.text}</p>)}</div>
         <details><summary>Surrounding context · Matthew 5:{blindChallenge.contextStart}–{blindChallenge.contextEnd}</summary><div lang={passage.edition.language}>{passage.context.map(verse => <p key={verse.number}><sup>5:{verse.number}</sup> {verse.text}</p>)}</div><p className="muted small">Source numbering is retained, including any gaps in this edition.</p></details>
