@@ -155,6 +155,12 @@ test('Adigun Edition opens its own Genesis text without an overlay or fallback',
   await expect(page.getByRole('heading', { name: 'Jeremiah 52', exact: true })).toBeVisible();
   await expectSourceVerse(page, 34, readAdigun('JER').chapters[51].verses[33].text);
   await page.getByRole('button', { name: 'Next chapter' }).click();
+  await expect(page.getByRole('heading', { name: 'Lamentations 1', exact: true })).toBeVisible();
+  await expectSourceVerse(page, 1, readAdigun('LAM').chapters[0].verses[0].text);
+  await page.goto('#/read/LAM/5?verse=22&edition=adigun-edition');
+  await expect(page.getByRole('heading', { name: 'Lamentations 5', exact: true })).toBeVisible();
+  await expectSourceVerse(page, 22, readAdigun('LAM').chapters[4].verses[21].text);
+  await page.getByRole('button', { name: 'Next chapter' }).click();
   await expect(page.getByRole('heading', { name: 'Matthew 1', exact: true })).toBeVisible();
   await expectSourceVerse(page, 1, readAdigun('MAT').chapters[0].verses[0].text);
 });
