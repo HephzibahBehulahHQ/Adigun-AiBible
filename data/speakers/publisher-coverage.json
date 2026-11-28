@@ -4,7 +4,7 @@
   "editions": [
     {
       "editionId": "adigun-edition",
-      "sourceSha256": "976e0170884088e5ec7a4eb1abf0206b96883420a6c6f46f9fc55bba1c87e4b3",
+      "sourceSha256": "1eeb434477b9b474b70341b471691bc0dccdb369605385c4fab8b402324ca1bb",
       "status": "publisher-metadata",
       "marker": "none",
       "offsetUnit": "not-applicable",
@@ -223,6 +223,12 @@
         },
         {
           "bookId": "ZEP",
+          "spans": 0,
+          "verses": 0,
+          "rejectedMetadata": 0
+        },
+        {
+          "bookId": "HAG",
           "spans": 0,
           "verses": 0,
           "rejectedMetadata": 0
