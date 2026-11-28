@@ -242,7 +242,7 @@ export default function EvidenceScanner({ onNavigate }: Props) {
             <div className="evidence-source-verses">{evidence.verses.map(verse => <p key={verse.number}><sup>{verse.number}</sup>{verse.text}</p>)}</div>
             <details><summary>Read surrounding context</summary><div className="evidence-context">{evidence.context.map(verse => <p key={verse.number}><strong>{verse.number}</strong> {verse.text || 'No main-text wording supplied at this verse position.'}</p>)}</div></details>
             <div className="button-row">{onNavigate && <button className="secondary" onClick={() => { if (!dirty || window.confirm('Open the full chapter? Save or export this working transcript first if you need to keep unsaved changes.')) onNavigate(evidence.reference); }}>Open full chapter</button>}<a href={evidence.sourceUrl} target="_blank" rel="noreferrer">Publisher source</a><a href={evidence.licenseUrl} target="_blank" rel="noreferrer">Source license</a></div>
-            <details className="small"><summary>Source attribution and integrity</summary><p>{evidence.attribution} · {evidence.license}</p><p>Passage SHA-256: <code>{evidence.passageHash}</code></p>{evidence.editionHash && <p>Edition source SHA-256: <code>{evidence.editionHash}</code></p>}</details>
+            <details className="small"><summary>Source attribution and integrity</summary><p>{evidence.attribution} · {evidence.license}</p></details>
           </section>)}
           <details><summary>Uncertainty and checking scope</summary><ul>{finding.uncertainty.map((item, index) => <li key={index}>{item}</li>)}</ul></details>
           <div className="evidence-review">

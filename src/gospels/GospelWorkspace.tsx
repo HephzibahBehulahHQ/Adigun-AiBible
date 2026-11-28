@@ -80,7 +80,7 @@ function GospelPaneCard({ selection, pane, editions, savedPassages, disabled, on
       </div>
       <button className="secondary" onClick={() => onOpenReference(reference)}>Open {referenceLabel(reference)} in reader</button>
       <details className="gospel-context"><summary>Surrounding source context</summary><p className="muted small">The complete source chapter, preserving its own numbering.</p><div className="gospel-source" lang={excerpt.edition.language} dir={sourceDirection(excerpt.edition.language)} style={{ fontFamily: sourceFont(excerpt.edition.language) }}>{excerpt.context.map(verse => <p key={verse.number}><sup>{reference.chapter}:{verse.number}</sup> <span>{verse.text}</span></p>)}</div></details>
-      <details className="gospel-attribution"><summary>Edition, revision and attribution</summary><p>{excerpt.attribution}</p><p>Source SHA-256: <span>{excerpt.sourceSha256}</span></p><a href={excerpt.edition.sourceUrl} target="_blank" rel="noreferrer">Publisher source</a>{excerpt.edition.noticePath && <a href={`${import.meta.env.BASE_URL}data/editions/${excerpt.edition.noticePath}`} target="_blank" rel="noreferrer">Complete source notice</a>}</details>
+      <details className="gospel-attribution"><summary>Edition, revision and attribution</summary><p>{excerpt.attribution}</p><a href={excerpt.edition.sourceUrl} target="_blank" rel="noreferrer">Publisher source</a>{excerpt.edition.noticePath && <a href={`${import.meta.env.BASE_URL}data/editions/${excerpt.edition.noticePath}`} target="_blank" rel="noreferrer">Complete source notice</a>}</details>
     </>}
   </article>;
 }

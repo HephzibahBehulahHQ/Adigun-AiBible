@@ -19,6 +19,6 @@ export default function RetellingPlayer({ recording, original, disabled=false }:
       <a className="retelling-download" href={url} download={recording.name}>Download original recording</a>
     </> : !error && <p role="status">Checking the saved original recording…</p>}
     {error && <p className="workspace-error" role="alert">{error} {!url && <button type="button" onClick={() => setRetry(value => value + 1)}>Retry original recording</button>}</p>}
-    <details><summary>Recording details and source</summary><p className="workspace-help">Recorded for {referenceLabel(recording.source.ref)}. Capture time is elapsed microphone time; decoded media duration has not been independently measured.</p><dl><dt>Original file</dt><dd>{recording.name}</dd><dt>Actual MIME</dt><dd>{recording.mimeType}</dd><dt>Original SHA-256</dt><dd>{recording.sha256}</dd><dt>Source edition revision</dt><dd>{recording.source.editionSha256}</dd></dl></details>
+    <details><summary>Recording details and source</summary><p className="workspace-help">Recorded for {referenceLabel(recording.source.ref)}. Capture time is elapsed microphone time; decoded media duration has not been independently measured.</p><dl><dt>Original file</dt><dd>{recording.name}</dd><dt>Actual MIME</dt><dd>{recording.mimeType}</dd><dt>Source edition revision</dt><dd>{recording.source.editionSha256}</dd></dl></details>
   </div>;
 }
