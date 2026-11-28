@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 11,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:11:1",
+      "text": "When Israel was a child, I loved him, and I called my son out of Egypt."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:11:2",
+      "text": "When they were called, they walked away from those who called them. They sacrificed to the Baals and burned incense to carved idols."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:11:3",
+      "text": "Yet I was the one who taught Ephraim to walk. I took them by the arms, but they didn't realize I was the one who healed them."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:11:4",
+      "text": "I drew them with gentle cords, with bonds of love. I was like someone lifting the yoke from their necks. I bent down to feed them."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:11:5",
+      "text": "They won't go back to Egypt. Instead, the Assyrian will be their king, because they refused to repent."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HOS:11:6",
+      "text": "The sword will fall on their cities, destroy the bars of their gates, and put an end to their plans."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HOS:11:7",
+      "text": "My people are determined to turn away from me. Though they call to the Most High, he will certainly not lift them up."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HOS:11:8",
+      "text": "How can I give you up, Ephraim? How can I hand you over, Israel? How can I make you like Admah or treat you like Zeboiim? My heart turns within me, and my compassion stirs."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HOS:11:9",
+      "text": "I will hold back my fierce anger. I will not come back to destroy Ephraim. I am God, the Holy One among you, and I am no mortal. I won't come in wrath."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:HOS:11:10",
+      "text": "They will follow the LORD, who will roar like a lion. When he roars, his children will come trembling from the west."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:HOS:11:11",
+      "text": "They will come trembling like a bird from Egypt and like a dove from Assyria. I will settle them in their homes,\" says the LORD."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:HOS:11:12",
+      "text": "Ephraim surrounds me with lies, and the house of Israel with deceit. Judah still strays from God and is unfaithful to the Holy One."
+    }
+  ]
+}
