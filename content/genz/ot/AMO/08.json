@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "AMO",
+  "bookName": "Amos",
+  "chapterNumber": 8,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:AMO:8:1",
+      "text": "This is what the Lord GOD showed me: a basket of summer fruit."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:AMO:8:2",
+      "text": "He asked, \"Amos, what do you see?\" I said, \"A basket of summer fruit.\" Then the LORD said to me, \"The end has come for my people Israel. I won't spare them again."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:AMO:8:3",
+      "text": "On that day the songs of the temple will turn to wailing,\" says the Lord GOD. \"There will be many bodies. They will be thrown out everywhere in silence."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:AMO:8:4",
+      "text": "Hear this, you who want to swallow up the needy and bring the poor of the land to ruin."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:AMO:8:5",
+      "text": "You say, 'When will the new moon be over so we can sell grain? When will the Sabbath end so we can sell wheat? We'll shrink the ephah, make the shekel heavier, and cheat with dishonest scales."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:AMO:8:6",
+      "text": "We'll buy the poor for silver and the needy for a pair of sandals, and sell even the sweepings with the wheat.'\""
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:AMO:8:7",
+      "text": "The LORD has sworn by the pride of Jacob, \"I will never forget anything they have done."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:AMO:8:8",
+      "text": "Won't the land tremble because of this and everyone who lives in it mourn? The whole land will rise like the Nile, churn, and sink again like the river of Egypt."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:AMO:8:9",
+      "text": "On that day,\" says the Lord GOD, \"I will make the sun go down at noon and darken the earth in broad daylight."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:AMO:8:10",
+      "text": "I'll turn your festivals into mourning and all your songs into laments. I'll put sackcloth on every body and make every head bald. I'll make it like mourning for an only son, and its end will be like a bitter day."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:AMO:8:11",
+      "text": "The days are coming,\" says the Lord GOD, \"when I will send a famine across the land. People will hunger to hear the LORD's words rather than for bread or water."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:AMO:8:12",
+      "text": "They will wander from sea to sea and from north to east. They will run back and forth looking for the word of the LORD, but they won't find it."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:AMO:8:13",
+      "text": "On that day the beautiful young women and the young men will faint from thirst."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:AMO:8:14",
+      "text": "Those who swear by the sin of Samaria and say, 'As your god lives, Dan,' or 'As the way of Beersheba lives,' will fall and never rise again.\""
+    }
+  ]
+}
