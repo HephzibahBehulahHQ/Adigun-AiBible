@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
 test.use({ serviceWorkers: 'block' });
+test.skip(process.env.ADIGUN_EDITORIAL_PREVIEW !== 'true', 'Requires the editorial preview build.');
 const coverageRoute = '#/editorial-workbench/GEN/1?verse=1&edition=eng-web';
 const metric = (scope: Locator, label: string) => scope.getByText(label, { exact: true }).locator('..').locator('dd');
 async function openCoverage(page: Page) {

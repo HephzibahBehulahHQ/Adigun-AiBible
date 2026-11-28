@@ -35,3 +35,5 @@ Adigun is creating an original English Bible edition called **Adigun Edition**. 
 ## Public interface copy
 
 Keep developer notes, provider IDs, internal tags, review status, and acquisition commentary in repository records. Public views show reading content, edition names, controls, essential status messages, and required attribution.
+
+The Editorial Workbench is available in the local Vite dev server. For its browser tests, build with Vite mode "editorial" and set ADIGUN_EDITORIAL_PREVIEW=true when running Playwright. Deploy the default production build.

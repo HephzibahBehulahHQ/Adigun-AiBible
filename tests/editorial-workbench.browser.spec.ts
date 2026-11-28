@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 test.use({ serviceWorkers: 'block' });
+test.skip(process.env.ADIGUN_EDITORIAL_PREVIEW !== 'true', 'Requires the editorial preview build.');
 
 test('editorial drafts retain exact source evidence, private notes and unreviewed review export', async ({ page }) => {
   await page.goto('#/editorial-workbench/GEN/1?verse=1&end=2&edition=eng-web');

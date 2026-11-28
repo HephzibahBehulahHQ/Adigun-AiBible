@@ -6,7 +6,7 @@ test('advanced workspaces render real source content on desktop, mobile and narr
   const normal = mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
   const views = [
     ['speakers', 'Speaker Explorer', 'eng-bsb'],
-    ['editorial-workbench', 'Coverage and editorial workbench', 'eng-web'],
+    ...(process.env.ADIGUN_EDITORIAL_PREVIEW === 'true' ? [['editorial-workbench', 'Coverage and editorial workbench', 'eng-web']] : []),
     ['linguistics', 'Original-language study', 'eng-web'],
     ['time-travel', 'Bible Time Travel', 'eng-web'],
     ['nearby', 'Nearby study room', 'eng-web'],
