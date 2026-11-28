@@ -71,6 +71,7 @@ test('the sources page keeps publisher links and removes internal coverage and r
   await expect(page.getByText('Availability by reading choice', { exact: true })).toHaveCount(0);
   await expect(page.getByText('How interpretation is reviewed', { exact: true })).toHaveCount(0);
   await expect(source.getByRole('table')).toHaveCount(0);
+  await expect(page.getByText(/no source annotation coverage is claimed/i)).toHaveCount(0);
 });
 
 test('public navigation omits the editorial workbench and acquisition notes', async ({ page }) => {
