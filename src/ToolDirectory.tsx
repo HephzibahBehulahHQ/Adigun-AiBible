@@ -27,7 +27,7 @@ const tools = [
 
 export default function ToolDirectory({ onNavigate }: { onNavigate: (view: View) => void }) {
   return <div className="page" lang="en">
-    <div className="page-heading"><span className="eyebrow">READ. LISTEN. REMEMBER.</span><h1>Study tools</h1><p>Choose a tool for the passage you are reading. Personal writing and family files stay on this device.</p></div>
+    <div className="page-heading"><h1>Study tools</h1><p>Choose a tool for the passage you are reading. Personal writing and family files stay on this device.</p></div>
     <div className="study-tools-grid">{tools.map(({ view, icon: Icon, title, description }) => <article className="panel" key={view}>
       <Icon aria-hidden="true" size={26}/><h2>{title}</h2><p>{description}</p><button className="secondary" onClick={() => onNavigate(view)}>Open {title.toLowerCase()}<ArrowRight size={16} aria-hidden="true"/></button>
     </article>)}</div>

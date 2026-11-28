@@ -78,7 +78,7 @@ export default function WidgetCard({ reference, locale, editionId, onOpenReferen
   }
 
   return <div className="page widget-page" lang="en">
-    <header className="page-heading"><span className="eyebrow">A VERSE TO KEEP NEAR</span><h1>Lock-screen verse card</h1><p>Create a portrait image with space for your phone’s clock. This is a web image export; set the downloaded image as wallpaper using your device’s own controls.</p></header>
+    <header className="page-heading"><h1>Lock-screen verse card</h1><p>Create a portrait image with space for your phone’s clock. This is a web image export; set the downloaded image as wallpaper using your device’s own controls.</p></header>
     {locale !== 'en' && <p className="widget-help">(EN fallback) · Card controls await reviewed translation. The verse keeps the selected source language.</p>}
     {reference.endVerse && reference.endVerse !== reference.verse && <p className="widget-help">Your reader selection is a range. This single-verse format uses {reference.bookId} {reference.chapter}:{reference.verse}; use Share Studio for the complete range.</p>}
     <div className="widget-layout">

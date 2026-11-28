@@ -121,7 +121,7 @@ export default function BlindInterpretationWorkspace({ reference, locale = 'en',
     downloadPrivateFile(`interpretation-${draft.id}.txt`, `${dirty ? 'UNSAVED WORKING COPY\n\n' : ''}${reflectionExport(draft, blindChallenge)}`, 'text/plain;charset=utf-8');
   }
   return <section className="page tool-page bi-page" aria-labelledby="blind-interpretation-title">
-    <header className="page-heading"><span className="eyebrow">READ · REASON · REVEAL · REVISIT</span><h1 id="blind-interpretation-title">Blind interpretation workspace</h1><p>Evaluate two historical readings before seeing their authors and associated traditions. Record your reasons, then return to the passage after the reveal.</p></header>
+    <header className="page-heading"><h1 id="blind-interpretation-title">Blind interpretation workspace</h1><p>Evaluate two historical readings before seeing their authors and associated traditions. Record your reasons, then return to the passage after the reveal.</p></header>
     <p className="availability-note">AI-assisted research preview · human editorial and tradition review pending. This is an optional reflection exercise, with no right-answer score or denomination score.</p>
     {locale !== 'en' && <p className="availability-note">Exercise controls and research summaries currently use English. Scripture retains the selected source language. No reviewed translation of this exercise is claimed.</p>}
     <p>Two readings cannot represent all Christian traditions or the diversity within them. Source labels are withheld until you deliberately reveal them. This does not make the interpretations anonymous outside this exercise.</p>

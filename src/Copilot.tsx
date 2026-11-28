@@ -66,7 +66,7 @@ export default function Copilot(props: Props) {
         <button type="button" className="icon-button" onClick={()=>setMax(value=>!value)} aria-label={max?'Restore assistant':'Maximize assistant'}>{max?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
         <button type="button" className="icon-button" onClick={close} aria-label="Close assistant"><X size={17}/></button>
       </header>
-      <div className="bot-content"><span className="eyebrow">YOUR PASSAGE</span><h3>{props.selected}</h3><p className="muted">Choose a local action. Private notes stay on this device.</p>
+      <div className="bot-content"><h3>{props.selected}</h3><p className="muted">Choose a local action. Private notes stay on this device.</p>
         <div className="bot-tools" aria-label="Available local capabilities">
           <button type="button" onClick={()=>{const changed=props.onBookmark();setReply(changed?'Bookmark selection updated. Check the device-storage status for save confirmation.':'Study storage is still opening or unavailable. Check its status before saving.');}}><Bookmark size={17}/>Bookmark selected verse</button>
           <button type="button" onClick={()=>{close();props.onNote();}}><FileText size={17}/>Write a private note</button>

@@ -56,7 +56,7 @@ export default function PersonalWorkspace(props:WorkspaceProps) {
     } catch (reason) { setTransferError(reason instanceof Error ? reason.message : 'The selected backup could not be imported.'); }
   }
   return <div className="page workspace-page">
-    <header className="page-heading"><span className="eyebrow">Your private study</span><h1>Personal workspace</h1><p>Prayer, collections, reflection and learning belong to you. This workspace is stored in this browser on this device.</p></header>
+    <header className="page-heading"><h1>Personal workspace</h1><p>Prayer, collections, reflection and learning belong to you. This workspace is stored in this browser on this device.</p></header>
     <div className="workspace-status"><p role="status" aria-live="polite">{status}</p><div className="button-row"><button type="button" disabled={busy} onClick={() => { if (requestRetellingNavigation()) void reload(); }}>Reload workspace</button><button type="button" disabled={busy || !canUndo} onClick={() => { if (requestRetellingNavigation()) void undoLast(); }}>Undo last change</button></div></div>
     {error && <p className="workspace-error" role="alert">{error}</p>}
     {state && <>

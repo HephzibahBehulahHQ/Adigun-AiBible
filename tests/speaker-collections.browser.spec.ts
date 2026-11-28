@@ -120,7 +120,7 @@ test('private speech collections save exact publisher pins, reopen full context 
   await page.reload(); await openCollection(page, title);
   await collections(page).getByRole('button', { name: 'Read saved speech', exact: true }).click();
   await expect(savedSpeech(page).locator('blockquote')).toHaveText(sourceSpeech().text);
-  await expect(savedSpeech(page)).toContainText('Publisher annotation · not independent review');
+  await expect(savedSpeech(page)).not.toContainText('Publisher annotation · not independent review');
   await expect(savedSpeech(page).locator('.speaker-full-verse')).toHaveText(sourceSpeech().verse.text);
   expect(await stored(page)).toEqual(original);
   await savedSpeech(page).getByRole('button', { name: 'Open saved speech context', exact: true }).click();

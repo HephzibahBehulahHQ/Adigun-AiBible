@@ -107,7 +107,7 @@ export default function AudioReader({ reference, onOpenReference }: { reference:
   const languages = [...new Set([...(state?.entries.map(entry => languageKey(entry.language)) || []), languageKey(manifest?.edition.language || 'en')])];
 
   return <div className="page tool-page audio-page">
-    <header className="page-heading"><span className="eyebrow">LISTEN AT YOUR PACE</span><h1><Headphones size={28} aria-hidden="true" /> Audio reader</h1><p>Build a private listening queue from installed source editions. This reader uses your browser’s reported voices; recorded narration and Quran recitation are separate collections.</p></header>
+    <header className="page-heading"><h1><Headphones size={28} aria-hidden="true" /> Audio reader</h1><p>Build a private listening queue from installed source editions. This reader uses your browser’s reported voices; recorded narration and Quran recitation are separate collections.</p></header>
     <p className="audio-save-status" role="status">{saving ? 'Saving listening changes…' : saveStatus}</p>
     {storageError && <div className="availability-note" role="alert"><p>{storageError}</p><button type="button" className="secondary" disabled={saving || active} onClick={() => void reload()}>Reload saved listening data</button></div>}
     {notice && <p role="status">{notice}</p>}

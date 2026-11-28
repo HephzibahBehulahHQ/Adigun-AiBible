@@ -6,7 +6,7 @@ const path=(view:string)=>`#/${view}/JHN/3?verse=16&edition=eng-web`;
 
 test('edition catalog opens genuine sources and compares explicitly numbered passages',async({page})=>{
   await page.goto(path('editions'));await expect(page.getByRole('heading',{name:'Bible editions',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Parallel versions · 2–5',exact:true}).click();
+  await page.getByRole('button',{name:'Parallel versions',exact:true}).click();
   await expect(page.locator('.edition-pane')).toHaveCount(2);await expect(page.locator('.edition-pane').first()).toContainText(verse);
   await page.getByRole('button',{name:'Add version',exact:true}).click();await expect(page.locator('.edition-pane')).toHaveCount(3);
   await page.getByRole('button',{name:'Add version',exact:true}).click();await expect(page.locator('.edition-pane')).toHaveCount(4);

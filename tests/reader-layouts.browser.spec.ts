@@ -211,7 +211,7 @@ test('named layouts restore appearance and source presentation, preserve the pas
 test('a layout retains linked and independent comparison-pane choices across apply', async ({ page }) => {
   await openReader(page);
   await page.evaluate(() => { location.hash = '#/editions/JHN/3?verse=16&end=17&edition=eng-bsb'; });
-  await page.getByRole('button', { name: 'Parallel versions · 2–5', exact: true }).click();
+  await page.getByRole('button', { name: 'Parallel versions', exact: true }).click();
   await page.getByLabel('Version 1', { exact: true }).selectOption('eng-asv');
   await page.getByLabel('Version 2', { exact: true }).selectOption('yor');
   const first = page.locator('.edition-pane').nth(0);

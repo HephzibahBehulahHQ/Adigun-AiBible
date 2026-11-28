@@ -82,7 +82,7 @@ export default function MultiPassageCards({ reference }: { reference: Reference 
 
   const page = prepared?.layout.pages[index];
   return <section className="multi-cards panel" aria-labelledby={`${alternativeId}-title`} lang="en">
-    <header><span className="eyebrow">PASSAGE CARD COLLECTION</span><h2 id={`${alternativeId}-title`}>Multiple cards and bilingual text</h2><p>Keep a longer passage readable across separate images. Each card retains its source label and attribution.</p></header>
+    <header><h2 id={`${alternativeId}-title`}>Multiple cards and bilingual text</h2><p>Keep a longer passage readable across separate images. Each card retains its source label and attribution.</p></header>
     <div className="multi-cards-content">
       <div className="multi-cards-controls">
         <label>Passage for the cards<select aria-label="Multi-card passage" value={wholeChapter ? 'chapter' : 'selection'} onChange={event => { invalidate(); setWholeChapter(event.target.value === 'chapter'); }}><option value="selection">Selected verses · {reference.bookId} {reference.chapter}:{reference.verse}{reference.endVerse && reference.endVerse !== reference.verse ? `–${reference.endVerse}` : ''}</option><option value="chapter">Whole chapter · {reference.bookId} {reference.chapter}</option></select></label>

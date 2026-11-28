@@ -26,7 +26,7 @@ test('real publisher spans retain exact boundaries and source context at 320px',
   const result = await loadJohn(page);
   await expect(result.locator('blockquote')).toHaveText(markedText);
   expect(markedText).not.toContain('Jesus replied');
-  await expect(result).toContainText('Publisher annotation · not independent review');
+  await expect(result).not.toContainText('Publisher annotation · not independent review');
   await result.locator('summary').click();
   await expect(result.locator('.speaker-full-verse')).toHaveText(sourceVerse.text);
   await expect(result.locator('mark')).toHaveText(markedText);
