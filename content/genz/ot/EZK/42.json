@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "EZK",
+  "bookName": "Ezekiel",
+  "chapterNumber": 42,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:EZK:42:1",
+      "text": "He brought me out to the outer court by the north route. Then he took me into the room opposite the separate area and across from the building to the north."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:EZK:42:2",
+      "text": "The north door faced the side that was a hundred cubits long, and the width was fifty cubits."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:EZK:42:3",
+      "text": "Across from the twenty cubits of the inner court and across from the outer court's pavement were facing galleries on three levels."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:EZK:42:4",
+      "text": "In front of the rooms was an inward walk ten cubits wide, with a passage one cubit wide. Their doors faced north."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:EZK:42:5",
+      "text": "The upper rooms were shorter because the galleries took up more space there than on the lower and middle levels."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:EZK:42:6",
+      "text": "The rooms were on three stories and had no pillars like those in the courts. So the top level was set farther back than the lower and middle levels."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:EZK:42:7",
+      "text": "The outer wall alongside the rooms, facing the outer court, was fifty cubits long."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:EZK:42:8",
+      "text": "The rooms facing the outer court ran fifty cubits, while those facing the temple ran a hundred cubits."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:EZK:42:9",
+      "text": "Below these rooms was an entrance on the east side for anyone coming in from the outer court."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:EZK:42:10",
+      "text": "There were rooms within the thickness of the east wall of the court, in front of the separate area and the building."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:EZK:42:11",
+      "text": "The walkway before them looked like the one by the north rooms. Their length and width were the same, and their exits and doors were arranged the same way."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:EZK:42:12",
+      "text": "Like the doors of the south rooms, there was a door at the head of the passage directly in front of the east wall, where you enter the rooms."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:EZK:42:13",
+      "text": "He told me, “The north and south rooms opposite the separate area are holy rooms. The priests who come near the LORD will eat the most holy things there. They'll put the most holy things there with the grain offering, the sin offering, and the guilt offering, because the place is holy."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:EZK:42:14",
+      "text": "When the priests enter, they must leave their service garments in the holy place before going out to the outer court, because those garments are holy. Then they'll put on other clothes and go to the area for the people.”"
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:EZK:42:15",
+      "text": "When he'd finished measuring inside the temple, he led me out through the east gate and measured the area all around."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:EZK:42:16",
+      "text": "He measured the east side with the measuring reed. It was five hundred reeds."
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:EZK:42:17",
+      "text": "He measured the north side with the measuring reed. It was five hundred reeds."
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:EZK:42:18",
+      "text": "He measured the south side with the measuring reed. It was five hundred reeds."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:EZK:42:19",
+      "text": "He turned to the west side and measured it with the measuring reed. It was five hundred reeds."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:EZK:42:20",
+      "text": "He measured all four sides. A wall surrounded it, five hundred cubits long and five hundred cubits wide, to separate what was holy from what was common."
+    }
+  ]
+}
