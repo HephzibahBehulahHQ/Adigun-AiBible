@@ -1,13 +1,12 @@
 # Deployment
 
-The public product is hosted at https://adigun-aibible.hephzibahbehulah.com/.
+The public hostname is adigun-aibible.hephzibahbehulah.com. The Cloudflare production Worker `adigunaibible-product` serves its own static assets from `dist/` and handles the account and reader-translation endpoints. GitHub Actions separately validates pull requests and publishes the Pages origin. A Pages deployment does not update the Worker's assets.
 
-GitHub Pages uses GitHub Actions. The `Validate and deploy Adigun-AiBible` workflow validates every pull request to `main`. A push to `main`, or a manual workflow run on `main`, runs the locked Node.js 24 build and deploys its `dist/` artifact.
+## Production release
 
-The workflow runs TypeScript, ESLint, automated tests, source-corpus validation, the production build, and all desktop/mobile Chromium browser cases before deployment. A failing build cannot reach the deployment job. A newer commit cancels superseded checks for the same pull request; main-branch deployment runs remain serialized without cancellation. Browser reports and screenshots are retained as CI artifacts for seven days. Only the deployment job receives Pages write and OIDC permissions. After its receipt gate passes, a read-only job launches real desktop/mobile Chromium against the public custom domain, checks the rendered homepage and Genesis reader, and retains screenshots for seven days. Official GitHub actions are pinned to verified release commit SHAs.
+1. Check out the intended main revision and use Node.js 24, Python 3, and `npm ci` with the committed lockfile.
+2. Run `npm run check` and the desktop and mobile Chromium suite against the production build.
+3. Inspect the Worker bundle with `wrangler deploy --env production --dry-run`. From an authorized Cloudflare session, deploy with `wrangler deploy --env production --keep-vars`.
+4. Verify `/build-info.json` on the public hostname against the deployed commit. Run the live browser verifier with `ADIGUN_DEPLOYED_URL` and `ADIGUN_EXPECTED_COMMIT` set. It checks the full edition fingerprint and the Genesis and Revelation reader boundaries.
 
-Vite, the manifest, runtime content and the service worker use the custom-domain root `/` (not the `/Adigun-AiBible/` project path). The `CNAME` file configures the public domain. Hash routes permit direct links and refreshes on GitHub Pages.
-
-After a deployment succeeds, inspect `/build-info.json` on the custom domain and confirm `sourceCommit` equals the deployed main revision. The post-deployment Chromium gate verifies that the real homepage and an exact Genesis source-reader route render at the published revision; manual navigation through book/chapter controls remains useful for release acceptance. A successful deployment publishes the current product; it does not certify pending editorial reviews, untranslated editions or unavailable connected services.
-
-Roll back by reverting the specific source change on `main` and letting the same validated workflow redeploy. Preserve history and user study data.
+Keep deployment credentials in the authorized account or CI secret store. Preserve existing production variables and private reader records when releasing or rolling back.
