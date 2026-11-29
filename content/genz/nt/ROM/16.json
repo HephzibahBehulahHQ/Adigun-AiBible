@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "ROM",
+  "bookName": "Romans",
+  "chapterNumber": 16,
+  "sourceGaps": [
+    25
+  ],
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:ROM:16:1",
+      "text": "Let me put in a good word for Phoebe, our sister, who serves the church at Cenchreae."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:ROM:16:2",
+      "text": "Give her a welcome in the Lord, the way God’s people should. Help her with whatever she needs from you. She’s shown up for plenty of people, me included."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:ROM:16:3",
+      "text": "Say hi to Prisca and Aquila, who work alongside me in Christ Jesus."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:ROM:16:4",
+      "text": "They stuck their necks out to save my life. I’m grateful to them, and so are all the Gentile churches."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:ROM:16:5",
+      "text": "Say hi to the whole church that meets at their place. And say hi to my dear Epaenetus, the first in Achaia to come to Christ."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:ROM:16:6",
+      "text": "Say hi to Mary, who put in so much work for us."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:ROM:16:7",
+      "text": "Greet Andronicus and Junia, my relatives who’ve done time with me. They stand out among the apostles, and they were in Christ before I was."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:ROM:16:8",
+      "text": "Say hi to Amplias, my dear friend in the Lord."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:ROM:16:9",
+      "text": "Shout-out to Urbanus, who works with us in Christ, and to my dear Stachys."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:ROM:16:10",
+      "text": "Greet Apelles, who’s proved himself in Christ. Say hi to everyone in Aristobulus’s household."
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:ROM:16:11",
+      "text": "Greet my relative Herodion. Say hi to the people in Narcissus’s household who belong to the Lord."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:ROM:16:12",
+      "text": "Greet Tryphaena and Tryphosa, who work hard in the Lord. Say hi to dear Persis, who’s put in so much work in the Lord."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:ROM:16:13",
+      "text": "Greet Rufus, chosen in the Lord, and give my love to his mom. She’s been a mom to me, too."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:ROM:16:14",
+      "text": "Say hi to Asyncritus, Phlegon, Hermes, Patrobas, Hermas, and the brothers with them."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:ROM:16:15",
+      "text": "Greet Philologus and Julia, Nereus and his sister, Olympas, and all God’s people with them."
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:ROM:16:16",
+      "text": "Greet each other with a holy kiss. All the churches of Christ say hello. 👋"
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:ROM:16:17",
+      "text": "Brothers and sisters, I’m asking you to watch out for people who split you up and trip you up by going against what you were taught. Steer clear of them."
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:ROM:16:18",
+      "text": "People like that aren’t serving our Lord Jesus Christ. They’re serving their own appetites. They talk smooth and lay on the compliments to fool people who don’t suspect a thing."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:ROM:16:19",
+      "text": "Word of your obedience has gotten around to everybody, and that makes me glad. I want you to be smart about what’s good and stay innocent when it comes to evil."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:ROM:16:20",
+      "text": "The God of peace will soon crush Satan under your feet. May the grace of our Lord Jesus Christ be with you."
+    },
+    {
+      "number": 21,
+      "sourceRef": "eng-web:ROM:16:21",
+      "text": "Timothy, my teammate in the work, says hello. So do Lucius, Jason, and Sosipater, my relatives."
+    },
+    {
+      "number": 22,
+      "sourceRef": "eng-web:ROM:16:22",
+      "text": "Tertius here, writing the letter down. I send you my greetings in the Lord. ✍️"
+    },
+    {
+      "number": 23,
+      "sourceRef": "eng-web:ROM:16:23",
+      "text": "Gaius, who’s hosting me and the whole church, sends his greetings. Erastus, the city treasurer, says hello, and so does our brother Quartus."
+    },
+    {
+      "number": 24,
+      "sourceRef": "eng-web:ROM:16:24",
+      "text": "May the grace of our Lord Jesus Christ be with all of you! Amen."
+    },
+    {
+      "number": 25,
+      "sourceRef": "eng-web:ROM:16:25",
+      "text": ""
+    }
+  ]
+}

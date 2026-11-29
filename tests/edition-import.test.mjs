@@ -9,7 +9,8 @@ import { decideEditionOperation, validateEditionRightsRegister } from '../src/ed
 const read = path => JSON.parse(readFileSync(new URL(`../data/editions/eng-bsb/${path}`, import.meta.url), 'utf8'));
 
 test('USJ importer preserves Unicode/structure/gaps and rejects changed or unsupported source input', () => {
-  execFileSync('python3', ['-B', fileURLToPath(new URL('./usj_import_checks.py', import.meta.url))], { stdio: 'pipe' });
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  execFileSync(python, ['-B', fileURLToPath(new URL('./usj_import_checks.py', import.meta.url))], { stdio: 'pipe' });
 });
 
 test('installed BSB keeps source numbering, full verse wording and separately labeled Psalm titles', () => {

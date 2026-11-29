@@ -21,7 +21,7 @@ class ExpansionChecks(unittest.TestCase):
     def test_every_recorded_bracket_inventory_is_pinned_to_its_source(self):
         for edition_id in IDS:
             with self.subTest(edition_id=edition_id):
-                provenance = json.loads((ROOT / 'data/editions' / edition_id / 'provenance.json').read_text())
+                provenance = json.loads((ROOT / 'data/editions' / edition_id / 'provenance.json').read_text(encoding='utf-8'))
                 differences = provenance['publisherBracketFormatDifferences']
                 IMPORTER.verify_vpl_format_inventory(edition_id, differences)
                 changed = copy.deepcopy(differences)

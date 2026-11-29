@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 const read = (book: string, chapter: number) => JSON.parse(readFileSync(new URL(`../data/editions/eng-bsb/books/${book}.json`, import.meta.url), 'utf8')).chapters.find((value: { number: number }) => value.number === chapter);
 const john = read('JHN', 3), psalm = read('PSA', 6), genesis = read('GEN', 22);
 const readAdigun = (book: string) => JSON.parse(readFileSync(new URL(`../data/editions/adigun-edition/books/${book}.json`, import.meta.url), 'utf8'));
+const adigunManifest = JSON.parse(readFileSync(new URL('../data/editions/adigun-edition/manifest.json', import.meta.url), 'utf8'));
 async function expectSourceVerse(page: Page, number: number, text: string) {
   await expect.poll(async () => (await page.locator(`#verse-${number} [data-source-run]`).allTextContents()).join('')).toBe(text);
 }
@@ -148,9 +149,23 @@ test('Adigun Edition opens its own Genesis text without an overlay or fallback',
   await page.goto('#/read/ISA/66?verse=24&edition=adigun-edition');
   await expect(page.getByRole('heading', { name: 'Isaiah 66', exact: true })).toBeVisible();
   await expectSourceVerse(page, 24, readAdigun('ISA').chapters[65].verses[23].text);
+  if (adigunManifest.edition.scope === 'full-bible') {
+    await page.getByRole('button', { name: 'Next chapter' }).click();
+    await expect(page.getByRole('heading', { name: 'Jeremiah 1', exact: true })).toBeVisible();
+    await expectSourceVerse(page, 1, readAdigun('JER').chapters[0].verses[0].text);
+    await page.goto('#/read/MAL/4?edition=adigun-edition');
+    await expect(page.getByRole('heading', { name: 'Malachi 4', exact: true })).toBeVisible();
+  }
   await page.getByRole('button', { name: 'Next chapter' }).click();
   await expect(page.getByRole('heading', { name: 'Matthew 1', exact: true })).toBeVisible();
   await expectSourceVerse(page, 1, readAdigun('MAT').chapters[0].verses[0].text);
+  if (adigunManifest.edition.scope === 'full-bible') {
+    await page.goto('#/read/REV/22?verse=21&edition=adigun-edition');
+    await expect(page.getByRole('heading', { name: 'Revelation 22', exact: true })).toBeVisible();
+    const finalVerse = readAdigun('REV').chapters[21].verses.at(-1)!;
+    await expectSourceVerse(page, finalVerse.number, finalVerse.text);
+    await expect(page.getByRole('button', { name: 'Next chapter' })).toBeDisabled();
+  }
 });
 
 test('publisher notes and red-letter spans preserve exact wording and source identity', async ({ page }, testInfo) => {

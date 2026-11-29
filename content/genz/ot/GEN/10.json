@@ -10,7 +10,7 @@
     {
       "number": 1,
       "sourceRef": "eng-web:GEN:10:1",
-      "text": "Here is the family record of Noah's sons—Shem, Ham, and Japheth. They had children after the flood."
+      "text": "Here's how the families of Noah's sons grew. Shem, Ham, and Japheth all had sons after the flood. 📜"
     },
     {
       "number": 2,
@@ -45,12 +45,12 @@
     {
       "number": 8,
       "sourceRef": "eng-web:GEN:10:8",
-      "text": "Cush became the father of Nimrod, who grew into a powerful figure on earth."
+      "text": "Cush had a son named Nimrod. Nimrod rose to power on the earth."
     },
     {
       "number": 9,
       "sourceRef": "eng-web:GEN:10:9",
-      "text": "He was a mighty hunter in Yahweh's sight. That's why people say, \"Like Nimrod, a mighty hunter in Yahweh's sight.\""
+      "text": "He was a seriously mighty hunter before Yahweh. That's where the saying comes from: \"Like Nimrod, a mighty hunter before Yahweh.\""
     },
     {
       "number": 10,
@@ -100,7 +100,7 @@
     {
       "number": 19,
       "sourceRef": "eng-web:GEN:10:19",
-      "text": "The Canaanite territory stretched from Sidon toward Gerar and Gaza, then toward Sodom, Gomorrah, Admah, and Zeboiim, as far as Lasha."
+      "text": "Here's where the Canaanite border ran: from Sidon toward Gerar, as far as Gaza, then toward Sodom, Gomorrah, Admah, and Zeboiim, as far as Lasha."
     },
     {
       "number": 20,
@@ -130,7 +130,7 @@
     {
       "number": 25,
       "sourceRef": "eng-web:GEN:10:25",
-      "text": "Eber had two sons. One was named Peleg, because the earth was divided in his days; his brother was named Joktan."
+      "text": "Eber had two sons. One was named Peleg because the earth was divided in his day. His brother's name was Joktan."
     },
     {
       "number": 26,
@@ -155,7 +155,7 @@
     {
       "number": 30,
       "sourceRef": "eng-web:GEN:10:30",
-      "text": "Their territory stretched from Mesha toward Sephar, the eastern mountain country."
+      "text": "The land where they lived stretched from Mesha toward Sephar, the mountain in the east."
     },
     {
       "number": 31,
@@ -165,7 +165,7 @@
     {
       "number": 32,
       "sourceRef": "eng-web:GEN:10:32",
-      "text": "These were the families descended from Noah's sons, listed by generations and nations. After the flood, the nations spread across the earth."
+      "text": "That's the family record of Noah's sons, generation by generation and nation by nation. After the flood, the nations branched out from these families across the earth."
     }
   ]
 }

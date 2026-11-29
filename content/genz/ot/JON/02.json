@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JON",
+  "bookName": "Jonah",
+  "chapterNumber": 2,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JON:2:1",
+      "text": "Jonah prayed to the LORD his God from inside the fish."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JON:2:2",
+      "text": "He said, “When I was in trouble I called to the LORD, and he answered. From deep in the belly of Sheol I cried out. You heard me."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JON:2:3",
+      "text": "You threw me down into the depths, into the heart of the seas. Water closed in around me. Every wave and surge of yours rolled right over me."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JON:2:4",
+      "text": "I said, ‘You’ve sent me out of your sight, but I’ll look toward your holy temple again.’"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JON:2:5",
+      "text": "Water closed in around me, right down to my soul. The deep was all around me. Weeds wrapped around my head."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JON:2:6",
+      "text": "I sank to the very roots of the mountains. The earth locked its gates behind me for good. Still, you lifted my life up out of the pit, LORD my God."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JON:2:7",
+      "text": "“When my life was slipping away, I remembered you, LORD. My prayer reached you in your holy temple."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JON:2:8",
+      "text": "The people who hang on to empty idols walk away from the mercy that could be theirs."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JON:2:9",
+      "text": "I’ll offer you a sacrifice and thank you out loud. I’ll make good on what I vowed. Rescue belongs to the LORD!” 🙏"
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JON:2:10",
+      "text": "Then the LORD spoke to the fish, and it threw Jonah up onto dry land."
+    }
+  ]
+}

@@ -137,5 +137,6 @@ test('source-specific formatting receipts and failed candidates remain bounded a
 });
 
 test('importer comparison and raw notice preservation reject source changes without broad normalization', () => {
-  execFileSync('python3', ['-B', fileURLToPath(new URL('./classical-batch_checks.py', import.meta.url))], { stdio: 'pipe' });
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  execFileSync(python, ['-B', fileURLToPath(new URL('./classical-batch_checks.py', import.meta.url))], { stdio: 'pipe' });
 });

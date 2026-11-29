@@ -17,7 +17,8 @@ test('installed historical source has the complete pinned chapter/unit inventory
   assert.equal(createHash('sha256').update(bytes).digest('hex'), '328c82f7dc9e676b0bfe50b9edda620e905ad7ca549cfc7c5a281726d7fb3159');
   assert.deepEqual(work.chapters.map(chapter => chapter.units.length), [23,7,16,20,6,6,7,11,12,15,21,8,8,5,7,17]);
   assert.deepEqual(await verifyHistoricalBytes(Uint8Array.from(bytes).buffer, edition), work);
-  const output = execFileSync('python3', [new URL('scripts/import-historical.py', root).pathname, '--verify'], { encoding: 'utf8' });
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const output = execFileSync(python, ['scripts/import-historical.py', '--verify'], { cwd: root, encoding: 'utf8' });
   assert.match(output, /16 chapters, 189 numbered source units/);
   const notice = await readFile(new URL(edition.noticePath, root), 'utf8');
   assert.match(notice, /14637905/); assert.match(notice, /CC BY-SA 4.0/); assert.match(notice, /1889/);

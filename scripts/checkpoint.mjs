@@ -80,7 +80,10 @@ function validateBuffer(buffer, file) {
 
 function validateWorktreeFile(root, file) {
   const absolute = path.resolve(root, file);
-  if (!absolute.startsWith(`${root}${path.sep}`)) throw new Error('File escaped repository root.');
+  const relative = path.relative(root, absolute);
+  if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    throw new Error('File escaped repository root.');
+  }
   let cursor = root;
   for (const part of file.split('/')) {
     cursor = path.join(cursor, part);

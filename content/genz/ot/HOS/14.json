@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 14,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:14:1",
+      "text": "Israel, come back to the LORD your God. Your own sin tripped you up."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:14:2",
+      "text": "Bring words with you when you come back to the LORD. Tell him, “Forgive all our sin and accept what’s good. We’ll offer the bulls our lips promised you."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:14:3",
+      "text": "Assyria can’t save us. We won’t ride out on horses. We won’t look at stuff our own hands made and say, ‘Our gods!’ Children without fathers find mercy with you.”"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:14:4",
+      "text": "“I’ll heal their wandering. I’ll love them without holding back. My anger has turned away from them."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:14:5",
+      "text": "I’ll be like dew to Israel. He’ll bloom like a lily and send out roots like Lebanon. 🌱"
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:HOS:14:6",
+      "text": "His branches will stretch out. He’ll have the beauty of an olive tree and the scent of Lebanon."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:HOS:14:7",
+      "text": "People will come live in his shade. They’ll come back to life like grain and bloom like a vine. Their scent will be like Lebanon’s wine."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:HOS:14:8",
+      "text": "Ephraim, what do I have to do with idols anymore? I’ll answer him and look after him. I’m like a green cypress, and the fruit you grow comes from me.”"
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:HOS:14:9",
+      "text": "Who’s wise enough to get this? Who’s got the sense to understand it? The LORD’s paths are right. Those who do right walk down them, but those who rebel trip over them."
+    }
+  ]
+}

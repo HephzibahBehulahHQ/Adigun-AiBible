@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "HOS",
+  "bookName": "Hosea",
+  "chapterNumber": 3,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:HOS:3:1",
+      "text": "The LORD told me, “Go again and love a woman loved by someone else, a woman who’s been unfaithful. Love her the way the LORD loves Israel’s children, even though they turn to other gods and love raisin cakes.”"
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:HOS:3:2",
+      "text": "So I bought her for myself for fifteen pieces of silver and a homer and a half of barley. 🌾"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:HOS:3:3",
+      "text": "I told her, “You’ll stay with me a long time. You won’t sell yourself or be with any other man. I’ll live by the same promise toward you.”"
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:HOS:3:4",
+      "text": "Israel’s children will also spend a long time with no king, no prince, no sacrifice, no sacred stone, no ephod, and no idols."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:HOS:3:5",
+      "text": "After that, Israel’s children will come back and look for the LORD their God and David their king. In the last days they’ll come trembling to the LORD and to the good things he gives."
+    }
+  ]
+}

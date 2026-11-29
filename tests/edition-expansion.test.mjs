@@ -57,7 +57,8 @@ test('new source operation decisions bind individual evidence and deny changed r
 });
 
 test('source formatting exceptions remain narrowly pinned and never rewrite original text', () => {
-  execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-B', fileURLToPath(new URL('./edition_expansion_checks.py', import.meta.url))], { stdio: 'pipe' });
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  execFileSync(python, ['-B', fileURLToPath(new URL('./edition_expansion_checks.py', import.meta.url))], { stdio: 'pipe' });
 });
 
 test('Bib La keeps its publisher identity, source notice, and exact Haitian Creole wording', () => {

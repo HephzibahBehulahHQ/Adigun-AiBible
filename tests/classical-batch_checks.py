@@ -21,7 +21,7 @@ class ClassicalBatchChecks(unittest.TestCase):
     def test_whole_format_inventories_are_pinned(self):
         for edition in IDS:
             with self.subTest(edition=edition):
-                provenance = json.loads((ROOT / 'data/editions' / edition / 'provenance.json').read_text())
+                provenance = json.loads((ROOT / 'data/editions' / edition / 'provenance.json').read_text(encoding='utf-8'))
                 differences = provenance['publisherBracketFormatDifferences']
                 IMPORTER.verify_vpl_format_inventory(edition, differences)
                 changed = copy.deepcopy(differences)

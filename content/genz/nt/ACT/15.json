@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "ACT",
+  "bookName": "Acts",
+  "chapterNumber": 15,
+  "sourceGaps": [
+    34
+  ],
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:ACT:15:1",
+      "text": "Some men came down from Judea and started telling the brothers, “You can’t be saved unless you’re circumcised the way Moses taught.”"
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:ACT:15:2",
+      "text": "Paul and Barnabas pushed back hard, and they had a long argument about it. So the church chose Paul, Barnabas, and a few others to go up to Jerusalem and take the question to the apostles and elders."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:ACT:15:3",
+      "text": "The church sent them on their way. They went through Phoenicia and Samaria, telling people how the Gentiles had turned to God. The brothers were full of joy when they heard it."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:ACT:15:4",
+      "text": "When they got to Jerusalem, the church, apostles, and elders welcomed them. They told them everything God had done with them."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:ACT:15:5",
+      "text": "Some believers from the Pharisees stood up and said, “We have to circumcise the Gentiles and tell them to keep the Law of Moses.”"
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:ACT:15:6",
+      "text": "The apostles and elders got together to look into it."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:ACT:15:7",
+      "text": "After a lot of back and forth, Peter stood up. “Brothers, you know that a while ago God chose me from among you so the nations could hear the message of the Good News from me and believe."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:ACT:15:8",
+      "text": "God knows what’s in people’s hearts. He showed where he stood by giving them the Holy Spirit just like he did for us."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:ACT:15:9",
+      "text": "He didn’t make a distinction between us and them. He cleaned their hearts through faith."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:ACT:15:10",
+      "text": "So why are you putting God to the test now? Why put a yoke around the disciples’ necks that neither we nor our ancestors could carry?"
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:ACT:15:11",
+      "text": "We believe the Lord Jesus saves us by his grace, the same way he saves them.”"
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:ACT:15:12",
+      "text": "The whole crowd went quiet and listened while Barnabas and Paul told them about the signs and wonders God had done through them among the nations."
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:ACT:15:13",
+      "text": "Once they’d gone quiet, James spoke up. “Brothers, hear me out."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:ACT:15:14",
+      "text": "Simeon explained how God first came to the nations to gather a people for his name from among them."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:ACT:15:15",
+      "text": "That lines up with what the prophets said. It’s written,"
+    },
+    {
+      "number": 16,
+      "sourceRef": "eng-web:ACT:15:16",
+      "text": "‘After this I’ll come back. I’ll rebuild David’s fallen tent. I’ll build it back up from the ruins and set it in place,"
+    },
+    {
+      "number": 17,
+      "sourceRef": "eng-web:ACT:15:17",
+      "text": "so the rest of the people will seek the Lord, including all the Gentiles called by my name, says the Lord who does all of this.’"
+    },
+    {
+      "number": 18,
+      "sourceRef": "eng-web:ACT:15:18",
+      "text": "“God has known all his works from eternity."
+    },
+    {
+      "number": 19,
+      "sourceRef": "eng-web:ACT:15:19",
+      "text": "So here’s what I think. We shouldn’t make things hard for Gentiles who are turning to God."
+    },
+    {
+      "number": 20,
+      "sourceRef": "eng-web:ACT:15:20",
+      "text": "Let’s write to tell them to stay away from anything polluted by idols, from sexual immorality, from meat from strangled animals, and from blood."
+    },
+    {
+      "number": 21,
+      "sourceRef": "eng-web:ACT:15:21",
+      "text": "Moses has been preached in every city for generations. His words are read in the synagogues every Sabbath.”"
+    },
+    {
+      "number": 22,
+      "sourceRef": "eng-web:ACT:15:22",
+      "text": "The apostles, elders, and whole church agreed to pick some men from among them and send them to Antioch with Paul and Barnabas. They chose Judas, called Barsabbas, and Silas, both leaders among the brothers."
+    },
+    {
+      "number": 23,
+      "sourceRef": "eng-web:ACT:15:23",
+      "text": "They sent this letter with them. “The apostles, elders, and brothers greet the Gentile brothers in Antioch, Syria, and Cilicia."
+    },
+    {
+      "number": 24,
+      "sourceRef": "eng-web:ACT:15:24",
+      "text": "We’ve heard some people went out from us and shook you up by saying, ‘You have to be circumcised and keep the Law.’ We never told them to say any of that."
+    },
+    {
+      "number": 25,
+      "sourceRef": "eng-web:ACT:15:25",
+      "text": "We all agreed to pick some people and send them to you with our dear friends Barnabas and Paul,"
+    },
+    {
+      "number": 26,
+      "sourceRef": "eng-web:ACT:15:26",
+      "text": "men who’ve put their lives on the line for the name of our Lord Jesus Christ."
+    },
+    {
+      "number": 27,
+      "sourceRef": "eng-web:ACT:15:27",
+      "text": "So we’ve sent Judas and Silas. They’ll tell you the same things in person."
+    },
+    {
+      "number": 28,
+      "sourceRef": "eng-web:ACT:15:28",
+      "text": "The Holy Spirit and we agreed to put no more on you than these things you need to do."
+    },
+    {
+      "number": 29,
+      "sourceRef": "eng-web:ACT:15:29",
+      "text": "Stay away from food offered to idols, blood, meat from strangled animals, and sexual immorality. If you keep away from these things, you’ll do well. Take care.”"
+    },
+    {
+      "number": 30,
+      "sourceRef": "eng-web:ACT:15:30",
+      "text": "They were sent off and got to Antioch. They called everybody together and handed them the letter."
+    },
+    {
+      "number": 31,
+      "sourceRef": "eng-web:ACT:15:31",
+      "text": "When the people read it, they were glad for the encouragement."
+    },
+    {
+      "number": 32,
+      "sourceRef": "eng-web:ACT:15:32",
+      "text": "Judas and Silas were prophets too. They spent time speaking to the brothers to encourage them and help them stay strong."
+    },
+    {
+      "number": 33,
+      "sourceRef": "eng-web:ACT:15:33",
+      "text": "After staying there for a while, they were sent back in peace by the brothers to the apostles."
+    },
+    {
+      "number": 34,
+      "sourceRef": "eng-web:ACT:15:34",
+      "text": ""
+    },
+    {
+      "number": 35,
+      "sourceRef": "eng-web:ACT:15:35",
+      "text": "Paul and Barnabas stayed in Antioch. They and many others kept teaching and sharing the Lord’s word."
+    },
+    {
+      "number": 36,
+      "sourceRef": "eng-web:ACT:15:36",
+      "text": "After a few days, Paul told Barnabas, “Let’s go back and check how the brothers are doing in every city where we shared the Lord’s word.”"
+    },
+    {
+      "number": 37,
+      "sourceRef": "eng-web:ACT:15:37",
+      "text": "Barnabas wanted to take John, the one called Mark, along with them."
+    },
+    {
+      "number": 38,
+      "sourceRef": "eng-web:ACT:15:38",
+      "text": "Paul thought it was a bad idea to bring someone who’d left them in Pamphylia and hadn’t stuck around to do the work."
+    },
+    {
+      "number": 39,
+      "sourceRef": "eng-web:ACT:15:39",
+      "text": "Their argument got so sharp that they split up. Barnabas took Mark and sailed off to Cyprus."
+    },
+    {
+      "number": 40,
+      "sourceRef": "eng-web:ACT:15:40",
+      "text": "Paul picked Silas and set out after the brothers entrusted him to God’s grace."
+    },
+    {
+      "number": 41,
+      "sourceRef": "eng-web:ACT:15:41",
+      "text": "He went through Syria and Cilicia, helping the churches grow stronger. 💪"
+    }
+  ]
+}

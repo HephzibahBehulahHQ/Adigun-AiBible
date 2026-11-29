@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "EZK",
+  "bookName": "Ezekiel",
+  "chapterNumber": 2,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:EZK:2:1",
+      "text": "He told me, “Son of man, get up on your feet. I’m going to talk to you.”"
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:EZK:2:2",
+      "text": "As he spoke, the Spirit came into me and stood me back up. I heard him speaking to me."
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:EZK:2:3",
+      "text": "He said, “Son of man, I’m sending you to Israel’s children, a nation of rebels who’ve turned against me. They and their ancestors have been crossing the line against me right up to today."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:EZK:2:4",
+      "text": "These children are bold to my face and stubborn in their hearts. I’m sending you to them. Tell them, ‘Here’s what the Lord GOD says.’"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:EZK:2:5",
+      "text": "Whether they listen or shut you out, they’ll know a prophet has been among them. That’s a rebellious family."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:EZK:2:6",
+      "text": "Son of man, don’t be scared of them or what they say, even if you’ve got thorns all around you and scorpions for neighbors. Don’t let their words or their looks shake you. They’re a rebellious family. 🦂"
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:EZK:2:7",
+      "text": "Speak my words to them, whether they listen or refuse. You’re dealing with people deep in rebellion."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:EZK:2:8",
+      "text": "But you, son of man, listen to what I’m telling you. Don’t rebel like they do. Open up your mouth and eat what I give you.”"
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:EZK:2:9",
+      "text": "I looked, and a hand reached out to me with a scroll in it. 📜"
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:EZK:2:10",
+      "text": "He unrolled it in front of me. It had writing on the front and back: songs of grief, mourning, and cries of misery."
+    }
+  ]
+}

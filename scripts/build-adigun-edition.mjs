@@ -5,6 +5,14 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const sourceManifest = JSON.parse(await readFile(resolve(root, 'data/manifest.json'), 'utf8'));
 const sourceHash = sourceManifest.edition.sha256;
+const out = resolve(root, 'data/editions/adigun-edition');
+const manifestPath = resolve(out, 'manifest.json');
+const installedManifest = await readFile(manifestPath, 'utf8').then(JSON.parse, error => {
+  if (error.code === 'ENOENT') return null;
+  throw error;
+});
+const fullCanon = process.argv.includes('--full-canon') || process.env.ADIGUN_REQUIRE_FULL_CANON === '1'
+  || installedManifest?.edition.scope === 'full-bible';
 
 // Only complete, reviewed chapters are installed. Add a chapter here after its
 // candidate file exists and passes the exact source-reference and verse-count checks.
@@ -35,26 +43,47 @@ const portion = {
   MAT: { testament: 'nt', chapters: 28 },
 };
 const editionBooks = [];
-for (const sourceBook of sourceManifest.books.filter(book => portion[book.id])) {
+const chapterErrors = [];
+for (const [bookIndex, sourceBook] of sourceManifest.books.entries()) {
+  const selection = fullCanon
+    ? { testament: bookIndex < 39 ? 'ot' : 'nt', chapters: sourceBook.chapters }
+    : portion[sourceBook.id];
+  if (!selection) continue;
   const chapters = [];
-  const { testament, chapters: chapterCount } = portion[sourceBook.id];
+  const { testament, chapters: chapterCount } = selection;
+  const sourceText = JSON.parse(await readFile(resolve(root, 'data/books', `${sourceBook.id}.json`), 'utf8'));
   for (let chapterNumber = 1; chapterNumber <= chapterCount; chapterNumber += 1) {
     const contentRoot = `content/genz/${testament}`;
     const path = resolve(root, contentRoot, sourceBook.id, `${String(chapterNumber).padStart(2, '0')}.json`);
-    const candidate = JSON.parse(await readFile(path, 'utf8'));
+    let candidate;
+    try {
+      candidate = JSON.parse(await readFile(path, 'utf8'));
+    } catch (error) {
+      const reason = error.code === 'ENOENT' ? 'file is missing' : (error instanceof SyntaxError ? 'invalid JSON' : error.code ?? 'read failed');
+      chapterErrors.push(`Adigun ${sourceBook.name} ${chapterNumber}: ${reason} (${path}).`);
+      continue;
+    }
     const sourceVerseCount = sourceBook.verseCounts[chapterNumber - 1];
-    if (candidate.editionId !== 'adigun-genz' || candidate.sourceEditionId !== 'eng-web'
+    const sourceChapter = sourceText.chapters[chapterNumber - 1];
+    const sourceGaps = sourceChapter.verses.filter(verse => verse.text === '').map(verse => verse.number);
+    if (candidate?.schemaVersion !== 1 || candidate.editionId !== 'adigun-genz' || candidate.sourceEditionId !== 'eng-web'
       || candidate.sourceManifestSha256 !== sourceHash || candidate.bookId !== sourceBook.id
       || candidate.bookName !== sourceBook.name || candidate.chapterNumber !== chapterNumber
+      || sourceChapter.number !== chapterNumber || sourceChapter.verses.length !== sourceVerseCount
       || !Array.isArray(candidate.verses) || candidate.verses.length !== sourceVerseCount
-      || candidate.verses.some((verse, index) => verse.number !== index + 1
-        || verse.sourceRef !== `eng-web:${sourceBook.id}:${chapterNumber}:${index + 1}` || !verse.text?.trim())) {
-      throw new Error(`Adigun ${sourceBook.name} chapter ${chapterNumber} is incomplete or misaligned.`);
+      || JSON.stringify(candidate.sourceGaps ?? []) !== JSON.stringify(sourceGaps)
+      || candidate.verses.some((verse, index) => !verse || verse.number !== sourceChapter.verses[index]?.number
+        || verse.sourceRef !== `eng-web:${sourceBook.id}:${chapterNumber}:${verse.number}`
+        || typeof verse.text !== 'string' || verse.text.includes('\uFFFD')
+        || (sourceGaps.includes(verse.number) ? verse.text !== '' : !verse.text.trim()))) {
+      chapterErrors.push(`Adigun ${sourceBook.name} ${chapterNumber}: incomplete or misaligned (${path}).`);
+      continue;
     }
     chapters.push({ number: chapterNumber, verses: candidate.verses.map(({ number, text }) => ({ number, text })) });
   }
   editionBooks.push({ id: sourceBook.id, name: sourceBook.name, chapters });
 }
+if (chapterErrors.length) throw new Error(`Adigun chapter validation failed:\n${chapterErrors.join('\n')}`);
 if (!editionBooks.length) throw new Error('No complete Adigun chapters are available.');
 
 const totals = {
@@ -62,9 +91,13 @@ const totals = {
   chapters: editionBooks.reduce((sum, book) => sum + book.chapters.length, 0),
   verses: editionBooks.reduce((sum, book) => sum + book.chapters.reduce((chapterSum, chapter) => chapterSum + chapter.verses.length, 0), 0),
 };
+if (fullCanon && (totals.books !== 66 || totals.books !== sourceManifest.totals.books
+  || totals.chapters !== sourceManifest.totals.chapters || totals.verses !== sourceManifest.totals.verses)) {
+  throw new Error('Full Adigun Edition coverage does not match the pinned WEB canon.');
+}
 const revision = editionBooks.map(book => `${book.name} ${book.chapters[0].number}–${book.chapters.at(-1).number}`).join('; ');
 const edition = {
-  id: 'adigun-edition', name: 'Adigun Edition', language: 'en', scope: 'portion', revision,
+  id: 'adigun-edition', name: 'Adigun Edition', language: 'en', scope: fullCanon ? 'full-bible' : 'portion', revision,
   license: 'Project-authorized original edition',
   sourceUrl: 'https://adigun-aibible.hephzibahbehulah.com/',
   licenseUrl: 'https://github.com/HephzibahBehulahHQ/Adigun-AiBible/blob/main/data/editions/adigun-edition/NOTICE.txt',
@@ -89,20 +122,19 @@ const manifest = {
 const searchIndex = editionBooks.flatMap(book => book.chapters.flatMap(chapter => chapter.verses.map(verse => ({
   bookId: book.id, chapter: chapter.number, verse: verse.number, text: verse.text, editionId: edition.id,
 }))));
-const out = resolve(root, 'data/editions/adigun-edition');
 const bookDirectory = resolve(out, 'books');
 await mkdir(bookDirectory, { recursive: true });
 const installed = new Set(editionBooks.map(book => `${book.id}.json`));
 for (const file of await readdir(bookDirectory)) if (file.endsWith('.json') && !installed.has(file)) await rm(resolve(bookDirectory, file));
 for (const book of editionBooks) await writeFile(resolve(bookDirectory, `${book.id}.json`), `${JSON.stringify(book)}\n`);
-await writeFile(resolve(out, 'manifest.json'), `${JSON.stringify(manifest)}\n`);
+await writeFile(manifestPath, `${JSON.stringify(manifest)}\n`);
 await writeFile(resolve(out, 'search-index.json'), `${JSON.stringify(searchIndex)}\n`);
 
 const catalogPath = resolve(root, 'data/editions/catalog.json');
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 const catalogEdition = catalog.editions.find(row => row.id === edition.id);
 if (!catalogEdition) throw new Error('Adigun Edition is missing from the installed edition catalog.');
-Object.assign(catalogEdition, { sha256: edition.sha256, revision, totals });
+Object.assign(catalogEdition, { sha256: edition.sha256, scope: edition.scope, revision, totals });
 await writeFile(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 
 const rightsPath = resolve(root, 'data/editions/rights-register.json');

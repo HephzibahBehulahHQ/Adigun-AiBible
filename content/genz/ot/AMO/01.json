@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "AMO",
+  "bookName": "Amos",
+  "chapterNumber": 1,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:AMO:1:1",
+      "text": "These are the words of Amos, one of the herders from Tekoa. He saw this about Israel two years before the earthquake, when Uzziah ruled Judah and Jeroboam son of Joash ruled Israel."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:AMO:1:2",
+      "text": "He said, “The LORD will roar from Zion. His voice will come out of Jerusalem. The shepherds’ pastures will mourn, and even the top of Carmel will dry up.”"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:AMO:1:3",
+      "text": "The LORD says, “Three times Damascus crossed the line, and then a fourth. I won’t call off the punishment. They threshed Gilead with iron threshing tools."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:AMO:1:4",
+      "text": "So I’ll send fire into Hazael’s house, and it’ll burn up Ben Hadad’s palaces."
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:AMO:1:5",
+      "text": "I’ll snap the bar across Damascus’s gate. I’ll cut off the people in Aven Valley and the one holding the scepter in Beth Eden. The people of Syria will be taken captive to Kir,” says the LORD."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:AMO:1:6",
+      "text": "The LORD says, “Three times Gaza crossed the line, and then a fourth. I won’t call off the punishment. They captured a whole community and handed them over to Edom."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:AMO:1:7",
+      "text": "So I’ll send fire onto Gaza’s wall, and it’ll burn through her palaces. 🔥"
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:AMO:1:8",
+      "text": "I’ll cut off the people of Ashdod and the one who holds the scepter in Ashkelon. I’ll turn my hand against Ekron, and the Philistines who are left will perish,” says the Lord GOD."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:AMO:1:9",
+      "text": "The LORD says, “Three times Tyre crossed the line, and then a fourth. I won’t call off the punishment. They handed a whole community over to Edom and forgot the covenant they’d made as brothers."
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:AMO:1:10",
+      "text": "So I’ll send fire onto Tyre’s wall and let it eat through her palaces.”"
+    },
+    {
+      "number": 11,
+      "sourceRef": "eng-web:AMO:1:11",
+      "text": "The LORD says, “Three times Edom crossed the line, and then a fourth. I won’t call off the punishment. He went after his own brother with a sword and threw pity out the window. He kept his anger raging and held on to his fury for good."
+    },
+    {
+      "number": 12,
+      "sourceRef": "eng-web:AMO:1:12",
+      "text": "So I’ll send fire onto Teman, and it’ll burn through Bozrah’s palaces.”"
+    },
+    {
+      "number": 13,
+      "sourceRef": "eng-web:AMO:1:13",
+      "text": "The LORD says, “Three times Ammon’s people crossed the line, and then a fourth. I won’t call off the punishment. They ripped open pregnant women in Gilead just to push their border out farther."
+    },
+    {
+      "number": 14,
+      "sourceRef": "eng-web:AMO:1:14",
+      "text": "So I’ll light a fire in Rabbah’s wall, and it’ll burn through her palaces. There’ll be shouting on the day of battle and a storm on the day the whirlwind hits."
+    },
+    {
+      "number": 15,
+      "sourceRef": "eng-web:AMO:1:15",
+      "text": "Their king will go into captivity, and his officials will go with him,” says the LORD."
+    }
+  ]
+}

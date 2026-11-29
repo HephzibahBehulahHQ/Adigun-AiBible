@@ -19,7 +19,8 @@ const context = await resolveMinistrySource(reference, sourceAccess);
 const newStudy = () => newExperiment(hebrew.entries.find(row => row.id === 'H1'), hebrew, context.passage, 'en', new Date('2026-11-05T10:00:00.000Z'));
 
 test('pinned public-domain XML importer receipts and every normalized entry verify', () => {
-  const output = execFileSync('python3', ['scripts/import-lexicon.py', '--verify'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const output = execFileSync(python, ['scripts/import-lexicon.py', '--verify'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
   assert.match(output, /Verified 14298/);
   assert.equal(greek.entries.length, manifest.dictionaries.find(row => row.id === 'greek').records);
   assert.equal(hebrew.entries.filter(row => row.language === 'arc').length, manifest.dictionaries.find(row => row.id === 'hebrew').languageCounts.arc);

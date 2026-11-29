@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "editionId": "adigun-genz",
+  "sourceEditionId": "eng-web",
+  "sourceManifestSha256": "37a8ccecfbc765a2305ae64f3b5e88d1d01bafceb9a33e8d191f6ee551a437b9",
+  "bookId": "JON",
+  "bookName": "Jonah",
+  "chapterNumber": 3,
+  "verses": [
+    {
+      "number": 1,
+      "sourceRef": "eng-web:JON:3:1",
+      "text": "The LORD spoke to Jonah a second time."
+    },
+    {
+      "number": 2,
+      "sourceRef": "eng-web:JON:3:2",
+      "text": "“Get up and go to Nineveh, that huge city. Preach the message I give you.”"
+    },
+    {
+      "number": 3,
+      "sourceRef": "eng-web:JON:3:3",
+      "text": "This time Jonah got up and went to Nineveh, like the LORD told him. Nineveh was a massive city, a three-day walk across."
+    },
+    {
+      "number": 4,
+      "sourceRef": "eng-web:JON:3:4",
+      "text": "Jonah went a day’s walk into the city and called out, “Forty days, and Nineveh is coming down!” ⏳"
+    },
+    {
+      "number": 5,
+      "sourceRef": "eng-web:JON:3:5",
+      "text": "The people of Nineveh believed God. They called for a fast and put on sackcloth, everybody from the biggest name to the least important person in town."
+    },
+    {
+      "number": 6,
+      "sourceRef": "eng-web:JON:3:6",
+      "text": "Word got to the king of Nineveh. He got up from his throne, took off his royal robe, put on sackcloth, and sat in ashes."
+    },
+    {
+      "number": 7,
+      "sourceRef": "eng-web:JON:3:7",
+      "text": "He sent an announcement through Nineveh by order of the king and his officials: “Nobody eats a thing. No person or animal, no herd or flock gets food or water."
+    },
+    {
+      "number": 8,
+      "sourceRef": "eng-web:JON:3:8",
+      "text": "Everybody, people and animals, put on sackcloth. Cry out to God with everything you’ve got. Each of you, turn away from your evil ways and stop the violence you’ve been doing."
+    },
+    {
+      "number": 9,
+      "sourceRef": "eng-web:JON:3:9",
+      "text": "Who knows? God might change his mind and turn away from his fierce anger. We might live.”"
+    },
+    {
+      "number": 10,
+      "sourceRef": "eng-web:JON:3:10",
+      "text": "God saw what they did and how they turned away from evil. He called off the disaster he’d said he would bring on them, and he didn’t do it."
+    }
+  ]
+}

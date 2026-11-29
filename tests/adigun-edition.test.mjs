@@ -35,15 +35,26 @@ const expectedBooks = [
 
 test('reader edition contains only complete, source-aligned Adigun chapters in canonical order', () => {
   assert.equal(manifest.edition.name, 'Adigun Edition');
-  assert.equal(manifest.edition.scope, 'portion');
-  assert.equal(manifest.edition.revision, 'Genesis 1–50; Exodus 1–40; Leviticus 1–27; Numbers 1–36; Deuteronomy 1–34; Joshua 1–24; Judges 1–21; Ruth 1–4; 1 Samuel 1–31; 2 Samuel 1–24; 1 Kings 1–22; 2 Kings 1–25; 1 Chronicles 1–29; 2 Chronicles 1–36; Ezra 1–10; Nehemiah 1–13; Esther 1–10; Job 1–42; Psalms 1–150; Proverbs 1–31; Ecclesiastes 1–12; Song of Solomon 1–8; Isaiah 1–66; Matthew 1–28');
+  const fullCanon = manifest.edition.scope === 'full-bible';
+  if (process.env.ADIGUN_REQUIRE_FULL_CANON === '1') {
+    assert.equal(manifest.edition.scope, 'full-bible', 'Full-canon verification requires a full Adigun Edition build.');
+  }
+  assert.ok(fullCanon || manifest.edition.scope === 'portion');
+  if (!fullCanon) {
+    assert.equal(manifest.edition.revision, 'Genesis 1–50; Exodus 1–40; Leviticus 1–27; Numbers 1–36; Deuteronomy 1–34; Joshua 1–24; Judges 1–21; Ruth 1–4; 1 Samuel 1–31; 2 Samuel 1–24; 1 Kings 1–22; 2 Kings 1–25; 1 Chronicles 1–29; 2 Chronicles 1–36; Ezra 1–10; Nehemiah 1–13; Esther 1–10; Job 1–42; Psalms 1–150; Proverbs 1–31; Ecclesiastes 1–12; Song of Solomon 1–8; Isaiah 1–66; Matthew 1–28');
+  }
   assert.equal(manifest.sourceManifestSha256, sourceManifest.edition.sha256);
-  assert.deepEqual(manifest.books.map(row => row.id), ['GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA', '1KI', '2KI', '1CH', '2CH', 'EZR', 'NEH', 'EST', 'JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'ISA', 'MAT']);
-  assert.deepEqual(manifest.totals, { books: 24, chapters: 773, verses: 20018 });
+  const selection = fullCanon ? sourceManifest.books.map((book, index) => ({
+    id: book.id, testament: index < 39 ? 'ot' : 'nt',
+    chapters: Array.from({ length: book.chapters }, (_, chapter) => chapter + 1),
+  })) : expectedBooks;
+  assert.deepEqual(manifest.books.map(row => row.id), selection.map(row => row.id));
+  assert.deepEqual(manifest.totals, fullCanon ? sourceManifest.totals : { books: 24, chapters: 773, verses: 20018 });
   const installedBooks = [];
-  for (const expected of expectedBooks) {
+  for (const expected of selection) {
     const source = sourceManifest.books.find(row => row.id === expected.id);
     const book = read(`../data/editions/adigun-edition/books/${expected.id}.json`);
+    const sourceBook = read(`../data/books/${expected.id}.json`);
     const manifestBook = manifest.books.find(row => row.id === expected.id);
     installedBooks.push(book);
     const candidates = expected.chapters.map(number => read(`../content/genz/${expected.testament}/${expected.id}/${String(number).padStart(2, '0')}.json`));
@@ -57,13 +68,23 @@ test('reader edition contains only complete, source-aligned Adigun chapters in c
       assert.equal(chapter.number, chapterNumber);
       assert.equal(chapter.verses.length, sourceCount);
       assert.deepEqual(chapter.verses, candidate.verses.map(({ number, text }) => ({ number, text })));
-      assert.ok(chapter.verses.every(verse => verse.text.trim()));
+      const pinnedVerses = sourceBook.chapters[chapterNumber - 1].verses;
+      assert.deepEqual(chapter.verses.map(verse => verse.number), pinnedVerses.map(verse => verse.number));
+      assert.equal(candidate.sourceEditionId, 'eng-web');
+      assert.equal(candidate.sourceManifestSha256, sourceManifest.edition.sha256);
+      assert.deepEqual(candidate.verses.map(verse => verse.sourceRef),
+        pinnedVerses.map(verse => `eng-web:${expected.id}:${chapterNumber}:${verse.number}`));
+      const pinnedGaps = pinnedVerses.filter(verse => verse.text === '').map(verse => verse.number);
+      assert.deepEqual(candidate.sourceGaps ?? [], pinnedGaps);
+      assert.deepEqual(chapter.verses.filter(verse => !verse.text.trim()).map(verse => verse.number), pinnedGaps);
+      assert.ok(chapter.verses.filter(verse => pinnedGaps.includes(verse.number)).every(verse => verse.text === ''));
     }
   }
   const digest = createHash('sha256').update(JSON.stringify({ sourceHash: sourceManifest.edition.sha256, books: installedBooks })).digest('hex');
   assert.equal(manifest.edition.sha256, digest);
   const catalog = read('../data/editions/catalog.json').editions.find(row => row.id === 'adigun-edition');
   assert.equal(catalog.sha256, digest);
+  assert.equal(catalog.scope, manifest.edition.scope);
   assert.deepEqual(catalog.totals, manifest.totals);
 });
 

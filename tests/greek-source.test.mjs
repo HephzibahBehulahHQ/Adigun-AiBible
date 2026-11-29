@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = new URL('../data/original-language/morphgnt-sblgnt/', import.meta.url);
@@ -32,7 +33,8 @@ test('Greek corpus and complete notices have explicit pinned source and distinct
     assert.equal(hash(actual), file.sha256, file.path);
   }
   const expected = [...ledger.files.map(file => file.path), 'source.json', 'integrity.json'].sort();
-  const actual = readdirSync(root, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name).slice(root.pathname.length)).sort();
+  const directory = fileURLToPath(root);
+  const actual = readdirSync(directory, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(entry => relative(directory, join(entry.parentPath, entry.name)).replaceAll('\\', '/')).sort();
   assert.deepEqual(actual, expected);
   for (const [source, target, inventory] of [
     ['README.md', 'MorphGNT-README.md', pins.sourceFiles],
@@ -134,7 +136,8 @@ test('source gaps, literal apparatus signs and undefined morphology remain disti
 });
 
 test('Greek importer rejects unsafe sources and preserves unknown data in adversarial fixtures', () => {
-  const result = spawnSync('python3', ['-B', new URL('./greek-source-importer.test.py', import.meta.url).pathname], { encoding: 'utf8', timeout: 30000 });
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const result = spawnSync(python, ['-B', fileURLToPath(new URL('./greek-source-importer.test.py', import.meta.url))], { encoding: 'utf8', timeout: 30000 });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.match(result.stderr, /Ran 15 tests/);
 });
