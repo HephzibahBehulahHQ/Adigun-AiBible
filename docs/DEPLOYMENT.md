@@ -1,12 +1,11 @@
 # Deployment
 
-The public hostname is adigun-aibible.hephzibahbehulah.com. The Cloudflare production Worker `adigunaibible-product` serves its own static assets from `dist/` and handles the account and reader-translation endpoints. GitHub Actions separately validates pull requests and publishes the Pages origin. A Pages deployment does not update the Worker's assets.
+The public hostname is adigun-aibible.hephzibahbehulah.com. The Cloudflare production Worker `adigunaibible-product` serves its static assets from `dist/` and handles the account and reader-translation endpoints. GitHub Actions validates pull requests and deploys verified main builds through the `cloudflare-production` environment. The production release is independent of GitHub Pages.
 
 ## Production release
 
-1. Check out the intended main revision and use Node.js 24, Python 3, and `npm ci` with the committed lockfile.
-2. Run `npm run check` and the desktop and mobile Chromium suite against the production build.
-3. Inspect the Worker bundle with `wrangler deploy --env production --dry-run`. From an authorized Cloudflare session, deploy with `wrangler deploy --env production --keep-vars`.
-4. Verify `/build-info.json` on the public hostname against the deployed commit. Run the live browser verifier with `ADIGUN_DEPLOYED_URL` and `ADIGUN_EXPECTED_COMMIT` set. It checks the full edition fingerprint and the Genesis and Revelation reader boundaries.
+1. Merge the change to `main` once its checks pass. A manual run from `main` is also supported.
+2. The workflow uses Node.js 24, the committed lockfile, and Python 3 to build and test the release. It deploys the same tested artifact with the production account variable and API token from the GitHub environment.
+3. The workflow checks `/build-info.json` against the deployed commit, confirms the internal prompt URL is gone, and verifies all 66 books and the Genesis and Revelation reader boundaries in desktop and mobile Chromium.
 
 Keep deployment credentials in the authorized account or CI secret store. Preserve existing production variables and private reader records when releasing or rolling back.
