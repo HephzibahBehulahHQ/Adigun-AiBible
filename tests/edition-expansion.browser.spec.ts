@@ -13,7 +13,9 @@ test('every acquired edition renders and searches its unchanged source wording',
     await page.goto(`#/read/JHN/3?verse=16&edition=${id}`);
     await expect(page.locator('#verse-16')).toContainText(text);
     const metadata = installed.find((edition: { id: string }) => edition.id === id);
-    await expect(page.locator('.reader-title .eyebrow')).toHaveText(metadata.name);
+    const version = page.getByLabel('Bible version', { exact: true });
+    await expect(version).toHaveValue(id);
+    await expect(version.locator('option:checked')).toHaveText(metadata.name);
     await expect(page.locator('.scripture')).toHaveAttribute('lang', metadata.language);
     await page.locator('.global-search input').fill(text.split(/\s+/u).slice(0, 8).join(' '));
     await page.locator('.global-search input').press('Enter');

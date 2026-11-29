@@ -1,5 +1,13 @@
-import { mkdir } from 'node:fs/promises';
-import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile } from 'node:fs/promises';
+import { chromium, expect } from '@playwright/test';
+import { decodeSourceJsonBytes } from '../src/source-codec.ts';
+
+const readAdigunFile = async path => JSON.parse(await readFile(
+  new URL(`../data/editions/adigun-edition/${path}`, import.meta.url), 'utf8',
+));
+const expectedEdition = await readAdigunFile('manifest.json');
 
 const deployedUrl = process.env.ADIGUN_DEPLOYED_URL;
 const expectedCommit = process.env.ADIGUN_EXPECTED_COMMIT;
@@ -55,6 +63,48 @@ try {
         throw new Error('The public reader displayed the failure-recovery interface.');
       }
       console.log(JSON.stringify({ viewport: name, url: reader.href, sourceCommit: expectedCommit, rendered: true }));
+
+      if (expectedEdition.edition.scope === 'full-bible') {
+        const manifestUrl = new URL('data/editions/adigun-edition/manifest.json', deployed);
+        const response = await context.request.get(manifestUrl.href, {
+          headers: { 'Cache-Control': 'no-cache' }, timeout: 30_000,
+        });
+        assert.ok(response.ok(), `Public Adigun manifest HTTP ${response.status()}`);
+        assert.deepEqual(await response.json(), expectedEdition, 'Public Adigun manifest differs from the release');
+
+        if (name === 'desktop') {
+          const books = [];
+          for (let start = 0; start < expectedEdition.books.length; start += 8) {
+            const batch = expectedEdition.books.slice(start, start + 8);
+            books.push(...await Promise.all(batch.map(async ({ id }) => {
+              const url = new URL(`books/${id}.json`, manifestUrl);
+              const payload = await context.request.get(url.href, { timeout: 30_000 });
+              assert.ok(payload.ok(), `Public Adigun ${id} HTTP ${payload.status()}`);
+              return decodeSourceJsonBytes(await payload.body());
+            })));
+          }
+          const sourceHash = expectedEdition.sourceManifestSha256;
+          const digest = createHash('sha256').update(JSON.stringify({ sourceHash, books })).digest('hex');
+          assert.equal(digest, expectedEdition.edition.sha256, 'Public Adigun book payloads differ from the release');
+        }
+
+        const first = expectedEdition.books[0];
+        const last = expectedEdition.books.at(-1);
+        for (const { book, chapterNumber, final } of [
+          { book: first, chapterNumber: 1, final: false },
+          { book: last, chapterNumber: last.chapters, final: true },
+        ]) {
+          const content = await readAdigunFile(`books/${book.id}.json`);
+          const chapter = content.chapters[chapterNumber - 1];
+          const verse = final ? chapter.verses.at(-1) : chapter.verses[0];
+          reader.hash = `/read/${book.id}/${chapterNumber}?verse=${verse.number}&edition=adigun-edition`;
+          await page.goto(reader.href, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+          await expect(page.getByRole('heading', { name: `${book.name} ${chapterNumber}`, exact: true })).toBeVisible({ timeout: 45_000 });
+          await expect(page.locator(`#verse-${verse.number} [data-source-run]`)).toHaveText(verse.text, { timeout: 45_000 });
+        }
+        await expect(page.getByRole('button', { name: 'Next chapter' })).toBeDisabled();
+        console.log(JSON.stringify({ viewport: name, edition: expectedEdition.edition.id, totals: expectedEdition.totals, rendered: true }));
+      }
     } finally {
       await page.screenshot({ path: 'test-results/live-smoke/' + name + '.png', fullPage: true, timeout: 10_000 }).catch(() => {});
       await context.close();
