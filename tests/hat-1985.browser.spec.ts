@@ -13,6 +13,6 @@ test('Haitian Creole 1985 opens and displays the exact publisher verse text', as
   await expect(card.getByRole('heading', { name: 'Bib La · Haitian Creole 1985', exact: true })).toBeVisible();
   await card.getByRole('button', { name: 'Read edition', exact: true }).click();
   await expect(page).toHaveURL(/edition=hat-1985/);
-  await expect(page.locator('.reader-title .eyebrow')).toHaveText('Bib La · Haitian Creole 1985');
+  await expect(page.getByLabel('Bible version', { exact: true }).locator('option:checked')).toHaveText('Bib La · Haitian Creole 1985');
   await expect.poll(async () => (await page.locator('#verse-16 [data-source-run]').allTextContents()).join('')).toBe(expected);
 });

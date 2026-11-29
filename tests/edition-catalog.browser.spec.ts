@@ -8,7 +8,7 @@ const editions: { id: string; name: string; language: string }[] = [baseline.edi
 
 test('installed catalog exposes every actual source language and all paginated editions at 320px', async ({ page }, testInfo) => {
   await page.goto('#/editions/JHN/3?verse=16&edition=eng-web');
-  await expect(page.getByText(`${editions.length} installed Bible text editions`, { exact: false })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Installed edition pages', exact: true })).toContainText(`${editions.length} matching editions`);
   const languages = [...new Set(editions.map(edition => edition.language))];
   await expect(page.getByRole('combobox', { name: 'Language', exact: true }).locator('option')).toHaveCount(languages.length + 1);
   const results = page.getByRole('region', { name: 'Installed Bible editions', exact: true });
@@ -46,7 +46,7 @@ test('opening another source edition retains the complete selected verse range',
   await page.getByRole('button', { name: 'Read edition', exact: true }).click();
   await expect(page).toHaveURL(/#\/read\/JHN\/3\?verse=16&end=18&edition=eng-bsb/);
   await expect(page.locator('#verse-18')).toBeVisible();
-  await expect(page.locator('.reader')).toContainText('Berean Standard Bible');
+  await expect(page.getByLabel('Bible version', { exact: true }).locator('option:checked')).toHaveText('Berean Standard Bible');
 });
 
 test('an edition with a shorter numbered chapter cannot silently shorten the selected range', async ({ page }) => {
