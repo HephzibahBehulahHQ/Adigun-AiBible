@@ -72,6 +72,27 @@ try {
       }
       console.log(JSON.stringify({ viewport: name, url: reader.href, sourceCommit: expectedCommit, rendered: true }));
 
+      const language = page.getByRole('combobox', { name: 'Reading language' });
+      const firstVerse = page.locator('#verse-1 [data-source-run]');
+      for (const id of ['yor', 'deu1912', 'eng-web']) {
+        const bookPath = id === 'eng-web' ? 'data/books/GEN.json' : `data/editions/${id}/books/GEN.json`;
+        const source = JSON.parse(await readFile(new URL(`../${bookPath}`, import.meta.url), 'utf8'));
+        await language.selectOption(id);
+        await expect(page.getByRole('combobox', { name: 'Bible version' })).toHaveValue(id);
+        await expect(firstVerse).toHaveText(source.chapters[0].verses[0].text, { timeout: 45_000 });
+      }
+      const tone = page.getByRole('combobox', { name: 'English tone' });
+      await tone.selectOption('gen-z');
+      await expect(language).toHaveValue('eng-web');
+      await expect(tone).toHaveValue('gen-z');
+      const genesis = await readAdigunFile('books/GEN.json');
+      await expect(firstVerse).toHaveText(genesis.chapters[0].verses[0].text, { timeout: 45_000 });
+      await language.selectOption('pcm');
+      await expect(page.getByRole('region', { name: 'Nigerian Pidgin passage' }).locator('[lang="pcm"] p'))
+        .toHaveText(/^1\s+\S/, { timeout: 45_000 });
+      await language.selectOption('eng-web');
+      await expect(tone).toHaveValue('standard');
+
       if (expectedEdition.edition.scope === 'full-bible') {
         const manifestUrl = new URL('data/editions/adigun-edition/manifest.json', deployed);
         const response = await context.request.get(manifestUrl.href, {
