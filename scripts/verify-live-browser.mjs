@@ -43,6 +43,10 @@ try {
       if (name === 'desktop') {
         const internalPrompt = await context.request.get(new URL('docs/Adigun-AiBible_Codex_Master_Prompt.txt', deployed).href);
         assert.ok([404, 410].includes(internalPrompt.status()), 'The internal project prompt URL must be removed from production');
+        const notice = await context.request.get(expectedEdition.edition.licenseUrl);
+        assert.ok(notice.ok(), `Public Adigun notice HTTP ${notice.status()}`);
+        const expectedNotice = await readFile(new URL('../data/editions/adigun-edition/NOTICE.txt', import.meta.url), 'utf8');
+        assert.equal(await notice.text(), expectedNotice, 'The public Adigun notice differs from the release');
       }
 
       const home = await page.goto(deployed.href, { waitUntil: 'domcontentloaded', timeout: 30_000 });

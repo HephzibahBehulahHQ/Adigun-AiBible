@@ -327,7 +327,7 @@
     },
     {
       "id": "adigun-owner-authorization",
-      "url": "https://github.com/HephzibahBehulahHQ/Adigun-AiBible/blob/main/data/editions/adigun-genz/NOTICE.txt",
+      "url": "https://adigun-aibible.hephzibahbehulah.com/data/editions/adigun-edition/NOTICE.txt",
       "observedOn": "2026-11-14",
       "summary": "The project owner authorized public implementation, display and deployment of the original Adigun Edition for this repository. The edition is based on the pinned World English Bible source; this records project-owner authorization, not independent legal review or permission for unrelated audio, model training or third-party material."
     }
