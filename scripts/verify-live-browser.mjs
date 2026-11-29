@@ -30,7 +30,7 @@ try {
     const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     const page = await context.newPage();
     try {
-      // A Pages receipt and HTTP 200 cannot prove the JavaScript actually rendered.
+      // A release receipt and HTTP 200 cannot prove the JavaScript actually rendered.
       const receiptResponse = await context.request.get(new URL('build-info.json', deployed).href, {
         headers: { 'Cache-Control': 'no-cache' },
         timeout: 30_000,
@@ -39,6 +39,14 @@ try {
       const receipt = await receiptResponse.json();
       if (receipt.sourceCommit !== expectedCommit) {
         throw new Error('Live source revision differs from the deployed commit: ' + receipt.sourceCommit);
+      }
+      if (name === 'desktop') {
+        const internalPrompt = await context.request.get(new URL('docs/Adigun-AiBible_Codex_Master_Prompt.txt', deployed).href);
+        assert.ok([404, 410].includes(internalPrompt.status()), 'The internal project prompt URL must be removed from production');
+        const notice = await context.request.get(expectedEdition.edition.licenseUrl);
+        assert.ok(notice.ok(), `Public Adigun notice HTTP ${notice.status()}`);
+        const expectedNotice = await readFile(new URL('../data/editions/adigun-edition/NOTICE.txt', import.meta.url), 'utf8');
+        assert.equal(await notice.text(), expectedNotice, 'The public Adigun notice differs from the release');
       }
 
       const home = await page.goto(deployed.href, { waitUntil: 'domcontentloaded', timeout: 30_000 });

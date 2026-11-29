@@ -121,7 +121,7 @@ const edition = {
   id: 'adigun-edition', name: 'Adigun Edition', language: 'en', scope: 'full-bible', revision,
   license: 'Project-authorized original edition',
   sourceUrl: 'https://adigun-aibible.hephzibahbehulah.com/',
-  licenseUrl: 'https://github.com/HephzibahBehulahHQ/Adigun-AiBible/blob/main/data/editions/adigun-edition/NOTICE.txt',
+  licenseUrl: 'https://adigun-aibible.hephzibahbehulah.com/data/editions/adigun-edition/NOTICE.txt',
   sha256: createHash('sha256').update(JSON.stringify({ sourceHash, books: editionBooks })).digest('hex'),
   attribution: 'Adigun Edition. Original project wording based on the public-domain World English Bible source.',
   rights: { redistribute: true, adapt: true, offline: true, audio: false, export: true },
@@ -158,7 +158,7 @@ const catalogPath = resolve(root, 'data/editions/catalog.json');
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 const catalogEdition = catalog.editions.find(row => row.id === edition.id);
 if (!catalogEdition) throw new Error('Adigun Edition is missing from the installed edition catalog.');
-Object.assign(catalogEdition, { sha256: edition.sha256, scope: edition.scope, revision, totals, canonProfile: edition.canonProfile });
+Object.assign(catalogEdition, { sha256: edition.sha256, scope: edition.scope, revision, totals, canonProfile: edition.canonProfile, licenseUrl: edition.licenseUrl });
 await writeFile(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 
 const rightsPath = resolve(root, 'data/editions/rights-register.json');

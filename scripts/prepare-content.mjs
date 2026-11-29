@@ -24,7 +24,5 @@ try {
   await rename(staged, resolve(root, 'public/data'));
   console.log(`Source JSON transport: ${transport.enabled ? `${transport.files} envelopes, ${transport.canonicalBytes} canonical bytes, ${transport.transferredBytes} transferred bytes` : 'off (raw JSON)'}.`);
 } finally { await rm(staged, { recursive: true, force: true }); }
-await mkdir(resolve(root, 'public/docs'), { recursive:true });
-const spec = await readFile(resolve(root, 'docs/specs/Adigun-AiBible_Codex_Master_Prompt.md'), 'utf8');
-await writeFile(resolve(root, 'public/docs/Adigun-AiBible_Codex_Master_Prompt.txt'), spec);
-console.log(`Prepared ${manifest.books.length} source books and the complete specification for the static build.`);
+await rm(resolve(root, 'public/docs/Adigun-AiBible_Codex_Master_Prompt.txt'), { force: true });
+console.log(`Prepared ${manifest.books.length} source books for the static build.`);
