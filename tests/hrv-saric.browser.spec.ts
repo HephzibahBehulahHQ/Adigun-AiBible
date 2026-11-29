@@ -13,6 +13,6 @@ test('Croatian Šarić opens and displays exact source text with the source Esth
   await expect(card.getByRole('heading', { name: 'Sveta Biblija · Croatian', exact: true })).toBeVisible();
   await card.getByRole('button', { name: 'Read edition', exact: true }).click();
   await expect(page).toHaveURL(/edition=hrv-saric/);
-  await expect(page.locator('.reader-title .eyebrow')).toHaveText('Sveta Biblija · Croatian');
+  await expect(page.getByLabel('Bible version', { exact: true }).locator('option:checked')).toHaveText('Sveta Biblija · Croatian');
   await expect.poll(async () => (await page.locator('#verse-1 [data-source-run]').allTextContents()).join('')).toBe(expected);
 });

@@ -81,8 +81,11 @@ test('complete Sower sources, context and attribution remain exact through keybo
   await context.locator('summary').press('Enter');
   const attribution = matthew.locator('.gospel-attribution');
   await attribution.locator('summary').click();
-  await expect(attribution.locator('p > span')).toHaveText(manifest('eng-web').edition.sha256!);
-  await expect(attribution).toContainText(manifest('eng-web').edition.licenseUrl);
+  const web = manifest('eng-web').edition;
+  const credit = attribution.locator('p');
+  await expect(credit).toContainText(web.attribution || web.name);
+  await expect(credit).toContainText(web.licenseUrl);
+  await expect(attribution.getByRole('link', { name: 'Publisher source', exact: true })).toHaveAttribute('href', web.sourceUrl);
   await attribution.locator('summary').click();
   await capture(page, testInfo.outputPath('gospel-source-native.png'), isMobile ? 390 : 1440, isMobile ? 844 : 900);
   await capture(page, testInfo.outputPath('gospel-source-320.png'), 320, 844);

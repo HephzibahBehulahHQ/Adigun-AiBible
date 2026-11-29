@@ -14,7 +14,7 @@ test('Adigun Edition opens its own Genesis text without an overlay or fallback',
   await page.getByLabel('Bible version', { exact: true }).selectOption('adigun-edition');
   await expect(page).toHaveURL(/read\/GEN\/1\?verse=1&edition=adigun-edition/);
   await expect(page.getByRole('heading', { name: 'Genesis 1', exact: true })).toBeVisible();
-  await expect(page.locator('.reader-title')).toContainText('Adigun Edition');
+  await expect(page.getByRole('combobox', { name: 'Bible version', exact: true }).locator('option:checked')).toHaveText('Adigun Edition');
   await expectSourceVerse(page, 1, adigun.chapters[0].verses[0].text);
   await expect(page.locator('.reviewed-paraphrase')).toHaveCount(0);
   await expect(page.getByRole('combobox', { name: 'Bible version', exact: true })).toHaveValue('adigun-edition');
