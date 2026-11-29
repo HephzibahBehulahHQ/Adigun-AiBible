@@ -11,13 +11,21 @@ test('selected edition and Pidgin follow the passage into another chapter', asyn
   });
   await page.goto('#/read/GEN/1?verse=1&edition=eng-web');
   const language = page.getByRole('combobox', { name: 'Reading language' });
-  await expect(language.locator('option').nth(5)).toHaveText('Nigerian Pidgin');
-  await expect(language.locator('option').evaluateAll(options => options.slice(1, 6).map(option => option.textContent)))
-    .resolves.toEqual(['English', 'Adigun', 'Deutsch', 'Yorùbá', 'Nigerian Pidgin']);
-  await language.selectOption('adigun-edition');
+  await expect(language.locator('option').nth(4)).toHaveText('Nigerian Pidgin');
+  await expect(language.locator('option').evaluateAll(options => options.slice(1, 5).map(option => option.textContent)))
+    .resolves.toEqual(['English', 'Deutsch', 'Yorùbá', 'Nigerian Pidgin']);
+  const tone = page.getByRole('combobox', { name: 'English tone' });
+  for (const id of ['yor', 'deu1912', 'eng-web']) {
+    await language.selectOption(id);
+    await expect(page).toHaveURL(new RegExp('edition=' + id));
+    await expect(page.locator('#verse-1 [data-source-run]').first()).toBeVisible();
+    await expect(language).toHaveValue(id);
+  }
+  await tone.selectOption('gen-z');
   await expect(page).toHaveURL(/edition=adigun-edition/);
+  await expect(tone).toHaveValue('gen-z');
   await page.getByRole('button', { name: 'Select verse 2', exact: true }).click();
-  await expect(language).toHaveValue('adigun-edition');
+  await expect(language).toHaveValue('eng-web');
   await language.selectOption('pcm');
   await expect(page.getByText('pcm GEN 1:2')).toBeVisible();
   await page.getByRole('button', { name: 'Next chapter', exact: true }).click();
@@ -26,7 +34,7 @@ test('selected edition and Pidgin follow the passage into another chapter', asyn
   await page.goto('#/read/EXO/1');
   await expect(language).toHaveValue('pcm');
   await expect(page.getByText('pcm EXO 1:1')).toBeVisible();
-  await expect(page.getByRole('combobox', { name: 'Bible version' })).toHaveValue('pcm');
+  await expect(page.getByRole('combobox', { name: 'Bible version' })).toHaveCount(0);
   await language.selectOption('eng-web');
   await expect(language).toHaveValue('eng-web');
   await expect(page.getByText('pcm EXO 1:1')).toHaveCount(0);
@@ -50,15 +58,14 @@ test('Parallel Versions displays the selected verse from each version', async ({
   await expect(panes.nth(1).locator('sup').first()).toHaveText('1');
 });
 
-test('the edition catalog prioritizes the five reading choices and omits acquisition notes', async ({ page }) => {
-  await page.route('**/api/reader-translation', route => route.fulfill({ json: { available: true } }));
+test('the edition catalog prioritizes installed editions and omits acquisition notes', async ({ page }) => {
   await page.goto('#/editions/GEN/1?edition=eng-web');
   const titles = page.getByRole('region', { name: 'Installed Bible editions' }).getByRole('heading', { level: 2 });
   await expect(titles.nth(0)).toContainText('World English Bible');
   await expect(titles.nth(1)).toHaveText('Adigun Edition');
   await expect(titles.nth(2)).toContainText('Luther');
   await expect(titles.nth(3)).toContainText(/Yor|Bibeli/i);
-  await expect(titles.nth(4)).toHaveText('Nigerian Pidgin');
+  await expect(titles.filter({ hasText: 'Nigerian Pidgin' })).toHaveCount(0);
   await expect(page.getByText('Language content availability', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Acquisition inventory', { exact: true })).toHaveCount(0);
 });
@@ -101,15 +108,15 @@ test('retry keeps the same mode and revisiting a translated passage uses its res
   });
   await page.goto('#/read/GEN/1?verse=1&edition=eng-web');
   const language = page.getByRole('combobox', { name: 'Reading language' });
-  await language.selectOption('gen-z');
+  await language.selectOption('pcm');
   await page.getByRole('button', { name: 'Retry translation' }).click();
-  await expect(page.getByText('Translation gen-z 1')).toBeVisible();
+  await expect(page.getByText('Translation pcm 1')).toBeVisible();
   await page.getByRole('button', { name: 'Select verse 2', exact: true }).click();
-  await expect(page.getByText('Translation gen-z 2')).toBeVisible();
+  await expect(page.getByText('Translation pcm 2')).toBeVisible();
   await page.getByRole('button', { name: 'Select verse 1', exact: true }).click();
-  await expect(page.getByText('Translation gen-z 1')).toBeVisible();
+  await expect(page.getByText('Translation pcm 1')).toBeVisible();
   expect(attempts).toBe(3);
-  await expect(language).toHaveValue('gen-z');
+  await expect(language).toHaveValue('pcm');
   await expect(page.getByText('Source annotation coverage', { exact: false })).toHaveCount(0);
   await expect(page.getByText('Context coverage:', { exact: false })).toHaveCount(0);
 });

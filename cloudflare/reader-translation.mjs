@@ -1,3 +1,5 @@
+import { readSourceJson } from '../src/source-codec.ts';
+
 const tones = new Map([
   ['pcm', [
     'Translate into natural Nigerian Pidgin English. Use idiomatic Nigerian Pidgin grammar and phrasing. Read each verse back for fluency and remove redundant phrasing.',
@@ -59,7 +61,7 @@ export async function translateReadingPassage(request, env, context) {
     const source = await env.ASSETS.fetch(new URL('/data/books/' + bookId + '.json', request.url));
     if (!source.ok || !source.headers.get('content-type')?.includes('json'))
       return new Response(null, { status: 404 });
-    const book = await source.json();
+    const book = await readSourceJson(source);
     const verses = book.chapters?.find(row => row.number === chapter)?.verses
       .filter(row => row.number >= verse && row.number <= endVerse);
     if (!verses || verses.length !== endVerse - verse + 1 || verses.some(row => !row.text.trim()))
