@@ -210,16 +210,21 @@ export default function App() {
   }, [current,activeEditionId]);
   const openPassage = useCallback((r:Reference) => navigate(route.view === 'compare' && !r.editionId ? 'compare' : 'read',r),[navigate,route.view]);
   useEffect(() => { let active=true; getEditionCatalog().then(catalog=>{if(active)setAvailableEditions(catalog.editions.filter(edition=>edition.corpus==='bible'));}).catch(()=>{if(active)setAvailableEditions([]);}); return()=>{active=false;}; },[]);
+  const readingSelection = useRef(0);
   async function changeEdition(editionId:string) {
+    const selection = ++readingSelection.current;
     try {
       const next=await getManifest(editionId), selected=next.books.find(item=>item.id===current.bookId) || next.books[0];
+      if (selection !== readingSelection.current) return;
       if(!selected) throw new Error('This edition has no available books.');
       const chapterNumber=Math.min(current.chapter,selected.chapters), verseCount=selected.verseCounts[chapterNumber-1] || 1;
       const oldTestamentCount=next.edition.canonProfile?.oldTestamentBookCount??39;
       setTestament(next.books.some((_,index)=>index<oldTestamentCount)?'old':'new');
       setError(''); setPrefs(p=>({...p,preset:editionPreset(editionId)}));
       if (navigate('read',{bookId:selected.id,chapter:chapterNumber,verse:Math.min(current.verse,verseCount),editionId})) setReadingTone(null);
-    } catch (cause) { notify(cause instanceof Error?cause.message:'That Bible version is not available.'); }
+    } catch (cause) {
+      if (selection === readingSelection.current) notify(cause instanceof Error?cause.message:'That Bible version is not available.');
+    }
   }
   const [readingTranslation, setReadingTranslation] = useState<{ passage: string; tone: string; rows: { number: number; text: string }[] } | null>(null);
   const [translationError, setTranslationError] = useState<{ key: string; limited: boolean } | null>(null);
@@ -275,12 +280,14 @@ export default function App() {
   }, [bookId, translationChapter, verse, endVerse, translationPassage, readingTone, readingView, translationAttempt]);
 
   async function changeReadingLanguage(editionId: string) {
+    const selection = ++readingSelection.current;
     if (editionId === 'pcm' || editionId === 'gen-z') {
       if (navigate('read', current)) setReadingTone(editionId);
       return;
     }
     try {
       const next = await getManifest(editionId);
+      if (selection !== readingSelection.current) return;
       const passage = { ...current, editionId };
       if (!validateReference(passage, next.books, editionId)) {
         notify('This passage is unavailable in that language.');
@@ -288,7 +295,7 @@ export default function App() {
       }
       if (navigate('read', passage)) setReadingTone(null);
     } catch {
-      notify('Could not open that language.');
+      if (selection === readingSelection.current) notify('Could not open that language.');
     }
   }
   function openQuran(ref:PassageRef){setQuranRef(ref);navigate('library',current);}

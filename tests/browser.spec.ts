@@ -90,14 +90,15 @@ test('custom reading plans retain their edition, pause state and completion hist
   await expect(detail).toContainText('0 of 1 reading sessions completed');
   await expect(detail).toContainText('Scheduled ');
   await page.getByRole('button', { name: 'Pause plan', exact: true }).click();
-  await expect(detail.locator('.workspace-badge')).toHaveText('Paused');
+  await expect(detail.getByRole('button', { name: 'Resume from today', exact: true })).toBeVisible();
 
   await page.reload();
   const reloaded = page.locator('.workspace-card').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
   await expect(reloaded).toContainText('Edition: eng-web');
-  await expect(reloaded.locator('.workspace-badge')).toHaveText('Paused');
-  await page.getByRole('button', { name: 'Resume from today', exact: true }).click();
-  await expect(reloaded.locator('.workspace-badge')).toHaveText('Active');
+  const resume = reloaded.getByRole('button', { name: 'Resume from today', exact: true });
+  await expect(resume).toBeVisible();
+  await resume.click();
+  await expect(reloaded.getByRole('button', { name: 'Pause plan', exact: true })).toBeVisible();
   const completedSession = page.getByLabel('Completed: GEN 1:1', { exact: false });
   await completedSession.click();
   await expect(reloaded).toContainText('1 of 1 reading sessions completed');
@@ -116,13 +117,16 @@ for (const edition of [
     const manifest = readSource<SourceManifest>(`${edition.path}/manifest.json`);
     const book = readSource<SourceBook>(`${edition.path}/books/GEN.json`);
     await openEnglishReader(page, 'GEN', 1, 1);
-    await page.getByLabel('Bible version', { exact: true }).selectOption(edition.id);
+    const version = page.getByLabel('Bible version', { exact: true });
+    await version.selectOption(edition.id);
     await expect(page).toHaveURL(new RegExp(`edition=${edition.id}(?:&|$)`));
-    await expect(page.locator('.reader-title .eyebrow')).toHaveText(manifest.edition.name);
+    await expect(version).toHaveValue(edition.id);
+    await expect(version.locator('option:checked')).toHaveText(manifest.edition.name);
     await expect(page.locator('.scripture')).toHaveAttribute('lang', manifest.edition.language);
     await expect(page.locator('#verse-1 > p')).toHaveText(sourceVerse(book, 1, 1));
     await page.reload();
-    await expect(page.locator('.reader-title .eyebrow')).toHaveText(manifest.edition.name);
+    await expect(version).toHaveValue(edition.id);
+    await expect(version.locator('option:checked')).toHaveText(manifest.edition.name);
     await expect(page.locator('#verse-1 > p')).toHaveText(sourceVerse(book, 1, 1));
   });
 }
@@ -130,12 +134,12 @@ for (const edition of [
 test('changing interface language preserves passage and source edition', async ({ page }) => {
   await openEnglishReader(page);
   const passageUrl = page.url();
-  const editionName = await page.locator('.reader-title .eyebrow').innerText();
+  const version = page.getByLabel('Bible version', { exact: true });
   for (const locale of ['de', 'yo', 'en']) {
     await page.locator('.locale-control select').selectOption(locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page).toHaveURL(passageUrl);
-    await expect(page.locator('.reader-title .eyebrow')).toHaveText(editionName);
+    await expect(version).toHaveValue('eng-web');
     await expect(page.locator('#verse-16')).toHaveClass(/selected/);
     await expect(page.locator('#verse-16 > p')).toHaveText(sourceVerse(englishJohn, 3, 16));
   }

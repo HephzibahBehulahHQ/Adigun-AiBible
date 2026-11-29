@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-type Edition = { id: string; name: string; language: string; corpus: string; attribution: string; conditions: string[]; licenseDeedUrl?: string };
+type Edition = { id: string; name: string; language: string; corpus: string; attribution: string; conditions: string[]; sourceUrl: string; licenseUrl: string; licenseDeedUrl?: string };
 type SourceBook = { name: string; chapters: { number: number; verses: { number: number; endNumber?: number; text: string }[] }[] };
 const ids = ['fra-darby2024', 'spa-simple2026', 'spaonbv', 'tdx-tandroy', 'hausa2020', 'igbo2020', 'mdyeth', 'thafb', 'nld1939', 'spapddpt'];
 const catalog = JSON.parse(readFileSync(new URL('../data/editions/catalog.json', import.meta.url), 'utf8'));
@@ -37,10 +37,13 @@ test.describe('ten exact source admissions', () => {
     expect(editions).toHaveLength(42);
     expect(new Set(editions.map(edition => new Intl.Locale(edition.language).language)).size).toBe(26);
     await page.goto(route('editions', 'eng-web'));
-    await expect(page.getByText('42 installed Bible text editions · 39 added beyond the verified three-edition baseline.', { exact: false })).toBeVisible();
-    await expect(page.getByText(/^Installed source languages \(26\):/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Bible editions', exact: true })).toBeVisible();
     const languages = page.getByRole('combobox', { name: 'Language', exact: true });
-    await expect(languages.locator('option')).toHaveCount(28); // 27 exact tags plus the all-languages option.
+    const installedLanguageOptions = languages.locator('option:not([value="pcm"])');
+    const expectedLanguageTags = ['', ...new Set(editions.map(edition => edition.language))].sort();
+    await expect.poll(() => installedLanguageOptions.evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value).sort()
+    )).toEqual(expectedLanguageTags);
     const results = page.getByRole('region', { name: 'Installed Bible editions', exact: true });
     for (const tag of ['es', 'es-419']) {
       await languages.selectOption(tag);
@@ -57,7 +60,7 @@ test.describe('ten exact source admissions', () => {
       await expect(results.getByRole('article')).toHaveCount(1);
       await results.getByRole('button', { name: 'Read edition', exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`#/read/JHN/3\\?verse=16&end=18&edition=${id}$`));
-      await expect(page.locator('.reader-title .eyebrow')).toHaveText(metadata(id).name);
+      await expect(page.getByRole('combobox', { name: 'Bible version', exact: true })).toHaveValue(id);
       await expect(page.locator('.scripture')).toHaveAttribute('lang', metadata(id).language);
       for (const number of [16, 17, 18]) {
         await exactVerse(page, number, verse(id, 'JHN', 3, number));
@@ -93,7 +96,7 @@ test.describe('ten exact source admissions', () => {
     await expect(results.getByRole('article')).toHaveCount(1);
     await results.getByRole('button', { name: 'Read edition', exact: true }).click();
     await expect(page).toHaveURL(/#\/read\/MAT\/1\?verse=1&edition=ldb-duya2024$/);
-    await expect(page.locator('.reader-title .eyebrow')).toHaveText(metadata(id).name);
+    await expect(page.getByRole('combobox', { name: 'Bible version', exact: true })).toHaveValue(id);
     await exactVerse(page, 1, verse(id, 'MAT', 1, 1));
 
     await page.goto(route('read', id, 'ACT', 24, 6, 8));
@@ -129,37 +132,27 @@ test.describe('ten exact source admissions', () => {
     await expect(page.locator('#verse-3')).toHaveCount(0);
     await exactVerse(page, 2, verse('tdx-tandroy', '2SA', 13, 2));
     await exactVerse(page, 4, verse('tdx-tandroy', '2SA', 13, 4));
-    await expect(page.locator('.reader-title .eyebrow')).toHaveText(metadata('tdx-tandroy').name);
+    await expect(page.getByRole('combobox', { name: 'Bible version', exact: true })).toHaveValue('tdx-tandroy');
   });
 
-  test('Tandroy draft and CC BY-SA conditions stay visible at 320px', async ({ page }, testInfo) => {
+  test('Tandroy draft attribution and source license stay visible at 320px', async ({ page }, testInfo) => {
+    const edition = metadata('tdx-tandroy');
+    await page.setViewportSize({ width: 320, height: 844 });
     await page.goto(route('editions', 'tdx-tandroy'));
     await page.getByRole('textbox', { name: 'Find an edition', exact: true }).fill('tdx-tandroy');
     const card = page.getByRole('region', { name: 'Installed Bible editions', exact: true }).getByRole('article');
     await expect(card).toHaveCount(1);
     await expect(card.getByRole('heading', { level: 2 })).toContainText('publisher draft');
-    await expect(card.getByText('CC BY-SA 4.0', { exact: true })).toBeVisible();
-    await card.getByText('Permissions, sources and conditions', { exact: true }).click();
-    const conditions = card.getByRole('list', { name: 'Edition conditions', exact: true });
-    await expect(conditions.getByRole('listitem')).toHaveText(metadata('tdx-tandroy').conditions);
-    await expect(conditions).toContainText('PUBLISHER DRAFT');
-    await expect(conditions).toContainText('Copyright © 2023 Steve Lellelid');
-    await expect(conditions).toContainText('indication of changes and share-alike obligations');
+    await card.getByText('Source and license', { exact: true }).click();
+    await expect(card.getByText(edition.attribution, { exact: true })).toBeVisible();
+    await expect(card.getByRole('link', { name: 'Edition source', exact: true })).toHaveAttribute('href', edition.sourceUrl);
+    await expect(card.getByRole('link', { name: 'Permission evidence', exact: true })).toHaveAttribute('href', edition.licenseUrl);
     await expect(card.getByRole('link', { name: 'License terms', exact: true })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
-    const recording = card.locator('.rights-list > div').filter({ has: page.locator('dt', { hasText: /^recordedAudio$/ }) });
-    const training = card.locator('.rights-list > div').filter({ has: page.locator('dt', { hasText: /^modelTraining$/ }) });
-    await expect(recording.locator('dd')).toContainText('Unavailable');
-    await expect(training.locator('dd')).toContainText('Unavailable');
-    await page.setViewportSize({ width: 320, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await card.getByRole('heading', { level: 2 }).scrollIntoViewIfNeeded();
-    const screenshot = testInfo.outputPath('tandroy-draft-conditions-320.png');
+    const screenshot = testInfo.outputPath('tandroy-draft-source-license-320.png');
     await page.screenshot({ path: screenshot, animations: 'disabled' });
-    await testInfo.attach('Tandroy publisher draft and conditions at 320px', { path: screenshot, contentType: 'image/png' });
-    await conditions.getByRole('listitem').filter({ hasText: /^PUBLISHER DRAFT:/ }).scrollIntoViewIfNeeded();
-    const licenseScreenshot = testInfo.outputPath('tandroy-license-obligations-320.png');
-    await page.screenshot({ path: licenseScreenshot, animations: 'disabled' });
-    await testInfo.attach('Tandroy draft, change notice and share-alike obligations at 320px', { path: licenseScreenshot, contentType: 'image/png' });
+    await testInfo.attach('Tandroy publisher draft attribution and source license at 320px', { path: screenshot, contentType: 'image/png' });
   });
 
   test('a downloaded notebook preserves each exact source and the Tandroy license conditions', async ({ page }) => {

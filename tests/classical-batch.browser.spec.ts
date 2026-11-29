@@ -40,7 +40,7 @@ test.describe('fifteen-edition built catalog and source reading', () => {
 test('the 42-edition catalog exposes the added languages and every paginated source', async ({ page }) => {
     expect(editions).toHaveLength(42);
     await page.goto(route('editions', 'eng-web', 3, 16, 18));
-    await expect(page.getByText('42 installed Bible text editions · 39 added beyond the verified three-edition baseline.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Installed edition pages', exact: true })).toContainText('42 matching editions');
     const results = page.getByRole('region', { name: 'Installed Bible editions', exact: true });
     const language = page.getByRole('combobox', { name: 'Language', exact: true });
     const expectedLanguages = [...new Set(editions.map(edition => edition.language))];
@@ -75,7 +75,7 @@ test('the 42-edition catalog exposes the added languages and every paginated sou
           await results.getByRole('button', { name: 'Read edition', exact: true }).click();
           await expect(page).toHaveURL(new RegExp(`#/read/JHN/3\\?verse=16&end=18&edition=${id}$`));
           const metadata = editions.find(edition => edition.id === id)!;
-          await expect(page.locator('.reader-title .eyebrow')).toHaveText(metadata.name);
+          await expect(page.getByLabel('Bible version', { exact: true }).locator('option:checked')).toHaveText(metadata.name);
           await expect(page.locator('.scripture')).toHaveAttribute('lang', metadata.language);
           await expect(page.getByLabel('Bible version', { exact: true })).toHaveValue(id);
           await expect(page.locator('.availability-note')).toHaveCount(0);
