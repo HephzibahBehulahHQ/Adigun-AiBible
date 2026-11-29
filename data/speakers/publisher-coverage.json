@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedOn": "2026-11-28",
+  "generatedOn": "2026-11-29",
   "editions": [
     {
       "editionId": "adigun-edition",
-      "sourceSha256": "c08e52aae51eb717064dd57bdd26f197bb512623c68e6359ef39fd416cd6ea34",
+      "sourceSha256": "e3320431f3091f6f597451830f662bfe8d126d44d67617d10251cab62e91d671",
       "status": "publisher-metadata",
       "marker": "none",
       "offsetUnit": "not-applicable",
