@@ -71,16 +71,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Verify the built app in desktop and narrow browsers
         run: npm run test:e2e
-      - name: Preserve browser evidence
-        if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: browser-evidence-${{ github.sha }}
-          path: |
-            test-results/
-            playwright-report/
-          retention-days: 7
-          if-no-files-found: ignore
       - name: Repeat the previously failing persistence regression
         run: npx playwright test --grep "legacy WEB bookmarks" --repeat-each=5
       - name: Upload the verified production assets
@@ -90,6 +80,7 @@ jobs:
           name: adigun-production-assets
           path: dist/
           retention-days: 1
+          compression-level: 9
           if-no-files-found: error
 
   deploy:
@@ -204,11 +195,3 @@ jobs:
           ADIGUN_DEPLOYED_URL: https://adigun-aibible.hephzibahbehulah.com/
           ADIGUN_EXPECTED_COMMIT: ${{ github.sha }}
         run: node scripts/verify-live-browser.mjs
-      - name: Preserve live smoke screenshots
-        if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: live-browser-${{ github.sha }}
-          path: test-results/live-smoke/
-          retention-days: 7
-          if-no-files-found: ignore
