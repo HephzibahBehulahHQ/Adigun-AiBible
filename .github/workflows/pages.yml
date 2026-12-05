@@ -79,7 +79,7 @@ jobs:
           path: |
             test-results/
             playwright-report/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
       - name: Repeat the previously failing persistence regression
         run: npx playwright test --grep "legacy WEB bookmarks" --repeat-each=5
@@ -215,5 +215,5 @@ jobs:
         with:
           name: live-browser-${{ github.sha }}
           path: test-results/live-smoke/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
