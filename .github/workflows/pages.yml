@@ -79,16 +79,19 @@ jobs:
           path: |
             test-results/
             playwright-report/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
       - name: Repeat the previously failing persistence regression
         run: npx playwright test --grep "legacy WEB bookmarks" --repeat-each=5
+      - name: Verify public metadata before artifact upload
+        run: test -s dist/.well-known/hb-product.json
       - name: Upload the verified production assets
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: adigun-production-assets
           path: dist/
+          include-hidden-files: true
           retention-days: 1
           if-no-files-found: error
 
@@ -114,6 +117,8 @@ jobs:
         with:
           name: adigun-production-assets
           path: dist/
+      - name: Verify restored public metadata
+        run: test -s dist/.well-known/hb-product.json
       - name: Confirm the artifact belongs to this revision
         run: node --input-type=module -e 'import fs from "node:fs"; const receipt = JSON.parse(fs.readFileSync("dist/build-info.json")); if (receipt.sourceCommit !== process.env.GITHUB_SHA) throw new Error("Release artifact commit mismatch.")'
       - name: Publish the verified Cloudflare Worker
@@ -210,5 +215,5 @@ jobs:
         with:
           name: live-browser-${{ github.sha }}
           path: test-results/live-smoke/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
