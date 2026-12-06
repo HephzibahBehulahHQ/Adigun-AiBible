@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Bookmark, FileText, Maximize2, MessageCircle, Minimize2, Search, X, CornerDownLeft, Move, Sparkles, Minus, Expand } from 'lucide-react';
 import type { View } from './types';
@@ -56,8 +57,11 @@ export default function Copilot(props: Props) {
     if(props.onNavigate(view,section)!==false)close();
     else setReply('Navigation was cancelled. Your current writing remains open.');
   }
+  const [dock,setDock]=useState<HTMLElement|null>(null);
+  useEffect(()=>{setDock(document.getElementById('hb-copilot-dock'));},[]);
+  const launcherButton=<button ref={launcher} className="bot-launcher" onClick={()=>setOpen(value=>!value)} aria-label={open?'Close Adigun BOT':'Open Adigun BOT'} aria-expanded={open}><MessageCircle size={21}/><span>Adigun BOT</span><span className="status-dot"/></button>;
   return <>
-    <button ref={launcher} className="bot-launcher" onClick={()=>setOpen(value=>!value)} aria-label={open?'Close Adigun BOT':'Open Adigun BOT'} aria-expanded={open}><MessageCircle size={21}/><span>Adigun BOT</span><span className="status-dot"/></button>
+    {dock?createPortal(launcherButton,dock):launcherButton}
     {open&&<div ref={panel} className={`bot-panel ${max?'maximized':''}`} role="dialog" aria-modal="false" aria-labelledby="bot-title" lang="en" style={max?{}:geometry}>
       <header className="bot-header">
         <button type="button" className="bot-drag" aria-label="Move assistant with arrow keys" aria-describedby="bot-geometry-help" onPointerDown={e=>pointerStart(e,'move')} onPointerMove={pointerMove} onPointerUp={()=>{pointer.current=null;}} onPointerCancel={()=>{pointer.current=null;}} onKeyDown={e=>keyboard(e,'move')}><Sparkles size={19}/><span><strong id="bot-title">Adigun BOT</strong><small>Local study assistant</small></span></button>

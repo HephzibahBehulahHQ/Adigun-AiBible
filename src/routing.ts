@@ -6,7 +6,7 @@ const views = new Set<View>(['home','read','compare','discover','plans','saved',
 export function parseRoute(hash: string): { view: View; ref: Reference } {
   const [path, query] = hash.replace(/^#/, '').split('?');
   const pieces = (path || '/home').split('/').filter(Boolean);
-  const view = views.has(pieces[0] as View) ? pieces[0] as View : 'home';
+  const view = pieces[0] === 'studio' ? 'read' : views.has(pieces[0] as View) ? pieces[0] as View : 'home';
   const q = new URLSearchParams(query);
   const sectionRoute = view === 'law-diary';
   return { view, ref: {

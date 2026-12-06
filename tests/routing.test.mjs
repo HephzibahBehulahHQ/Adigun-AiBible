@@ -28,3 +28,13 @@ test('historical query links retain their Bible context without treating histori
   });
   assert.equal(parseRoute('#/library/PSA/23?book=JHN&chapter=3&verse=1').ref.bookId, 'PSA');
 });
+
+test('studio alias opens the real reader and preserves explicit passage/source context', () => {
+  assert.deepEqual(parseRoute('#studio'), {view:'read',ref:{bookId:'GEN',chapter:1,verse:1}});
+  assert.deepEqual(parseRoute('#/studio/JHN/3?verse=16&end=18&edition=eng-bsb'), {
+    view:'read',ref:{bookId:'JHN',chapter:3,verse:16,endVerse:18,editionId:'eng-bsb'},
+  });
+  assert.deepEqual(parseRoute('#studio?book=PSA&chapter=23&verse=1&edition=yor'), {
+    view:'read',ref:{bookId:'PSA',chapter:23,verse:1,editionId:'yor'},
+  });
+});

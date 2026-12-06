@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Adigun-AiBible",
-  "description": "Scripture study app with 29 named text editions across 18 source languages, passage comparison, local study, and a word-and-phrase concordance.",
+  "description": "Scripture study with named source editions, passage comparison, a word-and-phrase concordance, browser-local notes and a fixed reading studio with visible source references and edition rights.",
   "division": "Evangelist",
   "status": "published",
   "url": "https://adigun-aibible.hephzibahbehulah.com/"
