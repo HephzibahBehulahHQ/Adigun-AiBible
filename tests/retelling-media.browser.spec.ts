@@ -77,7 +77,7 @@ async function captureWorkspace(page:Page,path:string,narrow=false){
 test.describe('private capture controls',{tag:'@retelling-audio'},()=>{
   test.use({serviceWorkers:'block'});
   test('consent, real original bytes, manual transcript, individual delete and Undo remain private',async({page},testInfo)=>{
-    await microphone(page);const writes:string[]=[];page.on('request',request=>{if(!['GET','HEAD'].includes(request.method()))writes.push(request.url());});await openRetelling(page);
+    await microphone(page);const writes:{url:string;method:string;body:string|null}[]=[];page.on('request',request=>{if(!['GET','HEAD'].includes(request.method()))writes.push({url:request.url(),method:request.method(),body:request.postData()});});await openRetelling(page);
     await expect(page.getByRole('button',{name:'Start private recording',exact:true})).toBeDisabled();expect(await page.evaluate(()=>(window as any).__retellingTest.requests)).toBe(0);
     await record(page);const original=await originalBytes(page);expect(original.length).toBeGreaterThan(16);
     await save(page);await history(page);await expect(page.getByText('No manual transcript added.',{exact:true})).toBeVisible();
@@ -87,7 +87,8 @@ test.describe('private capture controls',{tag:'@retelling-audio'},()=>{
     const inventory=await deviceInventory(page);expect(inventory.state.schemaVersion).toBe(2);expect(inventory.state.cards[0].history).toEqual([]);expect(inventory.media[0].hash).toBe(createHash('sha256').update(original).digest('hex'));expect(inventory.media[0].recording.source.ref.editionId).toBe('eng-web');expect(inventory.media[0].recording.source.editionSha256).toMatch(/^[a-f0-9]{64}$/);
     await captureWorkspace(page,testInfo.outputPath('retelling-audio-workspace.png'));await captureWorkspace(page,testInfo.outputPath('retelling-audio-320.png'),true);
     await page.getByRole('button',{name:'Delete recording, keep transcript',exact:true}).click();await expect(page.getByRole('link',{name:'Download original recording',exact:true})).toHaveCount(0);expect((await deviceInventory(page)).media).toEqual([]);await expect(page.getByText('My manual transcript: àánú.',{exact:true})).toBeVisible();
-    await page.getByRole('button',{name:'Undo last change',exact:true}).click();await expect(page.getByRole('link',{name:'Download original recording',exact:true})).toBeVisible();expect(await originalBytes(page)).toEqual(original);expect(writes).toEqual([]);
+    await page.getByRole('button',{name:'Undo last change',exact:true}).click();await expect(page.getByRole('link',{name:'Download original recording',exact:true})).toBeVisible();expect(await originalBytes(page)).toEqual(original);// Studio entry requires a lease POST, but recording and transcript data must never leave the device.
+    expect(writes.length).toBeGreaterThan(0);for(const write of writes){expect(write.url).toBe(new URL('/api/account',page.url()).href);expect(write.method).toBe('POST');expect(JSON.parse(write.body||'null')).toEqual({step:'guest',allowStart:true});}
   });
   test('pending permission cancellation stops a late stream and denied permission preserves written retellings',async({page,context})=>{
     await microphone(page,'pending');await openRetelling(page);await page.getByLabel(consent,{exact:true}).check();await page.getByRole('button',{name:'Start private recording',exact:true}).click();await page.getByRole('button',{name:'Cancel microphone request',exact:true}).click();
