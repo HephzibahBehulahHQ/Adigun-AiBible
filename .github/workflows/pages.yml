@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      verify-optional-ai:
+        description: Explicitly resume the optional real Workers AI smoke (AI work is paused)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -130,6 +135,7 @@ jobs:
       - name: Verify the published source revision
         env:
           ADIGUN_DEPLOYED_URL: https://adigun-aibible.hephzibahbehulah.com/
+          ADIGUN_VERIFY_OPTIONAL_AI: ${{ github.event_name == 'workflow_dispatch' && inputs['verify-optional-ai'] == true && 'true' || 'false' }}
           ADIGUN_EXPECTED_COMMIT: ${{ github.sha }}
         run: |
           node --input-type=module <<'NODE'
@@ -207,6 +213,7 @@ jobs:
       - name: Verify deployed homepage and reader render in desktop and mobile Chromium
         env:
           ADIGUN_DEPLOYED_URL: https://adigun-aibible.hephzibahbehulah.com/
+          ADIGUN_VERIFY_OPTIONAL_AI: ${{ github.event_name == 'workflow_dispatch' && inputs['verify-optional-ai'] == true && 'true' || 'false' }}
           ADIGUN_EXPECTED_COMMIT: ${{ github.sha }}
         run: node scripts/verify-live-browser.mjs
       - name: Preserve live smoke screenshots

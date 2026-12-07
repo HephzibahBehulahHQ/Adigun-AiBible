@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium, expect } from '@playwright/test';
 import { decodeSourceJsonBytes } from '../src/source-codec.ts';
+import {runOptionalAILiveCheck} from './optional-live-check.mjs';
 
 const readAdigunFile = async path => JSON.parse(await readFile(
   new URL(`../data/editions/adigun-edition/${path}`, import.meta.url), 'utf8',
@@ -87,9 +88,12 @@ try {
       await expect(tone).toHaveValue('gen-z');
       const genesis = await readAdigunFile('books/GEN.json');
       await expect(firstVerse).toHaveText(genesis.chapters[0].verses[0].text, { timeout: 45_000 });
-      await language.selectOption('pcm');
-      await expect(page.getByRole('region', { name: 'Nigerian Pidgin passage' }).locator('[lang="pcm"] p'))
-        .toHaveText(/^1\s+\S/, { timeout: 45_000 });
+      const optionalAI=await runOptionalAILiveCheck(process.env.ADIGUN_VERIFY_OPTIONAL_AI,async()=>{
+        await language.selectOption('pcm');
+        await expect(page.getByRole('region', { name: 'Nigerian Pidgin passage' }).locator('[lang="pcm"] p'))
+          .toHaveText(/^1\s+\S/, { timeout: 45_000 });
+      });
+      console.log(JSON.stringify({viewport:name,optionalAI}));
       await language.selectOption('eng-web');
       await expect(tone).toHaveValue('standard');
 
