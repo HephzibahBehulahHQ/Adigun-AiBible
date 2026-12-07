@@ -83,3 +83,5 @@
 @media(max-width:1050px){.app>.sidebar{transform:translateX(-100%);transition:transform .2s}.app>.sidebar.open{transform:translateX(0)}.main-shell .mobile-menu{display:inline-flex}.sidebar-scrim{display:block;position:fixed;inset:64px 0 0;z-index:85;background:#030712aa}}@media(max-width:600px){.sidebar-scrim{top:48px}}
 .hb-reading-studio .bot-panel{min-height:0;min-width:0}
 .app.focus-mode{grid-template-columns:minmax(0,1fr)}.app.focus-mode>.main-shell{grid-column:1}
+
+.product-trial-clock{font:11px/1.5 ui-monospace,monospace;white-space:nowrap;color:var(--ink)}.product-trial-clock:empty{display:none}

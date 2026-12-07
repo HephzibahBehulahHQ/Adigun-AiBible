@@ -329,3 +329,15 @@ async function open(env, value) {
   }
 }
 
+
+// Public SPA files are not credentials. Cost-bearing/private operations use these
+// encrypted HttpOnly cookies and their absolute server-side deadlines instead.
+export async function activeProductAccess(request,env){
+ if(!env.ACCOUNT_SECRET)return null;
+ const now=Date.now();
+ for(const [name,kind]of [[sessionCookieName,'session'],[guestCookieName,'guest']]){
+  const value=await open(env,readCookie(request,name));
+  if(value?.kind===kind&&Number.isSafeInteger(value.expiresAt)&&value.expiresAt>now)return{kind,expiresAt:value.expiresAt};
+ }
+ return null;
+}
