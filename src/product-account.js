@@ -1,4 +1,5 @@
 import "./product-account.css";
+import {isProductWorkspace,remainingLease} from "./product-access-policy.mjs";
 
 async function accountRequest(data) {
   const response = await fetch("/api/account", {
@@ -64,6 +65,16 @@ export function mountProductAccount({ gateWorkspace }) {
   let trialAvailable = true;
   let signedIn = false;
   let verifying = false;
+  let expiresAt = 0;
+  let pendingAccess = null;
+  // Offline display continuity only: this marker never authorises a server operation.
+  const leaseKey = "adigunaibible.last-verified-ui-lease.v1";
+  const workspaceRoute=()=>gateWorkspace&&isProductWorkspace(location.hash);
+  function cacheLease(kind,deadline){try{localStorage.setItem(leaseKey,JSON.stringify({kind,expiresAt:deadline}));}catch{/* Storage denial must not extend a lease. */}}
+  function cachedLease(){try{const value=JSON.parse(localStorage.getItem(leaseKey)||'null');return value&&['guest','signed-in'].includes(value.kind)&&remainingLease(value.expiresAt)>0?value:null;}catch{return null;}}
+  function displayClock(){const clock=document.querySelector('#product-trial-clock');if(clock){const ms=remainingLease(expiresAt);const text=workspaceRoute()&&!signedIn?(ms>0?'Trial '+Math.floor(Math.ceil(ms/1000)/60)+':'+String(Math.ceil(ms/1000)%60).padStart(2,'0'):'Sign in to continue'):'';if(clock.textContent!==text)clock.textContent=text;}}
+  setInterval(displayClock,1000);
+  new MutationObserver(displayClock).observe(workspace,{childList:true,subtree:true});
 
   function setVerification(active) {
     verifying = active;
@@ -90,10 +101,14 @@ export function mountProductAccount({ gateWorkspace }) {
 
   function updateAccess(result, dismiss = true) {
     clearTimeout(timer);
-    signedIn = result.step === "signed-in";
+    const suppliedRemaining=Number(result.remainingMs);
+    const remaining=Number.isFinite(suppliedRemaining)&&suppliedRemaining>0?suppliedRemaining:0;
+    signedIn = result.step === "signed-in" && remaining>0;
     if (typeof result.trialAvailable === "boolean") trialAvailable = result.trialAvailable;
-    const remaining = Number(result.remainingMs) || 0;
-    workspace.inert = gateWorkspace && !signedIn && remaining <= 0;
+    expiresAt = remaining>0 ? Date.now()+remaining : 0;
+    cacheLease(signedIn?'signed-in':'guest',expiresAt);
+    workspace.inert = workspaceRoute() && !signedIn && remaining <= 0;
+    displayClock();
     if (workspace.inert) {
       showAccount();
       return;
@@ -124,16 +139,35 @@ export function mountProductAccount({ gateWorkspace }) {
     }
   }
 
-  workspace.inert = gateWorkspace;
+  workspace.inert = workspaceRoute();
   mode.addEventListener("change", () => {
     password.autocomplete = mode.value === "sign-in" ? "current-password" : "new-password";
   });
-  function refreshAccess() {
-    return accountRequest({ step: "guest" }).then(result => updateAccess(result, false), () => {
-      message.textContent = "Account service unavailable. Try again.";
-      if (gateWorkspace) showAccount();
-    });
+  function refreshAccess(allowStart=false) {
+    if(pendingAccess)return pendingAccess;
+    const started=Date.now();
+    pendingAccess=accountRequest({step:"guest",allowStart:allowStart&&workspaceRoute()}).then(result=>{
+      // Subtract request time so network latency cannot lengthen a server lease.
+      updateAccess({...result,remainingMs:Math.max(0,(Number(result.remainingMs)||0)-(Date.now()-started))},false);
+    },()=>{
+      const saved=remainingLease(expiresAt)>0?{kind:signedIn?'signed-in':'guest',expiresAt}:cachedLease();
+      if(saved){updateAccess({step:saved.kind,remainingMs:remainingLease(saved.expiresAt)},false);return;}
+      workspace.inert=workspaceRoute();
+      message.textContent="Account service unavailable. Connect to verify access or sign in.";
+      if(workspace.inert)showAccount();
+    }).finally(()=>{pendingAccess=null;});
+    return pendingAccess;
   }
+  function enterRoute(){
+    if(!workspaceRoute()){workspace.inert=false;if(dialog.open&&!verifying)dialog.close();displayClock();return;}
+    workspace.inert=!signedIn&&remainingLease(expiresAt)<=0;
+    void refreshAccess(true);
+  }
+  window.addEventListener('hashchange',enterRoute);
+  window.addEventListener('pageshow',()=>{if(workspaceRoute())void refreshAccess(true);});
+  window.addEventListener('focus',()=>{if(workspaceRoute())void refreshAccess(true);});
+  window.addEventListener('online',()=>{if(workspaceRoute())void refreshAccess(true);});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&workspaceRoute())void refreshAccess(true);});
   document.addEventListener("aibible:open-account", () => {
     message.textContent = "";
     showAccount();
@@ -181,5 +215,5 @@ export function mountProductAccount({ gateWorkspace }) {
       }
     });
   });
-  if (gateWorkspace) void refreshAccess();
+  if (gateWorkspace) enterRoute();
 }

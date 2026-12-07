@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('the header account button opens sign-in without locking the reader', async ({ page }) => {
+test('an active guest can open and close account sign-in without locking the reader', async ({ page }) => {
   await page.route('**/api/account', route => route.fulfill({
-    json: { step: 'guest', remainingMs: 0, trialAvailable: true },
+    json: { step: 'guest', remainingMs: 240000, trialAvailable: false },
   }));
   await page.goto('#/read/GEN/1');
   const account = page.getByRole('button', { name: 'Account', exact: true });

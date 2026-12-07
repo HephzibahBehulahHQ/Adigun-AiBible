@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test, mock } from "node:test";
-import worker from "../cloudflare/account.mjs";
+import worker,{activeProductAccess} from "../cloudflare/account.mjs";
+import productWorker from "../cloudflare/index.mjs";
 
 const origin = "https://preview.example.com";
 const email = "reader@example.com";
@@ -121,6 +122,11 @@ test("product registration and every sign-in require email OTP before releasing 
     const sessionCookie = signedIn.headers.getSetCookie()[1].split(";")[0];
     assert.match(sessionCookie, /^__Host-adigunaibible-session=/);
     assert.equal((await (await post({ step: "guest" }, sessionCookie)).json()).step, "signed-in");
+    const expiredTrial=cookieFrom(await post({step:'guest',allowStart:true}));
+    const afterTrial=Date.now()+240001;
+    const signedClock=mock.method(Date,'now',()=>afterTrial);
+    try{const priority=await(await post({step:'guest',allowStart:true},sessionCookie+'; '+expiredTrial)).json();assert.equal(priority.step,'signed-in');assert.ok(priority.remainingMs>0);assert.equal((await activeProductAccess(new Request(origin,{headers:{Cookie:sessionCookie+'; '+expiredTrial}}),env)).kind,'session');}finally{signedClock.mock.restore();}
+
     assert.match((await post({ step: "sign-out" }, sessionCookie)).headers.get("Set-Cookie"),
       /^__Host-adigunaibible-session=;.*Max-Age=0/);
     const replacement = "New product password 222";
@@ -179,3 +185,16 @@ test("guest cookies retain one immutable four-minute deadline without Supabase",
   }
 });
 
+
+test('private AI POST rejects anonymous and expired leases before invoking any AI model',async()=>{
+ let now=1_800_000_000_000;const clock=mock.method(Date,'now',()=>now);let calls=0;
+ try{
+  const trial=cookieFrom(await post({step:'guest',allowStart:true}));
+  const request=cookie=>new Request(origin+'/api/reader-translation',{method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:'{}'});
+  const bindings={...env,AI:{run:async()=>{calls++;throw Error('must not call AI');}},TRANSLATION_LIMITER:{limit:async()=>({success:true})}};
+  assert.equal((await productWorker.fetch(request(''),bindings,{})).status,401);
+  assert.equal((await activeProductAccess(request(trial),env)).kind,'guest');now+=240000;
+  assert.equal(await activeProductAccess(request(trial),env),null);
+  assert.equal((await productWorker.fetch(request(trial),bindings,{})).status,401);assert.equal(calls,0);
+ }finally{clock.mock.restore();}
+});
