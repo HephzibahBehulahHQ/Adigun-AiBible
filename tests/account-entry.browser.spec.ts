@@ -19,3 +19,8 @@ test('expiry locks the native workspace and synthetic verified sign-in unlocks t
  const account=page.locator('dialog.product-account[open]');await account.getByLabel('Email',{exact:true}).fill('fictional@example.invalid');await account.getByLabel('Password',{exact:true}).fill('Fictional password123');await account.getByRole('button',{name:'Send email code',exact:true}).click();await account.getByLabel('Email code',{exact:true}).fill('123456');await account.getByRole('button',{name:'Verify email code',exact:true}).click();
  await expect.poll(()=>page.locator('#root').evaluate(e=>(e as HTMLElement).inert)).toBe(false);await expect(draft).toHaveValue(text);await expect(account).toHaveCount(0);
 });
+
+test('a delayed signed session with its remaining lifetime consumed stays locked',async({page})=>{
+ await page.route('**/api/account',async route=>{await new Promise(resolve=>setTimeout(resolve,30));await route.fulfill({json:{step:'signed-in',remainingMs:1}});});
+ await page.goto('#studio');await expect(page.locator('dialog.product-account[open]')).toBeVisible();await expect.poll(()=>page.locator('#root').evaluate(e=>(e as HTMLElement).inert)).toBe(true);await expect(page.locator('#product-trial-clock')).toHaveText('Sign in to continue');
+});

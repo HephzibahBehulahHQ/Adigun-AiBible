@@ -101,9 +101,10 @@ export function mountProductAccount({ gateWorkspace }) {
 
   function updateAccess(result, dismiss = true) {
     clearTimeout(timer);
-    signedIn = result.step === "signed-in";
+    const suppliedRemaining=Number(result.remainingMs);
+    const remaining=Number.isFinite(suppliedRemaining)&&suppliedRemaining>0?suppliedRemaining:0;
+    signedIn = result.step === "signed-in" && remaining>0;
     if (typeof result.trialAvailable === "boolean") trialAvailable = result.trialAvailable;
-    const remaining = Number(result.remainingMs) || 0;
     expiresAt = remaining>0 ? Date.now()+remaining : 0;
     cacheLease(signedIn?'signed-in':'guest',expiresAt);
     workspace.inert = workspaceRoute() && !signedIn && remaining <= 0;
