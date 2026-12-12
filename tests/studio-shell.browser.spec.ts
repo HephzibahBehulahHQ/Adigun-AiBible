@@ -37,3 +37,23 @@ test('chapter navigation stays clickable beside the docked native assistant',asy
   await page.getByRole('button',{name:'Close assistant',exact:true}).click();
   await expectBoundedWorkspace(page);
 });
+
+test('free overview keeps native source exploration and reference views bounded',async({page})=>{
+  await page.goto('/');
+  const reference=page.locator('.daily-card .reference-label');
+  await expect(reference).toBeVisible();
+  const original=await reference.innerText();
+  await page.getByRole('button',{name:'Next passage →',exact:true}).click();
+  await expect(reference).not.toHaveText(original);
+  await expectBoundedWorkspace(page);
+  await page.getByRole('button',{name:'Your study guide',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Make it your daily rhythm.',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Product film',exact:true}).click();
+  await expect(page.locator('.home-films video')).toBeVisible();
+  await expect(page.locator('.home-films video source')).toHaveAttribute('src',/adigun-aibible-source-study\.mp4$/);
+  await page.getByRole('button',{name:'Read & explore',exact:true}).click();
+  await page.locator('.hb-company-menu summary').click();
+  await expect(page.getByRole('link',{name:'Contact',exact:true})).toBeVisible();
+  await page.locator('.hb-company-menu summary').click();
+  await expectBoundedWorkspace(page);
+});
