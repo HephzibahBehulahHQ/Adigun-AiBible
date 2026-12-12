@@ -93,3 +93,5 @@
 
 .hb-reading-studio .footer>.hb-footer-identity,.hb-reading-studio .footer>.product-trial-clock:not(:empty){display:inline}.hb-footer-identity{white-space:nowrap}@media(max-width:600px){.hb-copyright{display:none}.hb-footer-identity{font-size:9px}}
 @media(max-width:1050px){.hb-reading-studio .app>.sidebar{height:auto}}
+.home-page .hero{display:grid}.home-page .hero-copy{width:auto;min-width:0}.home-page .hero-copy>p{max-width:none}.hb-reading-studio .footer>.hb-workspace-dock{display:flex;flex-wrap:nowrap;gap:6px;max-width:100%}.hb-workspace-dock>#hb-copilot-dock,.hb-workspace-dock>.hb-support-dock{display:block;flex:0 0 auto;min-width:0}
+@media(max-width:600px){.hb-reading-studio .footer{gap:3px 6px}.hb-reading-studio .footer>div:not(.hb-workspace-dock){order:1;flex-basis:100%;gap:3px 6px}.hb-reading-studio .footer>.hb-workspace-dock,.hb-reading-studio .footer>.product-trial-clock{order:2}.hb-company-menu{margin-left:auto}.hb-company-menu[open]{order:3}.hb-company-menu summary{font-size:9px;padding:3px;min-height:24px}.hb-reading-studio .footer button{font-size:9px;min-height:26px}.home-page .hero .hero-copy{width:100%}}
