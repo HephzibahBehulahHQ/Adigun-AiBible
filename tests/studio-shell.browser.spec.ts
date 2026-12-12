@@ -57,3 +57,22 @@ test('free overview keeps native source exploration and reference views bounded'
   await page.locator('.hb-company-menu summary').click();
   await expectBoundedWorkspace(page);
 });
+
+
+test('native offline-install warning reserves room for source overview controls',async({page})=>{
+  await page.addInitScript(()=>{Object.defineProperty(navigator.serviceWorker,'register',{configurable:true,value:()=>Promise.reject(new Error('Intentional service-worker registration failure'))});});
+  await page.goto('/');
+  await expect(page.locator('.update-notice')).toContainText('Offline app installation failed.');
+  await expect(page.locator('.update-notice')).toBeVisible();
+  await expectBoundedWorkspace(page);
+  const footer=await page.locator('.footer').boundingBox();
+  for(const control of [page.getByRole('button',{name:'Next passage →',exact:true}),page.locator('.daily-card').getByRole('button',{name:'Context',exact:true})]){
+    const rect=await control.boundingBox();
+    expect(rect).toBeTruthy();
+    expect((rect?.y||0)+(rect?.height||0)).toBeLessThanOrEqual((footer?.y||0)+1);
+  }
+  const reference=page.locator('.daily-card .reference-label');
+  const original=await reference.innerText();
+  await page.getByRole('button',{name:'Next passage →',exact:true}).click();
+  await expect(reference).not.toHaveText(original);
+});
