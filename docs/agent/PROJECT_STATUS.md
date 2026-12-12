@@ -5,3 +5,9 @@ The Adigun Edition is complete and integrated in the reader. Its manifest contai
 Production uses the Cloudflare Worker and separate GitHub Pages origin described in [Deployment](../DEPLOYMENT.md). Use the public release receipt to confirm which revision is live, and the edition manifest and browser verifier to validate the published corpus.
 
 The editorial workbench is available in local development and editorial builds. Public builds expose approved reader content and source notices.
+
+## Fixed overview release checkpoint · 2026-12-12
+
+Baseline remote and verified live source: `5d785728ed36eb1c764000eb1f2459454c060c5d`. Scoped branch: `fix/aibible-fixed-overview-20261212`. The native source preview replaces decorative landing art; the overview is fixed with explicit guide and product-film views. Studio entry, installed editions, source rights, account and four-minute server trial remain native. No new AI capability is enabled.
+
+Local typecheck and ten routing/account policy/Worker tests pass. Local ESLint is absent from the shared dependency cache; exact-head CI lint remains required. Native media capture, browser geometry, exact-head CI and sole-publisher release verification are pending. The historical pinned central policy revision returned HTTP404; owner release instructions and the local product rules govern this bounded interface change.
