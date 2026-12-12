@@ -66,24 +66,26 @@ test('native offline-install warning reserves room for source overview controls'
   await expect(page.locator('.update-notice')).toContainText('Offline app installation failed.');
   await expect(page.locator('.update-notice')).toBeVisible();
   await expectBoundedWorkspace(page);
-  const footer=await page.locator('.footer').boundingBox();
-  for(const control of [page.getByRole('button',{name:'Next passage →',exact:true}),page.locator('.daily-card').getByRole('button',{name:'Context',exact:true})]){
-    const rect=await control.boundingBox();
-    expect(rect).toBeTruthy();
-    expect((rect?.y||0)+(rect?.height||0)).toBeLessThanOrEqual((footer?.y||0)+1);
-  }
-  const reference=page.locator('.daily-card .reference-label');
-  const original=await reference.innerText();
-  const originalSource=await page.locator('.passage-preview p').innerText();
-  await page.getByRole('button',{name:'Next passage →',exact:true}).click();
-  await expect(reference).not.toHaveText(original);
-  await expect(page.locator('.passage-preview p')).not.toHaveText(originalSource);
-  await expect(page.locator('.passage-preview p')).not.toContainText('Opening passage');
-  const preview=await page.locator('.passage-preview').boundingBox();
-  for(const piece of await page.locator('.passage-preview > *').all()){
-    const rect=await piece.boundingBox();
-    expect(rect).toBeTruthy();
-    expect(rect?.y).toBeGreaterThanOrEqual((preview?.y||0)-1);
-    expect((rect?.y||0)+(rect?.height||0)).toBeLessThanOrEqual((preview?.y||0)+(preview?.height||0)+1);
+  for(let step=0;step<2;step++){
+    const footer=await page.locator('.footer').boundingBox();
+    for(const control of [page.getByRole('button',{name:'Next passage →',exact:true}),page.locator('.daily-card').getByRole('button',{name:'Context',exact:true})]){
+      const rect=await control.boundingBox();
+      expect(rect).toBeTruthy();
+      expect((rect?.y||0)+(rect?.height||0)).toBeLessThanOrEqual((footer?.y||0)+1);
+    }
+    const reference=page.locator('.daily-card .reference-label');
+    const original=await reference.innerText();
+    const originalSource=await page.locator('.passage-preview p').innerText();
+    await page.getByRole('button',{name:'Next passage →',exact:true}).click();
+    await expect(reference).not.toHaveText(original);
+    await expect(page.locator('.passage-preview p')).not.toHaveText(originalSource);
+    await expect(page.locator('.passage-preview p')).not.toContainText('Opening passage');
+    const preview=await page.locator('.passage-preview').boundingBox();
+    for(const piece of await page.locator('.passage-preview > *').all()){
+      const rect=await piece.boundingBox();
+      expect(rect).toBeTruthy();
+      expect(rect?.y).toBeGreaterThanOrEqual((preview?.y||0)-1);
+      expect((rect?.y||0)+(rect?.height||0)).toBeLessThanOrEqual((preview?.y||0)+(preview?.height||0)+1);
+    }
   }
 });

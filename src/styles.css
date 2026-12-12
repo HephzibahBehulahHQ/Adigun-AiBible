@@ -125,3 +125,4 @@
  #main:has(.update-notice) .home-page .daily-card .card-bottom button{height:24px;min-height:24px;padding:2px 4px;font-size:9px;line-height:1.2}
 }
 @media(max-width:360px){#main:has(.update-notice) .home-page .daily-card .section-overline{display:none}}
+@media(max-width:360px){#main:has(.update-notice) .home-page .hero{padding:4px}#main:has(.update-notice) .home-page .daily-card{padding:6px}}
