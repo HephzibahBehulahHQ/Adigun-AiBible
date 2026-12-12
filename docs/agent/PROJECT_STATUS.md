@@ -5,3 +5,15 @@ The Adigun Edition is complete and integrated in the reader. Its manifest contai
 Production uses the Cloudflare Worker and separate GitHub Pages origin described in [Deployment](../DEPLOYMENT.md). Use the public release receipt to confirm which revision is live, and the edition manifest and browser verifier to validate the published corpus.
 
 The editorial workbench is available in local development and editorial builds. Public builds expose approved reader content and source notices.
+
+## Fixed overview release checkpoint · 2026-12-12
+
+Baseline remote and verified live source: `5d785728ed36eb1c764000eb1f2459454c060c5d`. Scoped branch: `fix/aibible-fixed-overview-20261212`. The native source preview replaces decorative landing art; the overview is fixed with explicit guide and product-film views. Studio entry, installed editions, source rights, account and four-minute server trial remain native. No new AI capability is enabled.
+
+Local typecheck and ten routing/account policy/Worker tests pass. Local ESLint is absent from the shared dependency cache; exact-head CI lint remains required. Native media capture, browser geometry, exact-head CI and sole-publisher release verification are pending. The historical pinned central policy revision returned HTTP404; owner release instructions and the local product rules govern this bounded interface change.
+
+Verified remote checkpoint `9dbf84f4ee7759980785e98fcaa6939d3efb327e` on 2026-12-12. Regression coverage now exercises free source-preview changes, reference/film views, brand geometry and disclosure closure. Genuine source-study recording is being completed with visible cursor actions and both parallel outputs in view; initial framing is retained locally for review, not final media approval.
+
+Final media: real live source-study film, full1280×720viewport, 32.12seconds, visible native pointer/inputs and both named parallel outputs, captioned and downloadable. Source baseline and account flow are unchanged. Screenshot review caught inherited flex styling squeezing the phone preview; explicit grid and compact native footer spacing now keep actual passage text and all controls visible. Final geometry and exact-head release checks remain pending.
+
+Final local acceptance: Chromium and WebKit pass source passage changes, guide/media views, mobile navigation closure, company disclosure closure, native Studio entry/return, fixed document geometry and direct preview-control bounds at1440×900,390×844,320×568,568×320 and844×390. Screenshots reviewed, including complete short-landscape passage controls. Typecheck and ten routing/account policy/Worker tests pass. Exact final-head CI, sole publisher deployment and live source/media verification remain required.
