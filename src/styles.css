@@ -97,10 +97,31 @@
 @media(max-width:600px){.hb-reading-studio .footer{gap:3px 6px}.hb-reading-studio .footer>div:not(.hb-workspace-dock){order:1;flex-basis:100%;gap:3px 6px}.hb-reading-studio .footer>.hb-workspace-dock,.hb-reading-studio .footer>.product-trial-clock{order:2}.hb-company-menu{margin-left:auto}.hb-company-menu[open]{order:3}.hb-company-menu summary{font-size:9px;padding:3px;min-height:24px}.hb-reading-studio .footer button{font-size:9px;min-height:26px}.home-page .hero .hero-copy{width:100%}}
 @media(max-height:400px){.hb-reading-studio .footer{gap:3px 6px}.hb-reading-studio .footer>div:not(.hb-workspace-dock){order:0;flex-basis:auto;gap:3px 6px}.hb-reading-studio .footer>.hb-workspace-dock,.hb-reading-studio .footer>.product-trial-clock{order:1}.hb-company-menu{order:0;margin-left:auto}.hb-company-menu[open]{order:2}.hb-copyright{display:none}.home-page .hero h1{font-size:20px}.home-page .hero p{font-size:9px;line-height:1.25}.home-page .hero-actions button svg:last-child{display:none}.home-page .hero-actions{gap:6px}}
 
-/* Native status notices reserve space above the fixed source overview. */
-.hb-reading-studio #main:has(.home-page){display:flex;flex-direction:column}.hb-reading-studio #main:has(.home-page)>:not(.home-page){flex:none}.hb-reading-studio #main>.home-page{height:auto;flex:1;min-height:0}
-@media(max-width:600px){#main:has(.update-notice) .home-page .hero-copy>p,#main:has(.update-notice) .home-page .hb-studio-eyebrow,#main:has(.update-notice) .home-page .hero-trust{display:none}#main:has(.update-notice) .home-page .hero h1{font-size:22px;line-height:1.05}#main:has(.update-notice) .home-page .daily-card{padding:10px}#main:has(.update-notice) .home-page .daily-card .passage-preview p{font-size:12px;line-height:1.35}}
-@media(max-height:400px){.main-shell:has(.update-notice):has(.home-page)>.topbar{padding:3px 12px;min-height:34px}.main-shell:has(.update-notice):has(.home-page)>.topbar .icon-button,.main-shell:has(.update-notice):has(.home-page)>.topbar .avatar{width:28px;height:28px}.main-shell:has(.update-notice):has(.home-page)>.topbar .global-search input{height:28px;min-height:28px}#main:has(.update-notice) .home-page .hero{grid-template-columns:1fr}#main:has(.update-notice) .home-page .hero-copy{display:none}#main:has(.update-notice) .home-page .daily-card{padding:6px}#main:has(.update-notice) .home-page .daily-card .passage-preview p{font-size:11px;line-height:1.25;margin:3px 0}}
-@media(max-width:600px){#main:has(.update-notice) .home-page .hero{padding:8px}#main:has(.update-notice) .home-page .hero h1{display:none}}
-#main:has(.update-notice) .home-page .daily-card .passage-preview p{margin:2px 0}
-@media(max-width:360px),(max-height:400px){#main:has(.update-notice) .home-page .hero-copy{display:none}#main:has(.update-notice) .home-page .hero{grid-template-rows:minmax(0,1fr)}}
+/* Native notices reserve space; the actual source and its controls remain visible. */
+.hb-reading-studio #main:has(.home-page){display:flex;flex-direction:column}
+.hb-reading-studio #main:has(.home-page)>:not(.home-page){flex:none}
+.hb-reading-studio #main>.home-page{width:100%;height:auto;flex:1;min-height:0;margin:0 auto}
+@media(max-width:600px){
+ #main:has(.home-page)>.update-notice{margin:6px 10px;padding:12px}
+ #main:has(.update-notice) .home-page .hero-copy>p,#main:has(.update-notice) .home-page .hb-studio-eyebrow,#main:has(.update-notice) .home-page .hero-trust,#main:has(.update-notice) .home-page .hero h1{display:none}
+ #main:has(.update-notice) .home-page .hero{padding:8px}
+ #main:has(.update-notice) .home-page .daily-card{padding:10px}
+ #main:has(.update-notice) .home-page .daily-card .passage-preview p{font-size:12px;line-height:1.35;margin:2px 0}
+}
+@media(max-width:360px){#main:has(.update-notice) .home-page .hero-copy{display:none}#main:has(.update-notice) .home-page .hero{grid-template-rows:minmax(0,1fr)}}
+@media(max-height:400px){
+ .main-shell:has(.update-notice):has(.home-page)>.topbar{padding:3px 12px;min-height:34px}
+ .main-shell:has(.update-notice):has(.home-page)>.topbar .icon-button,.main-shell:has(.update-notice):has(.home-page)>.topbar .avatar{width:28px;height:28px}
+ .main-shell:has(.update-notice):has(.home-page)>.topbar .global-search input{height:28px;min-height:28px}
+ #main:has(.home-page)>.update-notice{margin:4px 10px;padding:6px;font-size:11px;line-height:1.3}
+ #main:has(.update-notice) .home-page .hero-copy{display:none}
+ #main:has(.update-notice) .home-page .hero{padding:4px;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+ #main:has(.update-notice) .home-page .daily-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px}
+ #main:has(.update-notice) .home-page .passage-preview{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:2px 8px}
+ #main:has(.update-notice) .home-page .passage-preview .reference-label{grid-column:1;grid-row:1;font-size:10px}
+ #main:has(.update-notice) .home-page .passage-preview small{grid-column:2;grid-row:1;text-align:right;font-size:9px}
+ #main:has(.update-notice) .home-page .daily-card .passage-preview p{grid-column:1/-1;grid-row:2;font-size:11px;line-height:1.25;margin:2px 0}
+ #main:has(.update-notice) .home-page .card-bottom{flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:0;border:0}
+ #main:has(.update-notice) .home-page .daily-card .card-bottom button{height:24px;min-height:24px;padding:2px 4px;font-size:9px;line-height:1.2}
+}
+@media(max-width:360px){#main:has(.update-notice) .home-page .daily-card .section-overline{display:none}}

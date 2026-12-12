@@ -60,6 +60,7 @@ test('free overview keeps native source exploration and reference views bounded'
 
 
 test('native offline-install warning reserves room for source overview controls',async({page})=>{
+  await page.setViewportSize({width:320,height:568});
   await page.addInitScript(()=>{Object.defineProperty(navigator.serviceWorker,'register',{configurable:true,value:()=>Promise.reject(new Error('Intentional service-worker registration failure'))});});
   await page.goto('/');
   await expect(page.locator('.update-notice')).toContainText('Offline app installation failed.');
@@ -73,6 +74,16 @@ test('native offline-install warning reserves room for source overview controls'
   }
   const reference=page.locator('.daily-card .reference-label');
   const original=await reference.innerText();
+  const originalSource=await page.locator('.passage-preview p').innerText();
   await page.getByRole('button',{name:'Next passage →',exact:true}).click();
   await expect(reference).not.toHaveText(original);
+  await expect(page.locator('.passage-preview p')).not.toHaveText(originalSource);
+  await expect(page.locator('.passage-preview p')).not.toContainText('Opening passage');
+  const preview=await page.locator('.passage-preview').boundingBox();
+  for(const piece of await page.locator('.passage-preview > *').all()){
+    const rect=await piece.boundingBox();
+    expect(rect).toBeTruthy();
+    expect(rect?.y).toBeGreaterThanOrEqual((preview?.y||0)-1);
+    expect((rect?.y||0)+(rect?.height||0)).toBeLessThanOrEqual((preview?.y||0)+(preview?.height||0)+1);
+  }
 });
