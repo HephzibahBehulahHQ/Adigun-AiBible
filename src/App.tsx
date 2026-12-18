@@ -132,6 +132,18 @@ export default function App() {
   useEffect(()=>{if(homeView!=='films')homeFilm.current?.pause();},[homeView]);
   const [route, setRoute] = useState(routeState), [manifest,setManifest] = useState<Manifest|null>(null), [book,setBook] = useState<Book|null>(null);
   const [error,setError] = useState(''), [loading,setLoading] = useState(true), [prefs,setPrefs] = useState<Preferences>(initialPrefs);
+  // The entrance uses the same native preference state; it never mounts a second reader.
+  useEffect(() => {
+    const update = (event: Event) => {
+      const detail = (event as CustomEvent<{locale?: string;theme?: string}>).detail;
+      if (!detail || typeof detail !== 'object') return;
+      setPrefs(previous => ({...previous,
+        ...(['en','de','yo','pcm'].includes(detail.locale || '') ? {locale:detail.locale as Preferences['locale']} : {}),
+        ...(['observatory','light','parchment','night','retro'].includes(detail.theme || '') ? {theme:detail.theme as Preferences['theme']} : {})}));
+    };
+    window.addEventListener('adigunaibible:cinema-preferences', update);
+    return () => window.removeEventListener('adigunaibible:cinema-preferences', update);
+  }, []);
   const [availableEditions,setAvailableEditions] = useState<Edition[]>([]);
   const [study,setStudy] = useState<StudyState>(emptyStudy), [storageReady,setStorageReady] = useState(false), [saveStatus,setSaveStatus] = useState('Opening device storage…');
   const studyRevision=useRef(0);
