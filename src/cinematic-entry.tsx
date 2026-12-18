@@ -22,12 +22,13 @@ function Cinema(){
  const canPlay=playing&&(!reduced||reducedOptIn.current);
  function toggleMotion(){const next=!canPlay;reducedOptIn.current=next&&motionQuery.current!.matches;setPlaying(next);try{localStorage.setItem(motionPauseKey,String(!next));}catch{/* Storage may be unavailable. */}}
  useEffect(()=>{const query=motionQuery.current!;let observed:boolean|undefined;
-  const reconcile=()=>{const current=query.matches;if(current===observed)return;observed=current;setReduced(current);if(current){reducedOptIn.current=false;setPlaying(false);video.current?.pause();}};
-  const visible=()=>{if(!document.hidden)reconcile();};
-  query.addEventListener('change',reconcile);document.addEventListener('visibilitychange',visible);reconcile();
+  const reconcile=(current:boolean)=>{if(current===observed)return;observed=current;setReduced(current);if(current){reducedOptIn.current=false;setPlaying(false);video.current?.pause();}};
+  const change=(event:MediaQueryListEvent)=>reconcile(event.matches);
+  const visible=()=>{if(!document.hidden)reconcile(query.matches);};
+  query.addEventListener('change',change);document.addEventListener('visibilitychange',visible);reconcile(query.matches);
   // Some browsers commit a media preference without delivering its change event.
-  const interval=window.setInterval(reconcile,500);
-  return()=>{query.removeEventListener('change',reconcile);document.removeEventListener('visibilitychange',visible);clearInterval(interval);};},[]);
+  const interval=window.setInterval(()=>reconcile(query.matches),500);
+  return()=>{query.removeEventListener('change',change);document.removeEventListener('visibilitychange',visible);clearInterval(interval);};},[]);
  const video=useRef<HTMLVideoElement>(null),dialog=useRef<HTMLDialogElement>(null),opener=useRef<HTMLElement|null>(null),stage=useRef<HTMLHeadingElement>(null);const t=labels[locale],active=onHome&&!reference;
  useEffect(()=>{const route=()=>{setOnHome(home());setPanel(null);if(home())setReference(false);};const settledRoute=()=>queueMicrotask(route);const back=()=>{if(home()){setReference(false);requestAnimationFrame(()=>stage.current?.focus());}};addEventListener('hashchange',settledRoute);addEventListener('adigunaibible:cinema-home',back);return()=>{removeEventListener('hashchange',settledRoute);removeEventListener('adigunaibible:cinema-home',back);};},[]);
  useEffect(()=>{const sync=()=>{const l=document.documentElement.lang;if(l in labels)setLocale(l as Locale);const value=document.documentElement.dataset.theme;if(['observatory','light','parchment','night','retro'].includes(value||''))setTheme(value as Theme);};sync();const observer=new MutationObserver(sync);observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});return()=>observer.disconnect();},[]);
