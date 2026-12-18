@@ -37,3 +37,14 @@ test('reduced motion starts paused and explicit play works without changing sour
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await expect(page.locator('.aic-screen')).toBeVisible();expect(await page.locator('.aic-background').evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
  await page.getByRole('button',{name:'Pause or play background',exact:true}).click();await page.waitForFunction(()=>document.querySelector<HTMLVideoElement>('.aic-background')!.currentTime>.1);
 });
+
+
+test('cinema delegates to native entry and tool navigation with the current edition and full passage range',async({page})=>{
+ await page.goto('#/home/JHN/3?verse=16&end=18&edition=eng-bsb');await expect(page.locator('.aic-screen')).toBeVisible();
+ await page.evaluate(()=>dispatchEvent(new CustomEvent('adigunaibible:cinema-navigate',{detail:{view:'read',session:'invalid-ui-request'}})));
+ await expect(page).toHaveURL(/#\/home\/JHN\/3\?verse=16&end=18&edition=eng-bsb$/);
+ await page.locator('.aic-enter').click();await expect(page).toHaveURL(/#\/read\/JHN\/3\?verse=16&end=18&edition=eng-bsb$/);await expect(page.locator('#verse-16 > p')).toBeVisible();
+ await page.locator('.hb-open-studio').click();await expect(page.locator('.aic-screen')).toBeVisible();
+ await page.getByRole('button',{name:'Find a study tool',exact:true}).click();await page.locator('.aic-dialog input').fill('Greek');await page.locator('.aic-results a').click();
+ await expect(page).toHaveURL(/#\/greek-study\/JHN\/3\?verse=16&end=18&edition=eng-bsb$/);
+});

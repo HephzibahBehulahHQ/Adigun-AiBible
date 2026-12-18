@@ -65,6 +65,7 @@ async function openPanel(page: Page) {
 
 async function openDamagedSession(page: Page) {
   await page.goto('#/home/JHN/3?verse=16&edition=eng-web');
+  await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   await expect(page.locator('.home-page')).toBeVisible();
   await expect(panel(page)).toHaveCount(0);
   await writeRawSession(page, damaged);
@@ -119,6 +120,7 @@ test('reset refuses to overwrite a healthy session repaired in another window an
   const other = await context.newPage();
   try {
     await other.goto('#/home/JHN/3?verse=16&edition=eng-web');
+    await other.getByRole('button',{name:'Native source preview',exact:true}).click();
     await expect(other.locator('.home-page')).toBeVisible();
     await writeRawSession(other, healthy);
     expect(await readRawSession(page)).toEqual(healthy);
