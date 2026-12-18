@@ -51,6 +51,7 @@ test('cinema delegates to native entry and tool navigation with the current edit
 
 test('live motion preference pauses playback and manual pause survives scene, native overview and reload',async({page},testInfo)=>{
  async function realPreference(reducedMotion:'reduce'|'no-preference'){await page.emulateMedia({reducedMotion});try{await expect.poll(()=>page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(reducedMotion==='reduce');}catch(error){await testInfo.attach('native-motion-preference',{body:JSON.stringify(await page.evaluate(()=>({freshMatches:matchMedia('(prefers-reduced-motion: reduce)').matches,paused:document.querySelector<HTMLVideoElement>('.aic-background')?.paused,aria:document.querySelector('.aic-dock button[aria-pressed]')?.getAttribute('aria-pressed'),visibility:document.visibilityState}))),contentType:'application/json'});throw error;}}
+ try{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
  const background=page.locator('.aic-background');const toggle=page.getByRole('button',{name:'Pause or play background',exact:true});
  await expect(toggle).toHaveAttribute('aria-pressed','true');
@@ -63,4 +64,5 @@ test('live motion preference pauses playback and manual pause survives scene, na
  await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
  await page.getByRole('button',{name:'Native source preview',exact:true}).click();await page.locator('.aic-native-return').click();await expect(toggle).toHaveAttribute('aria-pressed','false');
  await page.reload();await expect(toggle).toHaveAttribute('aria-pressed','false');await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
+ }catch(error){await testInfo.attach('native-motion-failure',{body:JSON.stringify(await page.evaluate(()=>({freshMatches:matchMedia('(prefers-reduced-motion: reduce)').matches,paused:document.querySelector<HTMLVideoElement>('.aic-background')?.paused,aria:document.querySelector('.aic-dock button[aria-pressed]')?.getAttribute('aria-pressed'),visibility:document.visibilityState}))),contentType:'application/json'});throw error;}
 });
