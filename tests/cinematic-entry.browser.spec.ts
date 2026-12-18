@@ -49,14 +49,15 @@ test('cinema delegates to native entry and tool navigation with the current edit
  await expect(page).toHaveURL(/#\/greek-study\/JHN\/3\?verse=16&end=18&edition=eng-bsb$/);
 });
 
-test('live motion preference pauses playback and manual pause survives scene, native overview and reload',async({page})=>{
+test('live motion preference pauses playback and manual pause survives scene, native overview and reload',async({page},testInfo)=>{
+ async function realPreference(reducedMotion:'reduce'|'no-preference'){await page.emulateMedia({reducedMotion});try{await expect.poll(()=>page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(reducedMotion==='reduce');}catch(error){await testInfo.attach('native-motion-preference',{body:JSON.stringify(await page.evaluate(()=>({freshMatches:matchMedia('(prefers-reduced-motion: reduce)').matches,paused:document.querySelector<HTMLVideoElement>('.aic-background')?.paused,aria:document.querySelector('.aic-dock button[aria-pressed]')?.getAttribute('aria-pressed'),visibility:document.visibilityState}))),contentType:'application/json'});throw error;}}
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
  const background=page.locator('.aic-background');const toggle=page.getByRole('button',{name:'Pause or play background',exact:true});
  await expect(toggle).toHaveAttribute('aria-pressed','true');
- await page.emulateMedia({reducedMotion:'reduce'});await expect(toggle).toHaveAttribute('aria-pressed','false');await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
+ await realPreference('reduce');await expect(toggle).toHaveAttribute('aria-pressed','false');await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
  await toggle.click();await expect(toggle).toHaveAttribute('aria-pressed','true');
- await page.emulateMedia({reducedMotion:'no-preference'});await page.emulateMedia({reducedMotion:'reduce'});await expect(toggle).toHaveAttribute('aria-pressed','false');
- await page.emulateMedia({reducedMotion:'no-preference'});await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await realPreference('no-preference');await realPreference('reduce');await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await realPreference('no-preference');await expect(toggle).toHaveAttribute('aria-pressed','false');
  await toggle.click();await toggle.click();
  await page.getByRole('button',{name:'Settings',exact:true}).click();await page.locator('.aic-dialog').getByRole('combobox').nth(2).selectOption('native');await page.getByRole('button',{name:'Close',exact:true}).click();
  await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
