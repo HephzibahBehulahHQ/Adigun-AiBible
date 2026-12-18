@@ -90,6 +90,18 @@ jobs:
         run: npx playwright test --grep "legacy WEB bookmarks" --repeat-each=5
       - name: Verify public metadata before artifact upload
         run: test -s dist/.well-known/hb-product.json
+      - name: Prepare the allowlisted public-entrance preview subset
+        if: github.event_name == 'pull_request'
+        run: node scripts/prepare-cinematic-preview.mjs
+      - name: Preserve only the public-entrance subset for owner-private review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: adigun-aibible-cinematic-public-preview-${{ github.sha }}
+          path: dist-cinematic-preview/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
       - name: Upload the verified production assets
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
