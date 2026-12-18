@@ -183,6 +183,7 @@ test('reader and core views fit desktop and narrow mobile widths', async ({ page
     await page.setViewportSize({ width, height: 900 });
     for (const view of ['read', 'compare', 'home', 'library', 'sources', 'settings', 'share']) {
       await page.goto(route(view));
+      if (view === 'home') await page.getByRole('button',{name:'Native source preview',exact:true}).click();
       await expect(page.locator('#main')).toBeVisible();
       if (view === 'read') await expect(page.locator('#verse-16 > p')).toBeVisible();
       if (view === 'share') await expect(page.getByRole('button', { name: 'Download PNG', exact: true })).toBeEnabled();
