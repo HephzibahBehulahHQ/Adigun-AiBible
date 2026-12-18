@@ -56,6 +56,7 @@ jobs:
       - name: Build production assets
         run: npm exec -- vite build
       - name: Finalize production build
+        id: finalize-production
         run: node scripts/finalize-build.mjs
       - name: Verify custom-domain asset paths
         run: |
@@ -91,10 +92,11 @@ jobs:
       - name: Verify public metadata before artifact upload
         run: test -s dist/.well-known/hb-product.json
       - name: Prepare the allowlisted public-entrance preview subset
-        if: github.event_name == 'pull_request'
+        id: cinematic-preview
+        if: always() && github.event_name == 'pull_request' && steps.finalize-production.outcome == 'success'
         run: node scripts/prepare-cinematic-preview.mjs
       - name: Preserve only the public-entrance subset for owner-private review
-        if: github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.cinematic-preview.outcome == 'success'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: adigun-aibible-cinematic-public-preview-${{ github.sha }}
