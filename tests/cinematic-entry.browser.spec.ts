@@ -57,6 +57,7 @@ test('live motion preference pauses playback and manual pause survives scene, na
  await expect(toggle).toHaveAttribute('aria-pressed','true');
  await realPreference('reduce');await expect(toggle).toHaveAttribute('aria-pressed','false');await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
  await toggle.click();await expect(toggle).toHaveAttribute('aria-pressed','true');
+ const optedInTime=await background.evaluate((v:HTMLVideoElement)=>v.currentTime);await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(optedInTime+1.1);await expect(toggle).toHaveAttribute('aria-pressed','true');await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(false);
  await realPreference('no-preference');await realPreference('reduce');await expect(toggle).toHaveAttribute('aria-pressed','false');
  await realPreference('no-preference');await expect(toggle).toHaveAttribute('aria-pressed','false');
  await toggle.click();await toggle.click();
