@@ -1,0 +1,42 @@
+{
+  "product": "Adigun-AiBible",
+  "sourceCommit": "9f8afe02abe8c985f516da946001d356b8f63db9",
+  "scope": "Existing original product native source-study recording retained byte-for-byte with its captions; silent VP9 compatibility derivative only. This is a product workflow recording, not licensed spoken narration or editorial certification.",
+  "conversion": [
+    "ffmpeg",
+    "-i",
+    "public/media/adigun-aibible-source-study.mp4",
+    "-an",
+    "-c:v",
+    "libvpx-vp9",
+    "-deadline",
+    "realtime",
+    "-cpu-used",
+    "6",
+    "-crf",
+    "36",
+    "-b:v",
+    "0",
+    "public/media/cinema/native-source-study.webm"
+  ],
+  "observed": {
+    "durationSeconds": 32.12,
+    "width": 1280,
+    "height": 720,
+    "fps": 25
+  },
+  "files": {
+    "public/media/adigun-aibible-source-study.mp4": {
+      "bytes": 814521,
+      "sha256": "b05cf81070ae1a66613c205945ea7ea3b6865d112cbc03fc4e1a25ee08c8f87d"
+    },
+    "public/media/adigun-aibible-source-study.en.vtt": {
+      "bytes": 444,
+      "sha256": "3fca64716a10540dc6faf6ee366d57bcb5ce2d9b1e481383c4dbc16b4b262e3a"
+    },
+    "public/media/cinema/native-source-study.webm": {
+      "bytes": 1129255,
+      "sha256": "70f4e67830e8e1fbd92b1991cd994e907448bcbe42edb64a0b0b2f36d8387649"
+    }
+  }
+}

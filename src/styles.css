@@ -126,3 +126,6 @@
 }
 @media(max-width:360px){#main:has(.update-notice) .home-page .daily-card .section-overline{display:none}}
 @media(max-width:360px){#main:has(.update-notice) .home-page .hero{padding:4px}#main:has(.update-notice) .home-page .daily-card{padding:6px}}
+
+/* Reserve native source reading space beside an offline-install notice on narrow phones. */
+@media(max-width:360px) and (min-height:401px){#main:has(.home-page)>.update-notice{margin:4px 10px;padding:6px}}

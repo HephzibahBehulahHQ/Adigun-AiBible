@@ -52,6 +52,9 @@ try {
 
       const home = await page.goto(deployed.href, { waitUntil: 'domcontentloaded', timeout: 30_000 });
       if (!home?.ok()) throw new Error('Public homepage did not return HTTP 2xx.');
+      await page.locator('.aic-screen').waitFor({state:'visible',timeout:45_000});
+      await page.waitForFunction(()=>document.querySelector('.aic-background')?.currentTime > 0.1);
+      await page.getByRole('button',{name:'Native source preview',exact:true}).click();
       await page.locator('#root > *').first().waitFor({ state: 'visible', timeout: 45_000 });
       const homeText = (await page.locator('#root').innerText()).trim();
       if (homeText.length < 20 || await page.locator('#app-recovery-title').count()) {

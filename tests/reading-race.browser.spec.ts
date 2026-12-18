@@ -102,6 +102,7 @@ test('an abandoned study-tab load cannot write or navigate after a different rea
   }, canonicalGenesis);
 
   await page.goto('#/home/JHN/3?verse=16&edition=eng-bsb');
+  await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   await expect(page.locator('.home-page')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Reading session', exact: true })).toHaveCount(0);
   await page.evaluate(({ name, session }) => new Promise<void>((resolve, reject) => {
@@ -147,6 +148,7 @@ test('an abandoned study-tab load cannot write or navigate after a different rea
     // A hash change preserves the document and outstanding promise. Home is an
     // explicit unmount boundary even when ordinary chapter loading retains the panel.
     await page.evaluate(() => { location.hash = '#/home/JHN/3?verse=16&edition=eng-bsb'; });
+    await page.getByRole('button',{name:'Native source preview',exact:true}).click();
     await expect(page.locator('.home-page')).toBeVisible();
     await expect(panel).toHaveCount(0);
     await page.evaluate(() => { location.hash = '#/read/PSA/6?verse=1&edition=eng-bsb'; });

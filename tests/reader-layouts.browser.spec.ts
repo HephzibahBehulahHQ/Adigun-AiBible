@@ -297,6 +297,7 @@ test('malformed backups and damaged storage preserve data; reset cannot replace 
   const other = await context.newPage();
   try {
     await other.goto('#/home/JHN/3?verse=16&edition=eng-bsb');
+    await other.getByRole('button',{name:'Native source preview',exact:true}).click();
     await expect(other.locator('.home-page')).toBeVisible();
     await writeRawLayouts(other, healthy);
     page.once('dialog', dialog => dialog.accept());

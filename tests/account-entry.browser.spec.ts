@@ -2,8 +2,8 @@ import {expect,test} from '@playwright/test';
 
 test('landing is free; native studio entry starts one server-signed absolute trial shared by reload and tabs',async({page,context})=>{
  let calls=0;page.on('request',request=>{if(request.url().endsWith('/api/account'))calls++;});
- await page.goto('/');await expect(page.locator('.hb-open-studio')).toBeVisible();expect(calls).toBe(0);
- await page.locator('.hb-open-studio').click();await expect(page.locator('#product-trial-clock')).toHaveText(/^Trial [0-4]:\d{2}$/);
+ await page.goto('/');await expect(page.locator('.aic-enter')).toBeVisible();expect(calls).toBe(0);
+ await page.locator('.aic-enter').click();await expect(page.locator('#product-trial-clock')).toHaveText(/^Trial [0-4]:\d{2}$/);
  const lease=()=>page.evaluate(()=>fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({step:'guest'})}).then(r=>r.json()).then(r=>r.remainingMs));
  const first=await lease();expect(first).toBeGreaterThan(0);expect(first).toBeLessThanOrEqual(240000);
  await page.reload();await expect.poll(()=>page.locator('#root').evaluate(e=>(e as HTMLElement).inert)).toBe(false);expect(await lease()).toBeLessThanOrEqual(first);

@@ -40,6 +40,7 @@ test('chapter navigation stays clickable beside the docked native assistant',asy
 
 test('free overview keeps native source exploration and reference views bounded',async({page})=>{
   await page.goto('/');
+  await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   const reference=page.locator('.daily-card .reference-label');
   await expect(reference).toBeVisible();
   const original=await reference.innerText();
@@ -63,6 +64,7 @@ test('native offline-install warning reserves room for source overview controls'
   await page.setViewportSize({width:320,height:568});
   await page.addInitScript(()=>{Object.defineProperty(navigator.serviceWorker,'register',{configurable:true,value:()=>Promise.reject(new Error('Intentional service-worker registration failure'))});});
   await page.goto('/');
+  await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   await expect(page.locator('.update-notice')).toContainText('Offline app installation failed.');
   await expect(page.locator('.update-notice')).toBeVisible();
   await expectBoundedWorkspace(page);
