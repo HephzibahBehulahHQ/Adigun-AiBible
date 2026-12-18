@@ -46,7 +46,7 @@
         },
         {
           "reference": "James 1:5",
-          "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him."
+          "text": "Opening passage…"
         },
         {
           "reference": "1 Corinthians 13:4–7",
@@ -58,8 +58,8 @@
       "actualEntry": {
         "url": "https://adigun-aibible.hephzibahbehulah.com/#/read/GEN/1?verse=1&edition=eng-web",
         "accountDialog": 0,
-        "rootInert": true,
-        "trialClock": "Sign in to continue"
+        "rootInert": false,
+        "trialClock": "Trial 4:00"
       }
     }
   ],
@@ -72,10 +72,10 @@
       "normalCA": true
     },
     {
-      "path": "/assets/index-DWDobgRv.js",
+      "path": "/assets/jsx-runtime-Wy9s6hX0.js",
       "status": 200,
-      "bytes": 606003,
-      "sha256": "54328ec688e63ef90a99bc1cf5ac392742474863136409753d3ff0792537e1c1",
+      "bytes": 8911,
+      "sha256": "bcb9f6586cd973c2fb2faa4a2d38d4b06660e2fe2806aaa0de1c39306ff0f69a",
       "normalCA": true
     },
     {
@@ -86,10 +86,10 @@
       "normalCA": true
     },
     {
-      "path": "/assets/jsx-runtime-Wy9s6hX0.js",
+      "path": "/assets/index-DWDobgRv.js",
       "status": 200,
-      "bytes": 8911,
-      "sha256": "bcb9f6586cd973c2fb2faa4a2d38d4b06660e2fe2806aaa0de1c39306ff0f69a",
+      "bytes": 606003,
+      "sha256": "54328ec688e63ef90a99bc1cf5ac392742474863136409753d3ff0792537e1c1",
       "normalCA": true
     },
     {
@@ -100,31 +100,10 @@
       "normalCA": true
     },
     {
-      "path": "/offline-manifest.json",
-      "status": 200,
-      "bytes": 689422,
-      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
-      "normalCA": true
-    },
-    {
       "path": "/assets/search.worker-DcKyIXBr.js",
       "status": 200,
       "bytes": 108810,
       "sha256": "bc3d2d5f13f9c4a0d5d1f27ff80e7490184fa00d888db24984f5925a116719fc",
-      "normalCA": true
-    },
-    {
-      "path": "/data/editorial.json",
-      "status": 200,
-      "bytes": 4182,
-      "sha256": "66daae802dc30a3ff8b85ca7d193fdb2bb1724003d2dd11397ae8890d0db0183",
-      "normalCA": true
-    },
-    {
-      "path": "/data/manifest.json",
-      "status": 200,
-      "bytes": 7840,
-      "sha256": "710347ef05102828685cf5f47c52a4d40da25a2ab378f6871e452ce614feac33",
       "normalCA": true
     },
     {
@@ -135,10 +114,24 @@
       "normalCA": true
     },
     {
-      "path": "/media/cinema/bible-reading-5199729.jpg",
+      "path": "/data/editorial.json",
       "status": 200,
-      "bytes": 191687,
-      "sha256": "21b41a4d525cbbb0ca1248959feb7d7e9cd9091644512883a0f88718258f9dd3",
+      "bytes": 4182,
+      "sha256": "66daae802dc30a3ff8b85ca7d193fdb2bb1724003d2dd11397ae8890d0db0183",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/data/manifest.json",
+      "status": 200,
+      "bytes": 7840,
+      "sha256": "710347ef05102828685cf5f47c52a4d40da25a2ab378f6871e452ce614feac33",
       "normalCA": true
     },
     {
@@ -146,6 +139,13 @@
       "status": 200,
       "bytes": 483,
       "sha256": "048ab39c46a4b8e932e3ffd8649c31d15470f68421180999233408f16722186a",
+      "normalCA": true
+    },
+    {
+      "path": "/media/cinema/bible-reading-5199729.jpg",
+      "status": 200,
+      "bytes": 191687,
+      "sha256": "21b41a4d525cbbb0ca1248959feb7d7e9cd9091644512883a0f88718258f9dd3",
       "normalCA": true
     },
     {
@@ -170,10 +170,24 @@
       "normalCA": true
     },
     {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
       "path": "/media/adigun-aibible-source-study.jpg",
       "status": 200,
       "bytes": 107347,
       "sha256": "cba49a7aacbd3d72f533ee9aa65b4bfaa0080c81fae01240eafaa58ac396dd68",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/ROM.json",
+      "status": 200,
+      "bytes": 25220,
+      "sha256": "2e98dd9ff55a0fc4f6b4269f5daa0e17ac22c8c86a4dbc5120b32b48b9feb383",
       "normalCA": true
     },
     {
@@ -184,24 +198,10 @@
       "normalCA": true
     },
     {
-      "path": "/offline-manifest.json",
-      "status": 200,
-      "bytes": 689422,
-      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
-      "normalCA": true
-    },
-    {
       "path": "/media/adigun-aibible-source-study.en.vtt",
       "status": 200,
       "bytes": 444,
       "sha256": "3fca64716a10540dc6faf6ee366d57bcb5ce2d9b1e481383c4dbc16b4b262e3a",
-      "normalCA": true
-    },
-    {
-      "path": "/data/books/ROM.json",
-      "status": 200,
-      "bytes": 25220,
-      "sha256": "2e98dd9ff55a0fc4f6b4269f5daa0e17ac22c8c86a4dbc5120b32b48b9feb383",
       "normalCA": true
     },
     {
@@ -247,24 +247,10 @@
       "normalCA": true
     },
     {
-      "path": "/data/editions/catalog.json",
-      "status": 200,
-      "bytes": 115399,
-      "sha256": "da157262c8ab980bbebbd5bfe4a90046d89f387095042060833adaed1267bc50",
-      "normalCA": true
-    },
-    {
       "path": "/assets/hephzibah-behulah-official.jpg",
       "status": 200,
       "bytes": 54461,
       "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
-      "normalCA": true
-    },
-    {
-      "path": "/assets/icon.svg",
-      "status": 200,
-      "bytes": 483,
-      "sha256": "048ab39c46a4b8e932e3ffd8649c31d15470f68421180999233408f16722186a",
       "normalCA": true
     },
     {
@@ -275,17 +261,24 @@
       "normalCA": true
     },
     {
+      "path": "/data/editions/catalog.json",
+      "status": 200,
+      "bytes": 115399,
+      "sha256": "da157262c8ab980bbebbd5bfe4a90046d89f387095042060833adaed1267bc50",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/icon.svg",
+      "status": 200,
+      "bytes": 483,
+      "sha256": "048ab39c46a4b8e932e3ffd8649c31d15470f68421180999233408f16722186a",
+      "normalCA": true
+    },
+    {
       "path": "/data/manifest.json",
       "status": 200,
       "bytes": 7840,
       "sha256": "710347ef05102828685cf5f47c52a4d40da25a2ab378f6871e452ce614feac33",
-      "normalCA": true
-    },
-    {
-      "path": "/media/cinema/bible-reading-5199729.webm",
-      "status": 200,
-      "bytes": 2097836,
-      "sha256": "b4d045d76b7cbd4c166e0077e4316ea2bc60fa4d857fcea20033bb35d9c7f3b3",
       "normalCA": true
     },
     {
@@ -303,17 +296,17 @@
       "normalCA": true
     },
     {
+      "path": "/media/cinema/bible-reading-5199729.webm",
+      "status": 200,
+      "bytes": 2097836,
+      "sha256": "b4d045d76b7cbd4c166e0077e4316ea2bc60fa4d857fcea20033bb35d9c7f3b3",
+      "normalCA": true
+    },
+    {
       "path": "/data/editions/rights-register.json",
       "status": 200,
       "bytes": 399157,
       "sha256": "f64f066b03518c9d79536ccb001d3420cbb944c7e2156993c8326cb946e05de6",
-      "normalCA": true
-    },
-    {
-      "path": "/data/books/GEN.json",
-      "status": 200,
-      "bytes": 82785,
-      "sha256": "5fc3bd34eb8b6272058a21ae9df5f45825ba11d4cffd824b0652ecbf1a2d4745",
       "normalCA": true
     },
     {
@@ -324,10 +317,10 @@
       "normalCA": true
     },
     {
-      "path": "/media/adigun-aibible-source-study.en.vtt",
+      "path": "/offline-manifest.json",
       "status": 200,
-      "bytes": 444,
-      "sha256": "3fca64716a10540dc6faf6ee366d57bcb5ce2d9b1e481383c4dbc16b4b262e3a",
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
       "normalCA": true
     },
     {
@@ -338,10 +331,17 @@
       "normalCA": true
     },
     {
-      "path": "/offline-manifest.json",
+      "path": "/data/books/GEN.json",
       "status": 200,
-      "bytes": 689422,
-      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "bytes": 82785,
+      "sha256": "5fc3bd34eb8b6272058a21ae9df5f45825ba11d4cffd824b0652ecbf1a2d4745",
+      "normalCA": true
+    },
+    {
+      "path": "/media/adigun-aibible-source-study.en.vtt",
+      "status": 200,
+      "bytes": 444,
+      "sha256": "3fca64716a10540dc6faf6ee366d57bcb5ce2d9b1e481383c4dbc16b4b262e3a",
       "normalCA": true
     },
     {
@@ -370,6 +370,27 @@
       "status": 200,
       "bytes": 107733,
       "sha256": "d6f76ada8ac7214fc0c5df2504bbad9de6ea511978e33c49a5b5aba0694daaff",
+      "normalCA": true
+    },
+    {
+      "path": "/media/cinema/bible-reading-5199729.webm",
+      "status": 200,
+      "bytes": 2097836,
+      "sha256": "b4d045d76b7cbd4c166e0077e4316ea2bc60fa4d857fcea20033bb35d9c7f3b3",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/icon.svg",
+      "status": 200,
+      "bytes": 483,
+      "sha256": "048ab39c46a4b8e932e3ffd8649c31d15470f68421180999233408f16722186a",
+      "normalCA": true
+    },
+    {
+      "path": "/api/account",
+      "status": 200,
+      "bytes": 37,
+      "sha256": "55ca318b05e287314a9a07df5a7f3fb90f9fa2438f10075a2ea7a81f25bf98d4",
       "normalCA": true
     }
   ],

@@ -17,11 +17,13 @@
   "publicNormalCA": true,
   "publicProof": {
     "checks": 11,
-    "responses": 44,
-    "actualAccountStatus": 403,
-    "rootLocked": true,
+    "responses": 47,
+    "actualAccountStatus": 200,
+    "rootLocked": false,
     "noSyntheticSession": true,
-    "privateQA": "NOT PERFORMED"
+    "privateQA": "NOT PERFORMED",
+    "entryOutcome": "Actual native Open reader click received original server-issued guest trial; canonical WEB Genesis reader usable. No user account, credentials, OTP, or synthetic lease created by QA.",
+    "transportCorrection": "Earlier 403 came from QA transport omitting original browser Origin; original guard honored. Final proof forwards original request Origin/Referer and awaits genuine response."
   },
   "canonicalGates": [
     "PENDING",
