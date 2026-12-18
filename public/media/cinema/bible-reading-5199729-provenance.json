@@ -1,0 +1,58 @@
+{
+  "source": {
+    "id": 5199729,
+    "source": "https://www.pexels.com/video/close-up-view-of-a-person-reading-a-bible-5199729/",
+    "title": "Close-Up View of a Person Reading a Bible",
+    "description": "An individual reads a Bible by a window, reflecting spirituality and peace.",
+    "creator": {
+      "name": "Tima Miroshnichenko",
+      "id": 3088726,
+      "profile": "https://www.pexels.com/@tima-miroshnichenko/"
+    },
+    "license": "Pexels",
+    "licenseURL": "https://www.pexels.com/license/",
+    "duration": 11,
+    "fps": 25,
+    "file": {
+      "file_type": "video/mp4",
+      "quality": "hd",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "link": "https://videos.pexels.com/video-files/5199729/5199729-hd_1920_1080_25fps.mp4",
+      "download_link": "https://www.pexels.com/download/video/5199729/?fps=25.0&h=1080&w=1920"
+    }
+  },
+  "sourceOriginalSHA256": "3462cae9a85ac3b11afa62d0cbd80907ad463bb97707b275fd30f99f98199869",
+  "trim": {
+    "startSeconds": 0.8,
+    "endSeconds": 8.8,
+    "nativeFPS": 25,
+    "output": "1920x1080",
+    "audio": "removed; silent"
+  },
+  "product": "Adigun-AiBible",
+  "scope": "Real Bible-reading atmosphere. It does not depict the installed edition text, provide recorded Scripture narration, or certify editorial approval. Existing native source-study film/captions remain separate.",
+  "files": {
+    "bible-reading-5199729.mp4": {
+      "path": "public/media/cinema/bible-reading-5199729.mp4",
+      "sha256": "7a7abed8fe464413f1767b6c3b1afd9cc9b01256814d25bb10f2086a915918d6",
+      "bytes": 2863043
+    },
+    "bible-reading-5199729.webm": {
+      "path": "public/media/cinema/bible-reading-5199729.webm",
+      "sha256": "b4d045d76b7cbd4c166e0077e4316ea2bc60fa4d857fcea20033bb35d9c7f3b3",
+      "bytes": 2097836
+    },
+    "bible-reading-5199729.jpg": {
+      "path": "public/media/cinema/bible-reading-5199729.jpg",
+      "sha256": "21b41a4d525cbbb0ca1248959feb7d7e9cd9091644512883a0f88718258f9dd3",
+      "bytes": 191687
+    },
+    "Pexels-license.txt": {
+      "path": "public/media/cinema/Pexels-license.txt",
+      "sha256": "ccdac1acf62324f87dcfeae5856a0c8961ba7215d8b0c01834b63e8e20776123",
+      "bytes": 344
+    }
+  }
+}
