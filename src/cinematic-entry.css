@@ -3,3 +3,6 @@ body.aibible-cinematic-active{overflow:hidden}body.aibible-cinematic-active #roo
 @media(max-width:360px){.aic-header{gap:5px;left:8px;right:8px}.aic-header img{width:66px}.aic-header nav{gap:5px}.aic-header nav a{font-size:14px}.aic-header .aic-icon{width:36px;height:36px;flex-basis:36px}.aic-center{gap:8px}.aic-center h1{font-size:30px}.aic-enter{width:40px;height:40px;flex-basis:40px}.aic-dock{gap:5px}.aic-dock .aic-icon{width:42px;height:42px;flex-basis:42px}}
 @media(max-height:420px){.aic-dock{bottom:55px}.aic-footer{height:36px}.aic-header{top:7px}.aic-center h1{font-size:clamp(34px,8vw,70px)}.aic-enter{width:48px;height:48px;flex-basis:48px}.aic-dock .aic-icon{width:40px;height:40px;flex-basis:40px}}
 @media(prefers-reduced-motion:reduce){.aic-screen *{scroll-behavior:auto}}
+
+/* Cinema company links remain separate from the native reader footer. */
+.aic-footer{gap:2px;height:46px}.aic-footer a{min-width:32px;min-height:44px}.aic-footer svg{width:16px;height:16px}
