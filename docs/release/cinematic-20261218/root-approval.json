@@ -1,0 +1,9 @@
+{
+  "approvedSource": "d286c3caf4e59d002e6778407e87869bca9e2a53",
+  "approval": "Owner-delegated root exact-source PUBLIC frontend approval before normal expected-head PR414 merge",
+  "scope": "Reviewed SPs public design; 25 changed paths including bounded native App preference/navigation/return and notice layout; original protected baseline immutable",
+  "privateQA": "NOT PERFORMED; not a release prerequisite for this approved public frontend",
+  "canonicalGatesRemainPending": 13,
+  "authOTPCertified": false,
+  "twoUserCertified": false
+}

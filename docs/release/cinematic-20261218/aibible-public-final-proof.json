@@ -1,0 +1,381 @@
+{
+  "product": "Adigun-AiBible",
+  "source": "fcc9fda532ff6204501f755ce46ce6df778febfc",
+  "status": "passed",
+  "normalCA": true,
+  "transport": "Real canonical HTTPS responses forwarded unchanged through normal-CA curl; no fabricated sessions or trust overrides",
+  "checks": [
+    {
+      "source": "fcc9fda532ff6204501f755ce46ce6df778febfc"
+    },
+    {
+      "language": "en"
+    },
+    {
+      "language": "de"
+    },
+    {
+      "language": "yo"
+    },
+    {
+      "language": "pcm"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "bounded": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "bounded": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "bounded": true
+    },
+    {
+      "motion": "live reduce/explicit play over two polling cycles/manual pause reload"
+    },
+    {
+      "nativeWEB": [
+        {
+          "reference": "Romans 12:2",
+          "text": "Don’t be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God."
+        },
+        {
+          "reference": "James 1:5",
+          "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him."
+        },
+        {
+          "reference": "1 Corinthians 13:4–7",
+          "text": "Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud, doesn’t behave itself inappropriately, doesn’t seek its own way, is not provoked, takes no account of evil; doesn’t rejoice in unrighteousness, but rejoices with the truth; bears all things, believes all things, hopes all things, and endures all things."
+        }
+      ]
+    },
+    {
+      "actualEntry": {
+        "url": "https://adigun-aibible.hephzibahbehulah.com/#/read/GEN/1?verse=1&edition=eng-web",
+        "accountDialog": 0,
+        "rootInert": true,
+        "trialClock": "Sign in to continue"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 781,
+      "sha256": "07920265e9c7ea636c79dfe5b835ffec141f8ef858a015fc628a3ba96c43a159",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/index-DWDobgRv.js",
+      "status": 200,
+      "bytes": 606003,
+      "sha256": "54328ec688e63ef90a99bc1cf5ac392742474863136409753d3ff0792537e1c1",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/index-C99Cknlf.css",
+      "status": 200,
+      "bytes": 92342,
+      "sha256": "901548b38b8c0fd81813ba053a779975dd0fdac05fd2170e187b450c6b3654a8",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/jsx-runtime-Wy9s6hX0.js",
+      "status": 200,
+      "bytes": 8911,
+      "sha256": "bcb9f6586cd973c2fb2faa4a2d38d4b06660e2fe2806aaa0de1c39306ff0f69a",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/hephzibah-behulah-official.jpg",
+      "status": 200,
+      "bytes": 54461,
+      "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/search.worker-DcKyIXBr.js",
+      "status": 200,
+      "bytes": 108810,
+      "sha256": "bc3d2d5f13f9c4a0d5d1f27ff80e7490184fa00d888db24984f5925a116719fc",
+      "normalCA": true
+    },
+    {
+      "path": "/data/editorial.json",
+      "status": 200,
+      "bytes": 4182,
+      "sha256": "66daae802dc30a3ff8b85ca7d193fdb2bb1724003d2dd11397ae8890d0db0183",
+      "normalCA": true
+    },
+    {
+      "path": "/data/manifest.json",
+      "status": 200,
+      "bytes": 7840,
+      "sha256": "710347ef05102828685cf5f47c52a4d40da25a2ab378f6871e452ce614feac33",
+      "normalCA": true
+    },
+    {
+      "path": "/data/editions/catalog.json",
+      "status": 200,
+      "bytes": 115399,
+      "sha256": "da157262c8ab980bbebbd5bfe4a90046d89f387095042060833adaed1267bc50",
+      "normalCA": true
+    },
+    {
+      "path": "/media/cinema/bible-reading-5199729.jpg",
+      "status": 200,
+      "bytes": 191687,
+      "sha256": "21b41a4d525cbbb0ca1248959feb7d7e9cd9091644512883a0f88718258f9dd3",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/icon.svg",
+      "status": 200,
+      "bytes": 483,
+      "sha256": "048ab39c46a4b8e932e3ffd8649c31d15470f68421180999233408f16722186a",
+      "normalCA": true
+    },
+    {
+      "path": "/media/cinema/bible-reading-5199729.webm",
+      "status": 200,
+      "bytes": 2097836,
+      "sha256": "b4d045d76b7cbd4c166e0077e4316ea2bc60fa4d857fcea20033bb35d9c7f3b3",
+      "normalCA": true
+    },
+    {
+      "path": "/build-info.json",
+      "status": 200,
+      "bytes": 256,
+      "sha256": "2cf41b963ebb60cb276e0c4056113a7e12567e7414a8c934ef3f12aa50dd29de",
+      "normalCA": true
+    },
+    {
+      "path": "/data/editions/rights-register.json",
+      "status": 200,
+      "bytes": 399157,
+      "sha256": "f64f066b03518c9d79536ccb001d3420cbb944c7e2156993c8326cb946e05de6",
+      "normalCA": true
+    },
+    {
+      "path": "/media/adigun-aibible-source-study.jpg",
+      "status": 200,
+      "bytes": 107347,
+      "sha256": "cba49a7aacbd3d72f533ee9aa65b4bfaa0080c81fae01240eafaa58ac396dd68",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/GEN.json",
+      "status": 200,
+      "bytes": 82785,
+      "sha256": "5fc3bd34eb8b6272058a21ae9df5f45825ba11d4cffd824b0652ecbf1a2d4745",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/media/adigun-aibible-source-study.en.vtt",
+      "status": 200,
+      "bytes": 444,
+      "sha256": "3fca64716a10540dc6faf6ee366d57bcb5ce2d9b1e481383c4dbc16b4b262e3a",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/ROM.json",
+      "status": 200,
+      "bytes": 25220,
+      "sha256": "2e98dd9ff55a0fc4f6b4269f5daa0e17ac22c8c86a4dbc5120b32b48b9feb383",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 781,
+      "sha256": "07920265e9c7ea636c79dfe5b835ffec141f8ef858a015fc628a3ba96c43a159",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/jsx-runtime-Wy9s6hX0.js",
+      "status": 200,
+      "bytes": 8911,
+      "sha256": "bcb9f6586cd973c2fb2faa4a2d38d4b06660e2fe2806aaa0de1c39306ff0f69a",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/index-C99Cknlf.css",
+      "status": 200,
+      "bytes": 92342,
+      "sha256": "901548b38b8c0fd81813ba053a779975dd0fdac05fd2170e187b450c6b3654a8",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/index-DWDobgRv.js",
+      "status": 200,
+      "bytes": 606003,
+      "sha256": "54328ec688e63ef90a99bc1cf5ac392742474863136409753d3ff0792537e1c1",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/search.worker-DcKyIXBr.js",
+      "status": 200,
+      "bytes": 108810,
+      "sha256": "bc3d2d5f13f9c4a0d5d1f27ff80e7490184fa00d888db24984f5925a116719fc",
+      "normalCA": true
+    },
+    {
+      "path": "/data/editions/catalog.json",
+      "status": 200,
+      "bytes": 115399,
+      "sha256": "da157262c8ab980bbebbd5bfe4a90046d89f387095042060833adaed1267bc50",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/hephzibah-behulah-official.jpg",
+      "status": 200,
+      "bytes": 54461,
+      "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
+      "normalCA": true
+    },
+    {
+      "path": "/assets/icon.svg",
+      "status": 200,
+      "bytes": 483,
+      "sha256": "048ab39c46a4b8e932e3ffd8649c31d15470f68421180999233408f16722186a",
+      "normalCA": true
+    },
+    {
+      "path": "/media/cinema/bible-reading-5199729.jpg",
+      "status": 200,
+      "bytes": 191687,
+      "sha256": "21b41a4d525cbbb0ca1248959feb7d7e9cd9091644512883a0f88718258f9dd3",
+      "normalCA": true
+    },
+    {
+      "path": "/data/manifest.json",
+      "status": 200,
+      "bytes": 7840,
+      "sha256": "710347ef05102828685cf5f47c52a4d40da25a2ab378f6871e452ce614feac33",
+      "normalCA": true
+    },
+    {
+      "path": "/media/cinema/bible-reading-5199729.webm",
+      "status": 200,
+      "bytes": 2097836,
+      "sha256": "b4d045d76b7cbd4c166e0077e4316ea2bc60fa4d857fcea20033bb35d9c7f3b3",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/data/editorial.json",
+      "status": 200,
+      "bytes": 4182,
+      "sha256": "66daae802dc30a3ff8b85ca7d193fdb2bb1724003d2dd11397ae8890d0db0183",
+      "normalCA": true
+    },
+    {
+      "path": "/data/editions/rights-register.json",
+      "status": 200,
+      "bytes": 399157,
+      "sha256": "f64f066b03518c9d79536ccb001d3420cbb944c7e2156993c8326cb946e05de6",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/GEN.json",
+      "status": 200,
+      "bytes": 82785,
+      "sha256": "5fc3bd34eb8b6272058a21ae9df5f45825ba11d4cffd824b0652ecbf1a2d4745",
+      "normalCA": true
+    },
+    {
+      "path": "/media/adigun-aibible-source-study.jpg",
+      "status": 200,
+      "bytes": 107347,
+      "sha256": "cba49a7aacbd3d72f533ee9aa65b4bfaa0080c81fae01240eafaa58ac396dd68",
+      "normalCA": true
+    },
+    {
+      "path": "/media/adigun-aibible-source-study.en.vtt",
+      "status": 200,
+      "bytes": 444,
+      "sha256": "3fca64716a10540dc6faf6ee366d57bcb5ce2d9b1e481383c4dbc16b4b262e3a",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/ROM.json",
+      "status": 200,
+      "bytes": 25220,
+      "sha256": "2e98dd9ff55a0fc4f6b4269f5daa0e17ac22c8c86a4dbc5120b32b48b9feb383",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/offline-manifest.json",
+      "status": 200,
+      "bytes": 689422,
+      "sha256": "e27c95501879e08072fd0d5d5fbc91921f8f0502ccf798fcfb6ee1e12f690aec",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/JAS.json",
+      "status": 200,
+      "bytes": 7312,
+      "sha256": "2335fae039efba8c88802bbf41eaa7b2d6fab57f8a46f0a62cb0fccf9530c921",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/1CO.json",
+      "status": 200,
+      "bytes": 24408,
+      "sha256": "437972eb3023e1e64ea1718db5b1ae06375d2069ab1e9005edfe2fa6986d3fe2",
+      "normalCA": true
+    },
+    {
+      "path": "/data/books/PSA.json",
+      "status": 200,
+      "bytes": 107733,
+      "sha256": "d6f76ada8ac7214fc0c5df2504bbad9de6ea511978e33c49a5b5aba0694daaff",
+      "normalCA": true
+    }
+  ],
+  "privateQA": "NOT PERFORMED",
+  "browserScope": "serviceWorkers blocked for read-only network proof; displayed offline-install notice is scoped to this QA context, not production offline certification",
+  "canonicalPending": 13,
+  "authOTPCertified": false,
+  "twoUserCertified": false
+}

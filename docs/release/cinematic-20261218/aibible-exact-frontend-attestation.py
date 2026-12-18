@@ -1,0 +1,22 @@
+import subprocess,json,hashlib,pathlib
+R=pathlib.Path('/workspace/adigunaibible-cinematic'); OUT=pathlib.Path('/workspace/shared/aibible-exact-frontend-attestation.json')
+HEAD='d286c3caf4e59d002e6778407e87869bca9e2a53';BASE='9f8afe02abe8c985f516da946001d356b8f63db9'
+def run(*args):return subprocess.check_output(args,cwd=R).decode().strip()
+def sha(b):return hashlib.sha256(b).hexdigest()
+assert run('git','rev-parse','HEAD')==HEAD
+assert not run('git','status','--porcelain')
+assert run('gh','api','repos/HephzibahBehulahHQ/Adigun-AiBible/git/ref/heads/main','--jq','.object.sha')==BASE
+allowed='''.github/workflows/pages.yml docs/agent/PROJECT_STATUS.md index.html package-lock.json package.json public/media/cinema/Pexels-license.txt public/media/cinema/bible-reading-5199729-provenance.json public/media/cinema/bible-reading-5199729.jpg public/media/cinema/bible-reading-5199729.mp4 public/media/cinema/bible-reading-5199729.webm public/media/cinema/native-source-study-provenance.json public/media/cinema/native-source-study.webm scripts/prepare-cinematic-preview.mjs scripts/verify-live-browser.mjs src/App.tsx src/cinematic-entry.css src/cinematic-entry.tsx src/styles.css tests/account-entry.browser.spec.ts tests/browser.spec.ts tests/cinematic-entry.browser.spec.ts tests/reader-layouts.browser.spec.ts tests/reading-race.browser.spec.ts tests/reading-recovery.browser.spec.ts tests/studio-shell.browser.spec.ts'''.split()
+assert sorted(run('git','diff','--name-only',BASE,HEAD).splitlines())==sorted(allowed)
+protected=['cloudflare','backend','supabase','data','content','src/product-account.js','src/product-account.css','src/product-account.d.ts','src/edition-rights.ts','wrangler.toml']
+pins={}
+for p in protected:
+ baseline=run('git','ls-tree','-r',BASE,'--',p);assert baseline,p;current=run('git','ls-tree','-r',HEAD,'--',p);assert current==baseline,p
+ pins[p]={'treeListingSHA256':sha(baseline.encode()),'entries':len(baseline.splitlines())}
+checks=json.loads(run('gh','pr','view','414','--json','headRefOid,statusCheckRollup'));assert checks['headRefOid']==HEAD
+required=[x for x in checks['statusCheckRollup'] if x['name'] not in ['deploy','live-browser']];assert required and all(x.get('conclusion')=='SUCCESS' for x in required)
+files={p:sha((R/p).read_bytes()) for p in run('git','ls-files').splitlines() if (R/p).is_file()}
+receipt=pathlib.Path('/workspace/shared/aibible-preview-d286c3c/cinematic-preview-receipt.json'); subset=json.loads(receipt.read_text());assert subset['sourceCommit']=='c8a291c51ae079608f9622f2f64efb71efe2e8e2'
+record={'product':'HephzibahBehulahHQ/Adigun-AiBible','scope':'EXACT reviewed public cinematic frontend including native App preference/view delegation/current passage and range/return and constrained notice layout; App is modified. No canonical backend or account certification.','approvedSource':HEAD,'baseline':BASE,'gitTree':run('git','rev-parse','HEAD^{tree}'),'fullTreeListingSHA256':sha(run('git','ls-tree','-r',HEAD).encode()),'worktreeClean':True,'allowedChangedPaths':allowed,'presentTrackedFilesSHA256':files,'protectedBaselinePins':pins,'ci':{'requiredRun':50233871359,'CodeQLRun':50233865333,'checks':[{'name':x['name'],'conclusion':x['conclusion'],'detailsUrl':x.get('detailsUrl')} for x in required],'browserPassed':490,'preexistingSkips':14,'persistenceRepeatPassed':10},'approvedRuntime':{'ciMerge':subset['sourceCommit'],'artifact':17199211886,'subsetReceiptSHA256':sha(receipt.read_bytes()),'publicProductionMustUseFullCanonicalBuild':True},'authorization':'Root owner-delegated exact public frontend review communicated in parent task; SPs format source/design approved; finite user closeout merge/deploy then STOP.','privateQA':'NOT PERFORMED; independent credential cleanup blocked; Site remains unpublished, no credential use/rotation','canonicalGates':['PENDING']*13,'liveAccountCertified':False,'authOTPCertified':False,'twoUserCertified':False,'providerBillingAudienceChanges':False,'releaseApprovedByThisRecord':False}
+assert not any(record[x] for x in ['liveAccountCertified','authOTPCertified','twoUserCertified','releaseApprovedByThisRecord'])
+OUT.write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({'attestation':str(OUT),'source':HEAD,'presentFiles':len(files),'protectedEntries':sum(x['entries'] for x in pins.values()),'requiredChecks':len(required),'canonicalPending':13,'privateQA':'NOT PERFORMED'}))
