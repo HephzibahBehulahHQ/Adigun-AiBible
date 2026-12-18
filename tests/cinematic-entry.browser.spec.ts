@@ -58,7 +58,7 @@ test('live motion preference pauses playback and manual pause survives scene, na
  await page.emulateMedia({reducedMotion:'no-preference'});await page.emulateMedia({reducedMotion:'reduce'});await expect(toggle).toHaveAttribute('aria-pressed','false');
  await page.emulateMedia({reducedMotion:'no-preference'});await expect(toggle).toHaveAttribute('aria-pressed','false');
  await toggle.click();await toggle.click();
- await page.getByRole('button',{name:'Settings',exact:true}).click();await page.getByLabel('Film scene',{exact:true}).selectOption('native');await page.getByRole('button',{name:'Close',exact:true}).click();
+ await page.getByRole('button',{name:'Settings',exact:true}).click();await page.locator('.aic-dialog').getByRole('combobox').nth(2).selectOption('native');await page.getByRole('button',{name:'Close',exact:true}).click();
  await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
  await page.getByRole('button',{name:'Native source preview',exact:true}).click();await page.locator('.aic-native-return').click();await expect(toggle).toHaveAttribute('aria-pressed','false');
  await page.reload();await expect(toggle).toHaveAttribute('aria-pressed','false');await expect.poll(()=>background.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
