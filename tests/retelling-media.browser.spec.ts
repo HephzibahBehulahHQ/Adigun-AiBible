@@ -1,4 +1,4 @@
-import { expect,test } from './fixtures/verified-owner';
+import { expect,test,verifiedOwnerDatabaseName } from './fixtures/verified-owner';
 import type { Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -51,14 +51,15 @@ async function record(page:Page){
 async function originalBytes(page:Page){
   const downloading=page.waitForEvent('download');await page.getByRole('link',{name:'Download original recording',exact:true}).first().click();return readFile((await(await downloading).path())!);
 }
+const databaseName=verifiedOwnerDatabaseName('adigun-aibible-workspace');
 async function deviceInventory(page:Page){
-  return page.evaluate(async()=>{
+  return page.evaluate(async(name)=>{
     const snapshot=await new Promise<{state:any;media:any[]}>((resolve,reject)=>{
-      const opening=indexedDB.open('adigun-aibible-workspace',2);opening.onerror=()=>reject(opening.error);
+      const opening=indexedDB.open(name,2);opening.onerror=()=>reject(opening.error);
       opening.onsuccess=()=>{const db=opening.result;const tx=db.transaction(['workspace','retelling-audio'],'readonly');const state=tx.objectStore('workspace').get('personal');const media=tx.objectStore('retelling-audio').getAll();tx.oncomplete=()=>{db.close();resolve({state:state.result,media:media.result});};tx.onabort=()=>reject(tx.error);};
     });
     return {state:snapshot.state,media:await Promise.all(snapshot.media.map(async file=>({recording:file.recording,mime:file.blob.type,bytes:file.blob.size,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')})))};
-  });
+  },databaseName);
 }
 async function save(page:Page){await page.getByRole('button',{name:'Save private retelling',exact:true}).click();await expect(page.getByRole('region',{name:'Unsaved recording',exact:true})).toHaveCount(0);await expect(page.getByLabel('My retelling',{exact:true})).toHaveValue('');}
 async function history(page:Page,count=1){await page.getByText(`Saved retellings (${count})`,{exact:true}).click();await expect(page.getByRole('link',{name:'Download original recording',exact:true})).toBeVisible();}
@@ -290,9 +291,9 @@ test.describe('retelling data recovery',()=>{
     await page.goto('./');
     const at='2026-11-04T06:00:00.000Z';const reference={bookId:'JHN',chapter:3,verse:16,editionId:'eng-web'};
     const legacy={schemaVersion:1,revision:7,prayers:[{id:'legacy-prayer',createdAt:at,updatedAt:at,title:'Keep my prayer',text:'Exact writing: àánú. ',category:'',tags:[],refs:[reference],reflection:'',outcome:'',followUp:'',history:[]}],boards:[],cards:[{id:'legacy-card',createdAt:at,updatedAt:at,ref:reference,timeZone:'UTC',dueDate:'2026-11-05',intervalDays:3,successfulReviews:1,lapses:0,contextNotes:'Legacy context',history:[],retellings:[{at,text:'  Original legacy retelling.  '}]}],plans:[],reflections:[]};
-    await page.evaluate(state=>new Promise<void>((resolve,reject)=>{const opening=indexedDB.open('adigun-aibible-workspace',1);opening.onupgradeneeded=()=>opening.result.createObjectStore('workspace');opening.onerror=()=>reject(opening.error);opening.onsuccess=()=>{const db=opening.result;db.onversionchange=()=>db.close();const tx=db.transaction('workspace','readwrite');tx.objectStore('workspace').put(state,'personal');tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);};}),legacy);
+    await page.evaluate(({state,name})=>new Promise<void>((resolve,reject)=>{const opening=indexedDB.open(name,1);opening.onupgradeneeded=()=>opening.result.createObjectStore('workspace');opening.onerror=()=>reject(opening.error);opening.onsuccess=()=>{const db=opening.result;db.onversionchange=()=>db.close();const tx=db.transaction('workspace','readwrite');tx.objectStore('workspace').put(state,'personal');tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);};}),{state:legacy,name:databaseName});
     await openRetelling(page,false);await page.getByText('Saved retellings (1)',{exact:true}).click();await expect(page.getByText('Original legacy retelling.',{exact:true})).toBeVisible();await page.getByLabel('My retelling',{exact:true}).fill('New writing after migration.');await save(page);
     const saved=await deviceInventory(page);expect(saved.state.schemaVersion).toBe(2);expect(saved.state.prayers).toEqual(legacy.prayers);expect(saved.state.cards[0].retellings[0]).toEqual(legacy.cards[0].retellings[0]);expect(saved.state.cards[0].intervalDays).toBe(3);
-    expect(await page.evaluate(()=>new Promise<string>(resolve=>{const open=indexedDB.open('adigun-aibible-workspace',1);open.onerror=()=>resolve(open.error?.name||'error');open.onsuccess=()=>{open.result.close();resolve('unexpected success');};}))).toBe('VersionError');
+    expect(await page.evaluate(name=>new Promise<string>(resolve=>{const open=indexedDB.open(name,1);open.onerror=()=>resolve(open.error?.name||'error');open.onsuccess=()=>{open.result.close();resolve('unexpected success');};}),databaseName)).toBe('VersionError');
   });
 });

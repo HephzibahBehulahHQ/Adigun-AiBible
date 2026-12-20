@@ -1,10 +1,10 @@
-import { expect, test } from './fixtures/verified-owner';
+import { expect, test, verifiedOwnerDatabaseName } from './fixtures/verified-owner';
 import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Book, Manifest } from '../src/types';
 import type { GospelStudyState } from '../src/gospels/study-model';
 
-const databaseName = 'adigun-aibible-gospel-notebook';
+const databaseName = verifiedOwnerDatabaseName('adigun-aibible-gospel-notebook');
 const route = '#/gospels/JHN/3?verse=16&end=18&edition=eng-web';
 const sourcesRoute = '#/sources/JHN/3?verse=16&end=18&edition=eng-web';
 const names = { MAT: 'Matthew', MRK: 'Mark', LUK: 'Luke', JHN: 'John' } as const;

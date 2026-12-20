@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Locator, type Page } from './fixtures/verified-owner';
+import { expect, test, verifiedOwnerDatabaseName, type Locator, type Page } from './fixtures/verified-owner';
 import type { ReadingSessionState, SavedPassage } from '../src/reading-session/model';
 
-const databaseName = 'adigun-aibible-reading-session';
+const databaseName = verifiedOwnerDatabaseName('adigun-aibible-reading-session');
 const manifest = JSON.parse(readFileSync(new URL('../data/manifest.json', import.meta.url), 'utf8'));
 const book = JSON.parse(readFileSync(new URL('../data/books/JHN.json', import.meta.url), 'utf8'));
 const wording: string = book.chapters.find((chapter: { number: number }) => chapter.number === 3).verses.find((verse: { number: number }) => verse.number === 16).text;

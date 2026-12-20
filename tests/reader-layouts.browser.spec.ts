@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from './fixtures/verified-owner';
+import { expect, test, verifiedOwnerDatabaseName, type Page } from './fixtures/verified-owner';
 import type { ReaderLayoutsState } from '../src/reader-layouts/model';
 
-const databaseName = 'adigun-aibible-reader-layouts';
+const databaseName = verifiedOwnerDatabaseName('adigun-aibible-reader-layouts');
 const passage = '#/read/JHN/3?verse=16&end=17&edition=eng-bsb';
 const settingsRoute = '#/settings/JHN/3?verse=16&end=17&edition=eng-bsb';
 const john = JSON.parse(readFileSync(new URL('../data/editions/eng-bsb/books/JHN.json', import.meta.url), 'utf8'));

@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page, type Route } from './fixtures/verified-owner';
+import { expect, test, verifiedOwnerDatabaseName, type Page, type Route } from './fixtures/verified-owner';
 import type { ReadingSessionState, SavedPassage } from '../src/reading-session/model';
 
 type BookFixture = { name: string; chapters: { number: number; verses: { number: number; text: string }[] }[] };
 type RaceProbe = { documentId: string; readingWrites: number; genesisBodiesConsumed: number };
 declare global { interface Window { readingRaceProbe: RaceProbe } }
 
-const databaseName = 'adigun-aibible-reading-session';
+const databaseName = verifiedOwnerDatabaseName('adigun-aibible-reading-session');
 const editionId = 'eng-bsb';
 const genesisRequest = '**/data/editions/eng-bsb/books/GEN.json';
 const canonicalGenesis = readFileSync(new URL('../data/editions/eng-bsb/books/GEN.json', import.meta.url), 'utf8');
