@@ -321,13 +321,13 @@ test('malformed backups and damaged storage preserve data; reset cannot replace 
 });
 
 test('denied layout storage never reports a save or enables destructive replacement', async ({ page }) => {
-  await page.addInitScript(() => {
+  await page.addInitScript(ownedDatabase => {
     const open = IDBFactory.prototype.open;
     IDBFactory.prototype.open = function (this: IDBFactory, name: string, version?: number) {
-      if (name === 'adigun-aibible-reader-layouts') throw new DOMException('Reader layout storage was denied for this test.', 'SecurityError');
+      if (name === ownedDatabase) throw new DOMException('Reader layout storage was denied for this test.', 'SecurityError');
       return version === undefined ? open.call(this, name) : open.call(this, name, version);
     };
-  });
+  },databaseName);
   await openReader(page);
   await page.getByRole('button', { name: 'Saved reader layouts', exact: true }).click();
   await expect(layouts(page).getByRole('alert')).toContainText('denied');

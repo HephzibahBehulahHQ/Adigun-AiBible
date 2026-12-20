@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures/verified-owner';
+import { expect, test, verifiedOwnerDatabaseName } from './fixtures/verified-owner';
 import type { Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -128,13 +128,13 @@ test('unsaved family writing blocks navigation and service-worker activation unt
 });
 
 test('denied family storage is reported without showing an empty usable archive', async ({ page }) => {
-  await page.addInitScript(() => {
+  await page.addInitScript(ownedDatabase => {
     const realOpen = IDBFactory.prototype.open;
     IDBFactory.prototype.open = function (name: string, version?: number) {
-      if (name === 'adigun-aibible-family') throw new DOMException('Synthetic storage denial', 'SecurityError');
+      if (name === ownedDatabase) throw new DOMException('Synthetic storage denial', 'SecurityError');
       return version === undefined ? realOpen.call(this, name) : realOpen.call(this, name, version);
     };
-  });
+  },verifiedOwnerDatabaseName('adigun-aibible-family'));
   await page.goto(familyRoute);
   await expect(page.getByRole('heading', { name: 'Family Legacy Bible', exact: true })).toBeVisible();
   await expect(page.locator('.family-status')).toContainText('Existing data was not replaced');

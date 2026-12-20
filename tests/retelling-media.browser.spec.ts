@@ -124,21 +124,21 @@ test.describe('private capture controls',{tag:'@retelling-audio'},()=>{
       await expect(page.getByRole('button',{name:'Stop and keep recording',exact:true})).toBeVisible();
       await page.waitForFunction(()=>(window as any).__retellingTest.chunks>0);
       // Keep the real shared IDB transaction active; no production storage seam or fake bytes.
-      await page.evaluate(()=>{
+      await page.evaluate(ownedDatabase=>{
         const original=IDBDatabase.prototype.transaction;
         const w=window as typeof window & {__pendingRetellingAdd:{held:boolean;release:()=>void;restore:()=>void}};
         let holding=true;
         const control:typeof w.__pendingRetellingAdd=w.__pendingRetellingAdd={held:false,release:()=>{holding=false;},restore:()=>{holding=false;IDBDatabase.prototype.transaction=original;}};
         IDBDatabase.prototype.transaction=function(...args:Parameters<IDBDatabase['transaction']>){
           const tx=original.apply(this,args),names=typeof args[0]==='string'?[args[0]]:Array.from(args[0]);
-          if(this.name==='adigun-aibible-workspace'&&args[1]==='readwrite'&&names.includes('workspace')&&!control.held){
+          if(this.name===ownedDatabase&&args[1]==='readwrite'&&names.includes('workspace')&&!control.held){
             control.held=true;
             const keepOpen=()=>{const read=tx.objectStore('workspace').get('personal');read.onsuccess=()=>{if(holding)keepOpen();};};
             keepOpen();
           }
           return tx;
         };
-      });
+      },databaseName);
       releaseSource();
       await page.waitForFunction(()=>(window as any).__pendingRetellingAdd.held);
       await expect(writing).toBeDisabled();

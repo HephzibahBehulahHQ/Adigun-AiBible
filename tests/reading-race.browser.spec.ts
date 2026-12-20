@@ -73,13 +73,13 @@ async function openSessionPanel(page: Page) {
 }
 
 test('an abandoned study-tab load cannot write or navigate after a different reader session opens', async ({ page }) => {
-  await page.addInitScript((expectedGenesis: string) => {
+  await page.addInitScript(({expectedGenesis,ownedDatabase}: {expectedGenesis:string;ownedDatabase:string}) => {
     const probe: RaceProbe = { documentId: crypto.randomUUID(), readingWrites: 0, genesisBodiesConsumed: 0 };
     window.readingRaceProbe = probe;
     const transaction = IDBDatabase.prototype.transaction;
     IDBDatabase.prototype.transaction = function (this: IDBDatabase, ...args: Parameters<IDBDatabase['transaction']>) {
       const result = transaction.apply(this, args);
-      if (this.name === 'adigun-aibible-reading-session' && result.mode === 'readwrite') probe.readingWrites++;
+      if (this.name === ownedDatabase && result.mode === 'readwrite') probe.readingWrites++;
       return result;
     };
     const parse = JSON.parse;
@@ -99,7 +99,7 @@ test('an abandoned study-tab load cannot write or navigate after a different rea
       channel.port2.postMessage(null);
       return value;
     };
-  }, canonicalGenesis);
+  }, {expectedGenesis:canonicalGenesis,ownedDatabase:databaseName});
 
   await page.goto('#/home/JHN/3?verse=16&edition=eng-bsb');
   await page.getByRole('button',{name:'Native source preview',exact:true}).click();
