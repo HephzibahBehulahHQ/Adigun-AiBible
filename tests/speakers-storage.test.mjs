@@ -1,3 +1,4 @@
+import{ownerAwareIndexedDBFixture}from'./fixtures/idb-owner-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate as tick } from 'node:timers/promises';
@@ -20,7 +21,7 @@ function fixture(initial) {
   function finish() { const tx = active; if (!tx || tx.aborted) return; if (tx.pending !== undefined) stored = structuredClone(tx.pending); tx.oncomplete?.(); active = undefined; pump(); }
   function pump() { if (active || !queue.length) return; const tx = active = queue.shift(); queueMicrotask(() => { if (options.failRead) { tx.onerror?.(); tx.abort(); return; } tx.request.result = stored === undefined ? undefined : structuredClone(stored); tx.request.onsuccess?.(); if (!tx.aborted && !(options.holdWrite && tx.mode === 'readwrite')) queueMicrotask(finish); }); }
   const api = { open(name) { openedNames.push(name); const request = {}; queueMicrotask(() => { if (options.failOpen) request.onerror?.(); else { request.result = db; request.onsuccess?.(); } }); return request; } };
-  Object.defineProperty(globalThis, 'indexedDB', { value: api, configurable: true, writable: true });
+  Object.defineProperty(globalThis, 'indexedDB', { value: ownerAwareIndexedDBFixture(api), configurable: true, writable: true });
   return { options, finish, openedNames, stored: () => stored, dispose: () => { db.onversionchange?.(); delete globalThis.indexedDB; } };
 }
 const annotation = { schemaVersion: 1, id: 'test-only-correction', reference: { editionId: 'eng-bsb', bookId: 'JHN', chapter: 3, verse: 3 }, editionSha256: 'a'.repeat(64), sourceTextHash: 'b'.repeat(64), offsetUnit: 'unicode-codepoint', start: 15, end: 101, speakerId: 'Test-only attribution', audience: [], speechKind: 'direct', uncertainty: 'disputed', evidenceIds: ['eng-bsb:JHN:3:3'] };

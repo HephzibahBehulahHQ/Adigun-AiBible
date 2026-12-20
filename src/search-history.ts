@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from './private-owner.ts';
 import type { SearchOptions } from './search-query';
 export interface SearchHistoryItem {
   id: string;
@@ -49,7 +50,7 @@ function openDatabase():Promise<IDBDatabase> {
   if(typeof indexedDB==='undefined')return Promise.reject(new Error('Private search history storage is unavailable.'));
   if(!opening){
     const pending=new Promise<IDBDatabase>((resolve,reject)=>{
-      const request=indexedDB.open(databaseName,1);
+      const request=indexedDB.open(privateDatabaseName(databaseName),1);
       request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('history'))request.result.createObjectStore('history');};
       request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>db.close();resolve(db);};
       request.onerror=()=>reject(new Error('Could not open search history storage.'));
@@ -61,14 +62,14 @@ function openDatabase():Promise<IDBDatabase> {
 }
 export async function loadSearchHistory():Promise<SearchHistoryItem[]>{
   const db=await openDatabase();
-  return new Promise((resolve,reject)=>{const request=db.transaction('history','readonly').objectStore('history').get('private');
+  return new Promise((resolve,reject)=>{const request=privateTransaction(db,'history','readonly').objectStore('history').get('private');
     request.onsuccess=()=>{try{resolve(request.result===undefined?[]:validateSearchHistory(request.result));}catch(error){reject(error);}};
     request.onerror=()=>reject(new Error('Could not read search history; existing records were not changed.'));
   });
 }
 export async function persistSearchHistory(items:SearchHistoryItem[]):Promise<void>{
   const valid=validateSearchHistory(items),db=await openDatabase();
-  return new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite');tx.objectStore('history').put(valid,'private');
+  return new Promise((resolve,reject)=>{const tx=privateTransaction(db,'history','readwrite');tx.objectStore('history').put(valid,'private');
     tx.oncomplete=()=>resolve();tx.onerror=()=>reject(new Error('Search history was not saved; storage may be full.'));
     tx.onabort=()=>reject(new Error('Saving search history was interrupted.'));
   });

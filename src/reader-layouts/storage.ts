@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from '../private-owner.ts';
 import { emptyReaderLayouts, validateReaderLayouts } from './model.ts';
 import type { ReaderLayoutsState } from './model';
 
@@ -15,7 +16,7 @@ let opening: Promise<IDBDatabase> | undefined;
 function database(): Promise<IDBDatabase> {
   if (!opening) opening = new Promise<IDBDatabase>((resolve, reject) => {
     if (typeof indexedDB === 'undefined') { reject(new Error('Reader layout storage is unavailable in this browser.')); return; }
-    const request = indexedDB.open('adigun-aibible-reader-layouts', 1);
+    const request = indexedDB.open(privateDatabaseName('adigun-aibible-reader-layouts'), 1);
     let failed = false;
     const fail = (message: string) => { failed = true; reject(new Error(message)); };
     request.onupgradeneeded = () => {
@@ -43,7 +44,7 @@ export async function loadReaderLayouts(): Promise<ReaderLayoutsState> {
   const db = await database();
   return new Promise((resolve, reject) => {
     let result: ReaderLayoutsState, failure: unknown;
-    const tx = db.transaction('layouts', 'readonly'), read = tx.objectStore('layouts').get('private');
+    const tx = privateTransaction(db,'layouts', 'readonly'), read = tx.objectStore('layouts').get('private');
     read.onsuccess = () => {
       try { result = storedState(read.result); }
       catch (error) { failure = error; tx.abort(); }
@@ -60,7 +61,7 @@ export async function saveReaderLayouts(state: ReaderLayoutsState, expectedRevis
   const next = validateReaderLayouts({ ...state, revision: expectedRevision + 1 }), db = await database();
   return new Promise((resolve, reject) => {
     let failure: unknown;
-    const tx = db.transaction('layouts', 'readwrite'), store = tx.objectStore('layouts'), read = store.get('private');
+    const tx = privateTransaction(db,'layouts', 'readwrite'), store = tx.objectStore('layouts'), read = store.get('private');
     read.onsuccess = () => {
       try {
         const current = storedState(read.result);
@@ -81,7 +82,7 @@ export async function resetDamagedReaderLayouts(expectedBackup: string | null): 
   return new Promise((resolve, reject) => {
     let failure: unknown;
     const next: ReaderLayoutsState = { ...emptyReaderLayouts(), revision: Date.now() };
-    const tx = db.transaction('layouts', 'readwrite'), store = tx.objectStore('layouts'), read = store.get('private');
+    const tx = privateTransaction(db,'layouts', 'readwrite'), store = tx.objectStore('layouts'), read = store.get('private');
     read.onsuccess = () => {
       try {
         let damaged: DamagedReaderLayoutsError | null = null;

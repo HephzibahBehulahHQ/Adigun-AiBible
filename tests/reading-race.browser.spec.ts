@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page, type Route } from '@playwright/test';
+import { expect, test, type Page, type Route } from './fixtures/verified-owner';
 import type { ReadingSessionState, SavedPassage } from '../src/reading-session/model';
 
 type BookFixture = { name: string; chapters: { number: number; verses: { number: number; text: string }[] }[] };

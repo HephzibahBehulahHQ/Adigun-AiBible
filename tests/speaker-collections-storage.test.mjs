@@ -1,3 +1,4 @@
+import{ownerAwareIndexedDBFixture}from'./fixtures/idb-owner-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate as tick } from 'node:timers/promises';
@@ -46,7 +47,7 @@ function fixture(initial) {
       if (!tx.aborted && !(tx.mode === 'readwrite' ? options.holdWrite : options.holdRead)) queueMicrotask(finish);
     });
   }
-  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, writable: true, value: {
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, writable: true, value: ownerAwareIndexedDBFixture({
     open(name, version) {
       opened.push({ name, version });
       if (options.throwOpen) throw new DOMException('Fixture denied database', 'SecurityError');
@@ -57,7 +58,7 @@ function fixture(initial) {
       });
       return request;
     },
-  } });
+  }) });
   return {
     options, opened, finish, stored: () => structuredClone(stored), abort: () => active?.abort(), closes: () => closes,
     dispose: () => { db.onversionchange?.(); if (previous) Object.defineProperty(globalThis, 'indexedDB', previous); else delete globalThis.indexedDB; },

@@ -5,5 +5,4 @@ import AppErrorBoundary from './AppErrorBoundary';
 import './styles.css';
 import './source-typography.css';
 import { mountProductAccount } from './product-account.js';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><AppErrorBoundary><App /></AppErrorBoundary></React.StrictMode>);
-mountProductAccount({ gateWorkspace: import.meta.env.VITE_PRODUCT_ACCOUNTS === 'true' });
+void Promise.resolve(mountProductAccount({ gateWorkspace: import.meta.env.VITE_PRODUCT_ACCOUNTS === 'true' })).then(()=>{createRoot(document.getElementById('root')!).render(<React.StrictMode><AppErrorBoundary><App /></AppErrorBoundary></React.StrictMode>);});

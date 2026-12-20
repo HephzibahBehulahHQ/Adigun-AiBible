@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from './private-owner.ts';
 import type { QuranSearchMode, QuranSearchOptions } from './quran-search';
 
 export interface SavedQuranSearch {
@@ -79,7 +80,7 @@ function openDatabase(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') return Promise.reject(new Error('Private Quran search storage is unavailable.'));
   if (!opening) {
     opening = new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open(databaseName, 1);
+      const request = indexedDB.open(privateDatabaseName(databaseName), 1);
       request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('searches')) request.result.createObjectStore('searches'); };
       request.onsuccess = () => { const db = request.result; db.onversionchange = () => db.close(); resolve(db); };
       request.onerror = () => reject(new Error('Could not open private Quran search storage.'));
@@ -92,7 +93,7 @@ function openDatabase(): Promise<IDBDatabase> {
 export async function loadSavedQuranSearches(): Promise<SavedQuranSearch[]> {
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
-    const request = db.transaction('searches', 'readonly').objectStore('searches').get('private');
+    const request = privateTransaction(db,'searches', 'readonly').objectStore('searches').get('private');
     request.onsuccess = () => { try { resolve(request.result === undefined ? [] : validateSavedQuranSearches(request.result)); } catch (error) { reject(error); } };
     request.onerror = () => reject(new Error('Could not read private Quran searches; existing records were not changed.'));
   });
@@ -102,7 +103,7 @@ export async function persistSavedQuranSearches(items: SavedQuranSearch[]): Prom
   const valid = validateSavedQuranSearches(items);
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction('searches', 'readwrite');
+    const tx = privateTransaction(db,'searches', 'readwrite');
     tx.objectStore('searches').put(valid, 'private');
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(new Error('Private Quran searches were not saved; storage may be full.'));

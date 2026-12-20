@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures/verified-owner';
 import type { ReaderLayoutsState } from '../src/reader-layouts/model';
 
 const databaseName = 'adigun-aibible-reader-layouts';

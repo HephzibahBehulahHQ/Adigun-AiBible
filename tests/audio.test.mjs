@@ -1,3 +1,4 @@
+import{ownerAwareIndexedDBFixture}from'./fixtures/idb-owner-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate as tick } from 'node:timers/promises';
@@ -128,7 +129,7 @@ function storageFixture(initial) {
   } };
   function finish() { const tx = active; if (!tx || tx.aborted) return; if (tx.next !== undefined) stored = tx.next; tx.oncomplete?.(); active = undefined; pump(); }
   function pump() { if (active || !requests.length) return; const tx = active = requests.shift(); queueMicrotask(() => { tx.read.result = stored; tx.read.onsuccess?.(); if (!tx.aborted && !(flags.hold && tx.next)) queueMicrotask(finish); }); }
-  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: { open(name) { assert.equal(name, 'adigun-aibible-audio'); const request = {}; queueMicrotask(() => { request.result = db; request.onsuccess?.(); }); return request; } } });
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: ownerAwareIndexedDBFixture({ open(name) { assert.equal(name, 'adigun-aibible-audio'); const request = {}; queueMicrotask(() => { request.result = db; request.onsuccess?.(); }); return request; } }) });
   return { flags, finish, stored: () => stored, dispose: () => { db.onversionchange?.(); delete globalThis.indexedDB; } };
 }
 

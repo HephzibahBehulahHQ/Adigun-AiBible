@@ -1,10 +1,11 @@
+import {privateDatabaseName,privateTransaction} from '../private-owner.ts';
 import { assertPreservedReflection, emptyInterpretationNotebook, validateInterpretationNotebook } from './model.ts';
 import type { InterpretationNotebook } from './model';
 let opening: Promise<IDBDatabase> | undefined;
 function database(): Promise<IDBDatabase> {
   if (!opening) opening = new Promise<IDBDatabase>((resolve, reject) => {
     if (typeof indexedDB === 'undefined') { reject(new Error('Private interpretation notebook storage is unavailable.')); return; }
-    const request = indexedDB.open('adigun-aibible-blind-interpretation', 1); let failed = false;
+    const request = indexedDB.open(privateDatabaseName('adigun-aibible-blind-interpretation'), 1); let failed = false;
     const fail = (message: string) => { failed = true; reject(new Error(message)); };
     request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('study')) request.result.createObjectStore('study'); };
     request.onerror = () => fail('Interpretation notebook storage could not be opened. Existing records are unchanged.');
@@ -23,7 +24,7 @@ export async function loadInterpretationNotebook(): Promise<InterpretationNotebo
   const db = await database();
   return new Promise((resolve, reject) => {
     let value: InterpretationNotebook; let failure: unknown;
-    const transaction = db.transaction('study', 'readonly');
+    const transaction = privateTransaction(db,'study', 'readonly');
     const request = transaction.objectStore('study').get('private');
     request.onsuccess = () => { try { value = request.result === undefined ? emptyInterpretationNotebook() : validateInterpretationNotebook(request.result); } catch (error) { failure = error; transaction.abort(); } };
     transaction.oncomplete = () => resolve(value);
@@ -37,7 +38,7 @@ export async function saveInterpretationNotebook(value: InterpretationNotebook, 
   const db = await database();
   return new Promise((resolve, reject) => {
     let failure: unknown;
-    const transaction = db.transaction('study', 'readwrite'); const store = transaction.objectStore('study');
+    const transaction = privateTransaction(db,'study', 'readwrite'); const store = transaction.objectStore('study');
     const request = store.get('private');
     request.onsuccess = () => {
       try {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 
 test('crisis resources open independently of an unavailable scripture edition',async({page})=>{
   await page.goto('#/read/JHN/3?verse=16&edition=missing-edition');

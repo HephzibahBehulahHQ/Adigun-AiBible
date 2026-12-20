@@ -1,13 +1,16 @@
+import {accountCopy,accountText} from './account-copy.mjs';
+import {installPrivateOwner,suspendPrivateOwner,privateOwnerVersion,privateOwnerRefreshAllowed,privateGuestHasDraft,acknowledgeGuestTransition,privateOwnerHasAccount} from './private-owner.ts';
 import "./product-account.css";
 import {isProductWorkspace,remainingLease} from "./product-access-policy.mjs";
 
 async function accountRequest(data) {
-  const response = await fetch("/api/account", {
+  const ticket=privateOwnerVersion();const response = await fetch("/api/account", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
   const result = await response.json();
+  if(ticket!==privateOwnerVersion())throw Error('account-changed');
   if (!response.ok) throw new Error(result.error);
   return result;
 }
@@ -17,7 +20,7 @@ const errors = {
   "invalid-or-expired-email-code": "That code is incorrect or expired.",
   "email-code-request-required": "Request a new email code to continue.",
   "product-account-not-authorized": "Try signing in or resetting your AiBible password.",
-  "wait-and-retry": "Too many requests. Wait a minute and try again.",
+  "wait-and-retry": "Too many requests. Retry when the service allows.",
 };
 
 export function mountProductAccount({ gateWorkspace }) {
@@ -52,6 +55,8 @@ export function mountProductAccount({ gateWorkspace }) {
     </div>`;
   document.body.append(dialog);
 
+  const originals=new WeakMap();const translate=()=>{const walk=document.createTreeWalker(dialog,NodeFilter.SHOW_TEXT);let node;while(node=walk.nextNode()){const raw=node.textContent,trim=raw.trim();let original=originals.get(node);if(!original){original=Object.keys(accountCopy).find(text=>text===trim||Object.values(accountCopy[text]).includes(trim));if(!original)continue;originals.set(node,original)}const next=accountText(original,document.documentElement.lang);if(trim!==next)node.textContent=raw.replace(trim,next)}};new MutationObserver(translate).observe(dialog,{childList:true,subtree:true,characterData:true});new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});translate();
+  const notice=document.createElement('p');notice.textContent='Unverified older device drafts are preserved but not loaded. Guest work belongs to this page only.';dialog.append(notice);
   const find = (selector) => dialog.querySelector(selector);
   const form = find("form");
   const { email, password, code, mode } = form.elements;
@@ -71,7 +76,6 @@ export function mountProductAccount({ gateWorkspace }) {
   const leaseKey = "adigunaibible.last-verified-ui-lease.v1";
   const workspaceRoute=()=>gateWorkspace&&isProductWorkspace(location.hash);
   function cacheLease(kind,deadline){try{localStorage.setItem(leaseKey,JSON.stringify({kind,expiresAt:deadline}));}catch{/* Storage denial must not extend a lease. */}}
-  function cachedLease(){try{const value=JSON.parse(localStorage.getItem(leaseKey)||'null');return value&&['guest','signed-in'].includes(value.kind)&&remainingLease(value.expiresAt)>0?value:null;}catch{return null;}}
   function displayClock(){const clock=document.querySelector('#product-trial-clock');if(clock){const ms=remainingLease(expiresAt);const text=workspaceRoute()&&!signedIn?(ms>0?'Trial '+Math.floor(Math.ceil(ms/1000)/60)+':'+String(Math.ceil(ms/1000)%60).padStart(2,'0'):'Sign in to continue'):'';if(clock.textContent!==text)clock.textContent=text;}}
   setInterval(displayClock,1000);
   new MutationObserver(displayClock).observe(workspace,{childList:true,subtree:true});
@@ -99,10 +103,11 @@ export function mountProductAccount({ gateWorkspace }) {
     if (!dialog.open) dialog.showModal();
   }
 
-  function updateAccess(result, dismiss = true) {
+  function updateAccess(result, dismiss = true,explicit=false) {
+    const suppliedRemaining=Number(result.remainingMs),remaining=Number.isFinite(suppliedRemaining)&&suppliedRemaining>0?suppliedRemaining:0;if(result.step==='signed-in'&&remaining<=0)result={...result,step:'guest',remainingMs:0};
+    let accepted=false;try{accepted=installPrivateOwner(!workspaceRoute()&&!explicit?{step:'guest',remainingMs:0,localOnly:true}:result,explicit)}catch{}
+    if(!accepted){signedIn=false;if(!verifying){email.value='';setVerification(false)}workspace.inert=true;message.textContent='Account changed. Sign in again to continue.';showAccount();return}
     clearTimeout(timer);
-    const suppliedRemaining=Number(result.remainingMs);
-    const remaining=Number.isFinite(suppliedRemaining)&&suppliedRemaining>0?suppliedRemaining:0;
     signedIn = result.step === "signed-in" && remaining>0;
     if (typeof result.trialAvailable === "boolean") trialAvailable = result.trialAvailable;
     expiresAt = remaining>0 ? Date.now()+remaining : 0;
@@ -123,7 +128,7 @@ export function mountProductAccount({ gateWorkspace }) {
         message.textContent = signedIn
           ? "Your session ended. Sign in to continue."
           : "Your guest trial ended. Sign in to continue.";
-        updateAccess({ step: "guest", remainingMs: 0 }, false);
+        signedIn=false;expiresAt=0;suspendPrivateOwner();workspace.inert=workspaceRoute();displayClock();showAccount();
       }, remaining);
     }
   }
@@ -145,17 +150,19 @@ export function mountProductAccount({ gateWorkspace }) {
   });
   function refreshAccess(allowStart=false) {
     if(pendingAccess)return pendingAccess;
-    const started=Date.now();
+    const started=Date.now();suspendPrivateOwner();const ticket=privateOwnerVersion();
     pendingAccess=accountRequest({step:"guest",allowStart:allowStart&&workspaceRoute()}).then(result=>{
+      if(ticket!==privateOwnerVersion())return;
       // Subtract request time so network latency cannot lengthen a server lease.
-      updateAccess({...result,remainingMs:Math.max(0,(Number(result.remainingMs)||0)-(Date.now()-started))},false);
+      updateAccess({...result,remainingMs:Math.max(0,(Number(result.remainingMs)||0)-(Date.now()-started))},false);if(result.challengePending&&!signedIn){mode.value=result.mode;setVerification(true);message.textContent='Your existing email-code step is still open.';showAccount();}
     },()=>{
-      const saved=remainingLease(expiresAt)>0?{kind:signedIn?'signed-in':'guest',expiresAt}:cachedLease();
-      if(saved){updateAccess({step:saved.kind,remainingMs:remainingLease(saved.expiresAt)},false);return;}
+      if(ticket!==privateOwnerVersion())return;
+      const guestRemaining=!signedIn?remainingLease(expiresAt):0;if(guestRemaining>0){updateAccess({step:'guest',remainingMs:guestRemaining},false);return}
+      installPrivateOwner({step:'guest',remainingMs:0,localOnly:true});signedIn=false;expiresAt=0;
       workspace.inert=workspaceRoute();
       message.textContent="Account service unavailable. Connect to verify access or sign in.";
       if(workspace.inert)showAccount();
-    }).finally(()=>{pendingAccess=null;});
+    }).finally(()=>{pendingAccess=null;if(ticket!==privateOwnerVersion()&&!document.hidden&&privateOwnerRefreshAllowed())queueMicrotask(()=>refreshAccess(false));});
     return pendingAccess;
   }
   function enterRoute(){
@@ -173,6 +180,7 @@ export function mountProductAccount({ gateWorkspace }) {
     showAccount();
     if (!verifying) void refreshAccess();
   });
+  window.addEventListener('storage',event=>{if(event.key==='adigunaibible:active-owner'){email.value='';password.value='';code.value='';}});
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
@@ -183,19 +191,23 @@ export function mountProductAccount({ gateWorkspace }) {
     email.focus();
   });
   guest.addEventListener("click", () => run(guest, async () => {
+    if(privateOwnerHasAccount()&&!confirm(accountText('Save or export guest work before changing accounts. Continue?',document.documentElement.lang)))return;
     const result = await accountRequest({ step: "guest", allowStart: true });
     trialAvailable = false;
     if (!result.remainingMs) message.textContent = "Your guest trial ended. Sign in to continue.";
-    updateAccess(result);
+    acknowledgeGuestTransition();updateAccess(result,true,true);
   }));
   signout.addEventListener("click", () => run(signout, async () => {
-    await accountRequest({ step: "sign-out" });
-    updateAccess(await accountRequest({ step: "guest" }));
+    if(!confirm(accountText('Save or export any unfinished work before signing out. Continue and close this workspace?',document.documentElement.lang)))return;
+    suspendPrivateOwner();
+    const result=await accountRequest({ step: "sign-out" });if(result.remoteRevocationConfirmed!==true)try{sessionStorage.setItem('adigunaibible.remote-signout-pending','1')}catch{}
+    acknowledgeGuestTransition();updateAccess(await accountRequest({ step: "guest" }),true,true);
   }));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     void run(submit, async () => {
       if (!verifying) {
+        if(privateGuestHasDraft()&&!confirm(accountText('Save or export guest work before changing accounts. Continue?',document.documentElement.lang)))return;
         await accountRequest({ step: "begin", mode: mode.value, email: email.value, password: password.value });
         setVerification(true);
         message.textContent = "Enter the code sent to your email.";
@@ -206,8 +218,10 @@ export function mountProductAccount({ gateWorkspace }) {
       mode.value = "sign-in";
       mode.dispatchEvent(new Event("change"));
       if (result.step === "signed-in") {
+        acknowledgeGuestTransition();
+        if(!workspaceRoute())location.hash='/read/GEN/1';
         message.textContent = "";
-        updateAccess(result);
+        updateAccess(result,true,true);
       } else {
         message.textContent = result.step === "registered"
           ? "Account verified. Sign in with your password and a new email code."
@@ -215,5 +229,7 @@ export function mountProductAccount({ gateWorkspace }) {
       }
     });
   });
-  if (gateWorkspace) enterRoute();
+  function showSignoutNotice(){try{if(sessionStorage.getItem('adigunaibible.remote-signout-pending')){sessionStorage.removeItem('adigunaibible.remote-signout-pending');message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';showAccount()}}catch{}}
+  if(gateWorkspace&&workspaceRoute()){enterRoute();return refreshAccess(false).then(showSignoutNotice)}
+  installPrivateOwner({step:'guest',remainingMs:0,localOnly:true});showSignoutNotice();return Promise.resolve();
 }
