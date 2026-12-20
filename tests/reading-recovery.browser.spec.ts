@@ -64,6 +64,9 @@ async function openPanel(page: Page) {
 }
 
 async function openDamagedSession(page: Page) {
+  // Establish the fixture actor before seeding private state on the public home surface.
+  await page.goto('#/read/JHN/3?verse=16&edition=eng-web');
+  await expect(page.getByRole('heading',{name:'John 3',exact:true})).toBeVisible();
   await page.goto('#/home/JHN/3?verse=16&edition=eng-web');
   await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   await expect(page.locator('.home-page')).toBeVisible();

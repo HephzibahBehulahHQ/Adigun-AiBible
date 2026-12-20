@@ -101,6 +101,9 @@ test('an abandoned study-tab load cannot write or navigate after a different rea
     };
   }, {expectedGenesis:canonicalGenesis,ownedDatabase:databaseName});
 
+  // Establish the fixture actor before seeding private state on the public home surface.
+  await page.goto('#/read/JHN/3?verse=16&edition=eng-bsb');
+  await expect(page.getByRole('heading',{name:'John 3',exact:true})).toBeVisible();
   await page.goto('#/home/JHN/3?verse=16&edition=eng-bsb');
   await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   await expect(page.locator('.home-page')).toBeVisible();
