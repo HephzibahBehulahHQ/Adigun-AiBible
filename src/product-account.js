@@ -165,7 +165,7 @@ export function mountProductAccount({ gateWorkspace }) {
     if(verifying||authBusy||logoutPending)return Promise.resolve();
     if(pendingAccess)return pendingAccess;
     const started=Date.now(),authStamp=authGeneration;suspendPrivateOwner();const ticket=privateOwnerVersion();
-    pendingAccess=accountRequest({step:"guest",allowStart:allowStart&&workspaceRoute()}).then(result=>{
+    const request=accountRequest({step:"guest",allowStart:allowStart&&workspaceRoute()}).then(result=>{
       if(ticket!==privateOwnerVersion()||authStamp!==authGeneration)return;
       // Subtract request time so network latency cannot lengthen a server lease.
       updateAccess({...result,remainingMs:Math.max(0,(Number(result.remainingMs)||0)-(Date.now()-started))},false);if(result.challengePending&&!signedIn){mode.value=result.mode;setVerification(true);message.textContent='Your existing email-code step is still open.';showAccount();}
@@ -176,8 +176,8 @@ export function mountProductAccount({ gateWorkspace }) {
       workspace.inert=workspaceRoute();
       message.textContent="Account service unavailable. Connect to verify access or sign in.";
       if(workspace.inert)showAccount();
-    }).finally(()=>{pendingAccess=null;if(authStamp===authGeneration&&ticket!==privateOwnerVersion()&&!document.hidden&&privateOwnerRefreshAllowed())queueMicrotask(()=>refreshAccess(false));});
-    return pendingAccess;
+    }).finally(()=>{if(pendingAccess===request)pendingAccess=null;if(authStamp===authGeneration&&ticket!==privateOwnerVersion()&&!document.hidden&&privateOwnerRefreshAllowed())queueMicrotask(()=>refreshAccess(false));});
+    pendingAccess=request;return request;
   }
   function enterRoute(){
     if(!workspaceRoute()){workspace.inert=false;if(dialog.open&&!verifying)dialog.close();displayClock();return;}
@@ -188,7 +188,7 @@ export function mountProductAccount({ gateWorkspace }) {
     void refreshAccess(true);
   }
   window.addEventListener('hashchange',enterRoute);
-  window.addEventListener('pagehide',()=>{authGeneration++;authBusy=false;setVerification(false);});
+  window.addEventListener('pagehide',()=>{authGeneration++;authBusy=false;pendingAccess=null;setVerification(false);});
   window.addEventListener('pageshow',()=>{if(workspaceRoute())void refreshAccess(true);});
   window.addEventListener('focus',()=>{if(workspaceRoute())void refreshAccess(true);});
   window.addEventListener('online',()=>{if(workspaceRoute())void refreshAccess(true);});
