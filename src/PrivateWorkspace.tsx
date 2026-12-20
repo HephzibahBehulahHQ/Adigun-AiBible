@@ -21,13 +21,13 @@ export default function PrivateWorkspace({locale,getDocument,onRestore,ready,onA
  const [actor,setActor]=useState(privateOwnerIdentity),[cloud,setCloud]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const [browserRecords,setBrowserRecords]=useState<NamedStudyProject[]>([]),[cloudRecords,setCloudRecords]=useState<CloudRow[]>([]),[selected,setSelected]=useState<NamedStudyProject|null>(null),[renameOnly,setRenameOnly]=useState(false),[browserAvailable,setBrowserAvailable]=useState(true);
  const [displayName,setDisplayName]=useState(''),[avatar,setAvatar]=useState<string|null>(null),profileDirty=useRef(false);
- const draft=useRef<{owner:string;title:string;displayName:string;avatar:string|null;profileDirty:boolean}|null>(null);
+ const draft=useRef<{owner:string;title:string;displayName:string;avatar:string|null;profileDirty:boolean;selected:NamedStudyProject|null;destination:Destination;renameOnly:boolean}|null>(null);
  useEffect(()=>{
-  const suspend=()=>{if(actor)draft.current={owner:actor.userID,title,displayName,avatar,profileDirty:profileDirty.current};dialog.current?.close();setActor(null);onAvatarChange(null);setBrowserRecords([]);setCloudRecords([]);setSelected(null);setCloud(false);setDisplayName('');setAvatar(null);setTitle('');setBusy(false);setMessage('')};
+  const suspend=()=>{if(actor)draft.current={owner:actor.userID,title,displayName,avatar,profileDirty:profileDirty.current,selected,destination,renameOnly};dialog.current?.close();setActor(null);onAvatarChange(null);setBrowserRecords([]);setCloudRecords([]);setSelected(null);setCloud(false);setDisplayName('');setAvatar(null);setTitle('');setBusy(false);setMessage('')};
   const denied=()=>{draft.current=null;profileDirty.current=false;suspend();draft.current=null};
   document.addEventListener('aibible:private-suspended',suspend);document.addEventListener('aibible:private-signed-out',denied);document.addEventListener('aibible:owner-denied',denied);
   return()=>{document.removeEventListener('aibible:private-suspended',suspend);document.removeEventListener('aibible:private-signed-out',denied);document.removeEventListener('aibible:owner-denied',denied)};
- },[actor,title,displayName,avatar,onAvatarChange]);
+ },[actor,title,displayName,avatar,onAvatarChange,selected,destination,renameOnly]);
  async function refresh(){
   const identity=privateOwnerIdentity(),ticket=privateOwnerVersion();setActor(identity);setBrowserRecords([]);setCloudRecords([]);setCloud(false);
   if(!identity)return;
@@ -38,8 +38,11 @@ export default function PrivateWorkspace({locale,getDocument,onRestore,ready,onA
   }catch{if(ticket===privateOwnerVersion())setMessage(t.unavailable)}
  }
  function open(which:'projects'|'profile'='projects'){
-  const identity=privateOwnerIdentity();setActor(identity);setTab(which);setMessage('');setSelected(null);setRenameOnly(false);setDestination('device');
-  if(identity&&draft.current?.owner===identity.userID){setTitle(draft.current.title);setDisplayName(draft.current.displayName);setAvatar(draft.current.avatar);profileDirty.current=draft.current.profileDirty}else{setTitle('');setDisplayName('');setAvatar(null);profileDirty.current=false;draft.current=null}
+  const identity=privateOwnerIdentity();setActor(identity);setTab(which);setMessage('');
+  // Closing a dialog is not a new project or an instruction to discard a draft.
+  if(identity?.userID===actor?.userID&&identity?.identityEpoch===actor?.identityEpoch){/* retain this verified document's live editor state */}
+  else if(identity&&draft.current?.owner===identity.userID){setTitle(draft.current.title);setDisplayName(draft.current.displayName);setAvatar(draft.current.avatar);setSelected(draft.current.selected);setDestination(draft.current.destination);setRenameOnly(draft.current.renameOnly);profileDirty.current=draft.current.profileDirty}
+  else{setTitle('');setDisplayName('');setAvatar(null);setSelected(null);setRenameOnly(false);setDestination('device');profileDirty.current=false;draft.current=null}
   dialog.current?.showModal();void perform(refresh);
  }
  useEffect(()=>{const listener=()=>open('profile');document.addEventListener('aibible:open-profile',listener);return()=>document.removeEventListener('aibible:open-profile',listener)});
