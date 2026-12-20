@@ -1,6 +1,7 @@
 const cookieName = "__Host-adigunaibible-account";
 const guestCookieName = "__Host-adigunaibible-trial";
 const sessionCookieName = "__Host-adigunaibible-session";
+const localSignoutCookieName = "__Host-adigunaibible-local-signout";
 const sessionAge = 8 * 60 * 60;
 const guestDuration = 240_000;
 const guestCookieAge = 365 * 24 * 60 * 60;
@@ -229,6 +230,7 @@ async function verify(body, request, env, origin) {
   return reply(200, { step:"signed-in",userID:sealed.userID,identityEpoch:sealed.identityEpoch,email:session.user.email,remainingMs:sealed.expiresAt-Date.now() }, [
     cleared,
     cookie(sessionValue, Math.min(sessionAge,session.expires_in), sessionCookieName),
+    cookie("",0,localSignoutCookieName),
   ]);
 }
 
@@ -346,6 +348,7 @@ async function open(env, value) {
 // Public SPA files are not credentials. Cost-bearing/private operations use these
 // encrypted HttpOnly cookies and their absolute server-side deadlines instead.
 async function checkedSession(request,env){
+ if(request.headers.get('Cookie')?.split(';').some(value=>value.trim()===localSignoutCookieName+'=1'))return null;
  const value=await open(env,readCookie(request,sessionCookieName));if(value?.kind!=='session'||!Number.isSafeInteger(value.expiresAt)||value.expiresAt<=Date.now()||!/^[a-f0-9-]{36}$/i.test(value.userID||'')||typeof value.accessToken!=='string'||!value.identityEpoch)return null;
  const response=await fetch(new URL('/auth/v1/user',env.SUPABASE_URL),{headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+value.accessToken},signal:AbortSignal.timeout(10000),cache:'no-store'});if([401,403].includes(response.status))return null;if(!response.ok)throw Error('Account verification unavailable');const user=await response.json();if(user.id!==value.userID||!user.email_confirmed_at||user.is_anonymous)return null;
  const prefix=env.PRODUCT_ACCOUNT_PREFIX||'adigunaibible';if(!['adigunaibible','adigunaibible_preview'].includes(prefix))return null;const verified=await provider(env,'/rest/v1/rpc/'+prefix+'_has_verified_product_session',{},value.accessToken,'public');if([401,403].includes(verified.status))return null;if(!verified.ok)throw Error('Account verification unavailable');if(await verified.json()!==true)return null;return{...value,email:user.email};
