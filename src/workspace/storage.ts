@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from '../private-owner.ts';
 import { emptyWorkspace, validateWorkspace, workspaceRecordings } from './model.ts';
 import type { WorkspaceState } from './model';
 import { checkWorkspaceMedia, verifyWorkspaceSnapshot } from './retelling-inventory.ts';
@@ -15,7 +16,7 @@ function openDatabase() {
   if (!opening) {
     opening = new Promise<IDBDatabase>((resolve, reject) => {
       if (typeof indexedDB === 'undefined') { reject(new Error('Private device storage is unavailable in this browser.')); return; }
-      const request = indexedDB.open(databaseName, 2); let rejected = false;
+      const request = indexedDB.open(privateDatabaseName(databaseName), 2); let rejected = false;
       const fail = (message: string) => { rejected = true; reject(new Error(message)); };
       request.onupgradeneeded = () => {
         const db = request.result;
@@ -39,7 +40,7 @@ export async function readWorkspaceSnapshot(): Promise<WorkspaceSnapshot> {
   const db = await openDatabase();
   const snapshot = await new Promise<WorkspaceSnapshot>((resolve, reject) => {
     let state: WorkspaceState; let media: RetellingMedia[]; let failure: unknown;
-    const tx = db.transaction(['workspace', audioStore], 'readonly');
+    const tx = privateTransaction(db,['workspace', audioStore], 'readonly');
     const read = tx.objectStore('workspace').get('personal');
     const audio = tx.objectStore(audioStore).getAll();
     read.onsuccess = () => { try { state = read.result === undefined ? emptyWorkspace() : validateWorkspace(read.result); } catch (error) { failure = error; tx.abort(); } };
@@ -54,7 +55,7 @@ export async function loadWorkspace(): Promise<WorkspaceState> { return (await r
 export async function loadRetellingMedia(recording: RetellingRecording): Promise<RetellingMedia> {
   const db = await openDatabase();
   const value = await new Promise<unknown>((resolve, reject) => {
-    const tx = db.transaction(audioStore, 'readonly'); const read = tx.objectStore(audioStore).get(recording.id);
+    const tx = privateTransaction(db,audioStore, 'readonly'); const read = tx.objectStore(audioStore).get(recording.id);
     tx.oncomplete = () => resolve(read.result);
     tx.onabort = tx.onerror = () => reject(new Error('Could not read the original recording. Your saved record was retained.'));
   });
@@ -86,7 +87,7 @@ export async function saveWorkspaceWithMedia(value: WorkspaceState, expectedRevi
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
     let failure: unknown;
-    const tx = db.transaction(['workspace', audioStore], 'readwrite');
+    const tx = privateTransaction(db,['workspace', audioStore], 'readwrite');
     const store = tx.objectStore('workspace'); const audio = tx.objectStore(audioStore); const read = store.get('personal');
     read.onsuccess = () => {
       try {

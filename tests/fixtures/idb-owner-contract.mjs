@@ -1,0 +1,8 @@
+// Extend legacy transaction fixtures with the native name/EventTarget contract
+// used by owner isolation. Each legacy fixture models one actor's native basename;
+// it is NOT used for cross-owner acceptance (which runs real browser IndexedDB).
+// Original data/queue/error/name assertions remain unchanged.
+const wrapped=new WeakSet();
+function transaction(tx){if(!tx||typeof tx.addEventListener==='function')return tx;const listeners=new Map();tx.addEventListener=(event,listener)=>{const entries=listeners.get(event)||[];entries.push(listener);listeners.set(event,entries)};for(const event of ['complete','abort','error']){let handler=tx['on'+event];Object.defineProperty(tx,'on'+event,{configurable:true,get:()=>e=>{for(const listener of listeners.get(event)||[])listener(e);handler?.(e)},set:value=>{handler=value}})}return tx}
+function database(db,name){if(!db)return;Object.defineProperty(db,'name',{value:name,configurable:true});if(wrapped.has(db))return;wrapped.add(db);const original=db.transaction;db.transaction=function(...args){return transaction(original.apply(this,args))}}
+export function ownerAwareIndexedDBFixture(factory){if(!factory||typeof factory.open!=='function'||wrapped.has(factory))return factory;const proxy=new Proxy(factory,{get(target,key,receiver){if(key!=='open')return Reflect.get(target,key,receiver);return function(name,...args){const match=/^adigunaibible:[^:]+:(.+)$/.exec(name);if(!match)throw Error('Private fixture database lacks an owner namespace');const request=target.open(match[1],...args);let handler=request.onsuccess;Object.defineProperty(request,'onsuccess',{configurable:true,get:()=>event=>{database(request.result,name);handler?.(event)},set:value=>{handler=value}});return request}}});wrapped.add(proxy);return proxy}

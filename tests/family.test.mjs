@@ -1,3 +1,4 @@
+import{ownerAwareIndexedDBFixture}from'./fixtures/idb-owner-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate as tick } from 'node:timers/promises';
@@ -149,7 +150,7 @@ function databaseFixture(initial) {
     });
   }
   const api = { open(name) { names.push(name); const request = {}; queueMicrotask(() => { if (options.failOpen) request.onerror?.(); else { request.result = database; request.onsuccess?.(); } }); return request; } };
-  Object.defineProperty(globalThis, 'indexedDB', { value: api, configurable: true, writable: true });
+  Object.defineProperty(globalThis, 'indexedDB', { value: ownerAwareIndexedDBFixture(api), configurable: true, writable: true });
   return { options, finish, names, stored: () => stored, dispose: () => { database.onversionchange?.(); delete globalThis.indexedDB; } };
 }
 

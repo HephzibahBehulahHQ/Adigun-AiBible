@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 import { readFile } from 'node:fs/promises';
 
 const source = JSON.parse(await readFile(new URL('../data/historical/didache-lightfoot.json', import.meta.url), 'utf8'));

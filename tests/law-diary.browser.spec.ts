@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/verified-owner';
 import { readFileSync } from 'node:fs';
 
 const webExodus = JSON.parse(readFileSync('data/books/EXO.json', 'utf8'));

@@ -1,3 +1,4 @@
+import {privateKey} from './private-owner.ts';
 import { sourceDirection } from './source-typography';
 import { useEffect, useRef, useState } from 'react';
 import { getBook, getEditionCatalog, getManifest } from './data';
@@ -38,10 +39,10 @@ export default function EditionWorkspace({reference,onOpenReference,panes,onPane
   const [tab,setTab]=useState<'installed'|'compare'>(parallelOnly?'compare':'installed');
   const [page,setPage]=useState(0),[catalogLoading,setCatalogLoading]=useState(true);
   const openRequest=useRef(0);
-  const [favorites,setFavorites]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem('adigun-edition-favorites')||'[]');return Array.isArray(value)?value.filter(id=>typeof id==='string').slice(0,200):[];}catch{return[];}});
-  const [recent,setRecent]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem('adigun-edition-recent')||'[]');return Array.isArray(value)?value.filter(id=>typeof id==='string').slice(0,8):[];}catch{return[];}});
+  const [favorites,setFavorites]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem(privateKey('adigun-edition-favorites'))||'[]');return Array.isArray(value)?value.filter(id=>typeof id==='string').slice(0,200):[];}catch{return[];}});
+  const [recent,setRecent]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem(privateKey('adigun-edition-recent'))||'[]');return Array.isArray(value)?value.filter(id=>typeof id==='string').slice(0,8):[];}catch{return[];}});
   useEffect(()=>{let active=true;getEditionCatalog().then(catalog=>{if(active)setEditions(catalog.editions.filter(edition=>edition.corpus==='bible'));}).catch(error=>{if(active)setError(error.message);}).finally(()=>{if(active)setCatalogLoading(false);});return()=>{active=false;openRequest.current++;};},[]);
-  const persist=(key:string,value:string[])=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{setStatus('This browser could not retain edition preferences.');}};
+  const persist=(key:string,value:string[])=>{try{localStorage.setItem(privateKey(key),JSON.stringify(value));}catch{setStatus('This browser could not retain edition preferences.');}};
   async function open(edition:Edition) {
     const request=++openRequest.current; setStatus('');
     try {

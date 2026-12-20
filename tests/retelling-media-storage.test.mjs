@@ -1,3 +1,4 @@
+import{privateDatabaseName}from'../src/private-owner.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyWorkspace, mergeWorkspace } from '../src/workspace/model.ts';
@@ -11,7 +12,7 @@ test('additive database v2 migration preserves legacy writing and rejects reopen
   try {
     const loaded=await loadWorkspace();assert.equal(loaded.schemaVersion,2);assert.deepEqual(loaded.cards,legacy.cards);assert.deepEqual(db.stored(),legacy);
     assert.deepEqual(db.openedVersions,[2]);assert.equal(db.version(),2);
-    await assert.rejects(new Promise((resolve,reject)=>{const r=indexedDB.open('adigun-aibible-workspace',1);r.onsuccess=resolve;r.onerror=()=>reject(r.error);}),{name:'VersionError'});
+    await assert.rejects(new Promise((resolve,reject)=>{const r=indexedDB.open(privateDatabaseName('adigun-aibible-workspace'),1);r.onsuccess=resolve;r.onerror=()=>reject(r.error);}),{name:'VersionError'});
     await saveWorkspace(loaded,0);assert.equal(db.stored().schemaVersion,2);assert.deepEqual(db.stored().cards,legacy.cards);
   } finally {db.dispose();}
 });

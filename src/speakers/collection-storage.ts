@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from '../private-owner.ts';
 import { emptySpeechCollections, validateSpeechCollections } from './collection-model.ts';
 import type { SpeechCollectionsState } from './collection-model';
 
@@ -6,7 +7,7 @@ function database(): Promise<IDBDatabase> {
   if (!opening) opening = new Promise<IDBDatabase>((resolve, reject) => {
     if (typeof indexedDB === 'undefined') { reject(new Error('Private speech collection storage is unavailable in this browser.')); return; }
     let request: IDBOpenDBRequest;
-    try { request = indexedDB.open('adigun-aibible-speech-collections', 1); }
+    try { request = indexedDB.open(privateDatabaseName('adigun-aibible-speech-collections'), 1); }
     catch { reject(new Error('Could not open private speech collection storage. It may be denied; existing collections have not been replaced.')); return; }
     let failed = false;
     const fail = (message: string) => { failed = true; reject(new Error(message)); };
@@ -29,7 +30,7 @@ export async function loadSpeechCollections(): Promise<SpeechCollectionsState> {
   return new Promise((resolve, reject) => {
     let result: SpeechCollectionsState | undefined, failure: unknown;
     let tx: IDBTransaction, request: IDBRequest;
-    try { tx = db.transaction('workspace', 'readonly'); request = tx.objectStore('workspace').get('private'); }
+    try { tx = privateTransaction(db,'workspace', 'readonly'); request = tx.objectStore('workspace').get('private'); }
     catch { reject(new Error('Could not read private speech collection storage. Existing collections have not been replaced.')); return; }
     request.onsuccess = () => {
       try { result = request.result === undefined ? emptySpeechCollections() : validateSpeechCollections(request.result); }
@@ -47,7 +48,7 @@ export async function saveSpeechCollections(value: SpeechCollectionsState, expec
   return new Promise((resolve, reject) => {
     let failure: unknown, tx: IDBTransaction, store: IDBObjectStore, request: IDBRequest;
     const unsaved = () => new Error('Speech collections were not saved. Storage may be full or denied; keep or download your draft.');
-    try { tx = db.transaction('workspace', 'readwrite'); store = tx.objectStore('workspace'); request = store.get('private'); }
+    try { tx = privateTransaction(db,'workspace', 'readwrite'); store = tx.objectStore('workspace'); request = store.get('private'); }
     catch { reject(unsaved()); return; }
     request.onsuccess = () => {
       try {

@@ -1,11 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, verifiedOwnerDatabaseName } from './fixtures/verified-owner';
 import type { Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Book, Manifest } from '../src/types';
 import type { SpeechCollectionsState, SpeechPin } from '../src/speakers/collection-model';
 
-const databaseName = 'adigun-aibible-speech-collections';
+const databaseName = verifiedOwnerDatabaseName('adigun-aibible-speech-collections');
 const route = '#/speakers/JHN/3?verse=3&edition=eng-bsb';
 const sourceManifest: Manifest = JSON.parse(readFileSync(new URL('../data/editions/eng-bsb/manifest.json', import.meta.url), 'utf8'));
 const sourceBook = (bookId: string): Book => JSON.parse(readFileSync(new URL(`../data/editions/eng-bsb/books/${bookId}.json`, import.meta.url), 'utf8'));

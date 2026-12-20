@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 import { readFileSync } from 'node:fs';
 test.use({ serviceWorkers: 'allow' });
 

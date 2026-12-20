@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, verifiedOwnerDatabaseName } from './fixtures/verified-owner';
 import type { Page } from '@playwright/test';
 
 type DatabaseGate = {
@@ -11,13 +11,13 @@ const library = '#/library/JHN/3?verse=16&edition=eng-web';
 const sources = '#/sources/JHN/3?verse=16&edition=eng-web';
 
 async function installDatabaseGate(page: Page, holdRead: boolean) {
-  await page.addInitScript(({ holdRead }) => {
+  await page.addInitScript(({ holdRead,ownedDatabase }) => {
     const gate: DatabaseGate = { holdRead, holdWrite: false, reading: false, writing: false, completedReads: 0, completedWrites: 0 };
     (window as GatedWindow).historicalNavigationGate = gate;
     const original = IDBDatabase.prototype.transaction;
     IDBDatabase.prototype.transaction = function (...args: Parameters<IDBDatabase['transaction']>) {
       const transaction = Reflect.apply(original, this, args) as IDBTransaction;
-      if (this.name !== 'adigun-aibible-historical-study' || !transaction.objectStoreNames.contains('study')) return transaction;
+      if (this.name !== ownedDatabase || !transaction.objectStoreNames.contains('study')) return transaction;
       const read = transaction.mode === 'readonly';
       if (read) gate.reading = true; else gate.writing = true;
       transaction.addEventListener('complete', () => {
@@ -34,7 +34,7 @@ async function installDatabaseGate(page: Page, holdRead: boolean) {
       keepAlive();
       return transaction;
     };
-  }, { holdRead });
+  }, { holdRead,ownedDatabase:verifiedOwnerDatabaseName('adigun-aibible-historical-study') });
 }
 
 test.describe('historical notebook navigation during storage operations', () => {

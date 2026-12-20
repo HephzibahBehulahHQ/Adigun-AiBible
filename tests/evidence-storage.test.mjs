@@ -1,3 +1,4 @@
+import{ownerAwareIndexedDBFixture}from'./fixtures/idb-owner-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,9 +16,9 @@ function databaseFixture({failFirstOpen=false,records=[]}={}) {
   return{factory,transactions,get opens(){return opens;}};
 }
 async function withFixture(name,fixture,run){
-  const prior=globalThis.indexedDB;globalThis.indexedDB=fixture.factory;
+  const prior=globalThis.indexedDB;globalThis.indexedDB=ownerAwareIndexedDBFixture(fixture.factory);
   try { const module=await import(`../src/evidence/storage.ts?test=${name}`);await run(module,fixture); }
-  finally { if(prior===undefined)delete globalThis.indexedDB;else globalThis.indexedDB=prior; }
+  finally { if(prior===undefined)delete globalThis.indexedDB;else globalThis.indexedDB=ownerAwareIndexedDBFixture(prior); }
 }
 
 test('saved success waits for the IndexedDB transaction commit, and an abort rejects',async()=>{

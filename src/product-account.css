@@ -2,10 +2,11 @@
   width: min(28rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 1.5rem;
-  border: 1px solid #a78bfa;
+  overflow: auto;
+  border: 1px solid var(--accent,#a78bfa);
   border-radius: 1rem;
-  background: #13162a;
-  color: #f4f0ff;
+  background: var(--panel,#13162a);
+  color: var(--ink,#f4f0ff);
 }
 
 .product-account::backdrop { background: #090b18d9; }

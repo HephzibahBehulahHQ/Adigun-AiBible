@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from '../private-owner.ts';
 import { emptyFamilyArchive, validateFamilyState, verifyFamilyState } from './model.ts';
 import type { FamilyState } from './model';
 
@@ -15,7 +16,7 @@ function openDatabase(): Promise<IDBDatabase> {
   if (!opening) {
     opening = new Promise<IDBDatabase>((resolve, reject) => {
       if (typeof indexedDB === 'undefined') { reject(new Error('Private device storage is unavailable in this browser.')); return; }
-      const request = indexedDB.open(DATABASE, 1);
+      const request = indexedDB.open(privateDatabaseName(DATABASE), 1);
       let rejected = false;
       const fail = (message: string) => { rejected = true; reject(new Error(message)); };
       request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('archive')) request.result.createObjectStore('archive'); };
@@ -38,7 +39,7 @@ export async function loadFamilyArchive(): Promise<FamilyState> {
   const state = await new Promise<FamilyState>((resolve, reject) => {
     let result: FamilyState;
     let failure: unknown;
-    const tx = db.transaction('archive', 'readonly');
+    const tx = privateTransaction(db,'archive', 'readonly');
     const request = tx.objectStore('archive').get('family');
     request.onsuccess = () => {
       try { result = request.result === undefined ? emptyFamilyArchive() : validateFamilyState(request.result); }
@@ -58,7 +59,7 @@ export async function saveFamilyArchive(value: FamilyState, expectedRevision: nu
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
     let failure: unknown;
-    const tx = db.transaction('archive', 'readwrite');
+    const tx = privateTransaction(db,'archive', 'readwrite');
     const store = tx.objectStore('archive');
     const read = store.get('family');
     read.onsuccess = () => {

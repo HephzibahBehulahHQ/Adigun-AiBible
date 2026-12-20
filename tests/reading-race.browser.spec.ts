@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page, type Route } from '@playwright/test';
+import { expect, test, verifiedOwnerDatabaseName, type Page, type Route } from './fixtures/verified-owner';
 import type { ReadingSessionState, SavedPassage } from '../src/reading-session/model';
 
 type BookFixture = { name: string; chapters: { number: number; verses: { number: number; text: string }[] }[] };
 type RaceProbe = { documentId: string; readingWrites: number; genesisBodiesConsumed: number };
 declare global { interface Window { readingRaceProbe: RaceProbe } }
 
-const databaseName = 'adigun-aibible-reading-session';
+const databaseName = verifiedOwnerDatabaseName('adigun-aibible-reading-session');
 const editionId = 'eng-bsb';
 const genesisRequest = '**/data/editions/eng-bsb/books/GEN.json';
 const canonicalGenesis = readFileSync(new URL('../data/editions/eng-bsb/books/GEN.json', import.meta.url), 'utf8');
@@ -73,13 +73,13 @@ async function openSessionPanel(page: Page) {
 }
 
 test('an abandoned study-tab load cannot write or navigate after a different reader session opens', async ({ page }) => {
-  await page.addInitScript((expectedGenesis: string) => {
+  await page.addInitScript(({expectedGenesis,ownedDatabase}: {expectedGenesis:string;ownedDatabase:string}) => {
     const probe: RaceProbe = { documentId: crypto.randomUUID(), readingWrites: 0, genesisBodiesConsumed: 0 };
     window.readingRaceProbe = probe;
     const transaction = IDBDatabase.prototype.transaction;
     IDBDatabase.prototype.transaction = function (this: IDBDatabase, ...args: Parameters<IDBDatabase['transaction']>) {
       const result = transaction.apply(this, args);
-      if (this.name === 'adigun-aibible-reading-session' && result.mode === 'readwrite') probe.readingWrites++;
+      if (this.name === ownedDatabase && result.mode === 'readwrite') probe.readingWrites++;
       return result;
     };
     const parse = JSON.parse;
@@ -99,8 +99,11 @@ test('an abandoned study-tab load cannot write or navigate after a different rea
       channel.port2.postMessage(null);
       return value;
     };
-  }, canonicalGenesis);
+  }, {expectedGenesis:canonicalGenesis,ownedDatabase:databaseName});
 
+  // Establish the fixture actor before seeding private state on the public home surface.
+  await page.goto('#/read/JHN/3?verse=16&edition=eng-bsb');
+  await expect(page.getByRole('heading',{name:'John 3',exact:true})).toBeVisible();
   await page.goto('#/home/JHN/3?verse=16&edition=eng-bsb');
   await page.getByRole('button',{name:'Native source preview',exact:true}).click();
   await expect(page.locator('.home-page')).toBeVisible();

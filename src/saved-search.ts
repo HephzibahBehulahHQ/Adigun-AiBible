@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from './private-owner.ts';
 export interface SavedSearch {
   id: string;
   name: string;
@@ -51,7 +52,7 @@ function openDatabase():Promise<IDBDatabase> {
   if(typeof indexedDB==='undefined') return Promise.reject(new Error('Private saved-search storage is unavailable.'));
   if(!opening) {
     const pending = new Promise<IDBDatabase>((resolve,reject)=>{
-      const request=indexedDB.open(databaseName,1);
+      const request=indexedDB.open(privateDatabaseName(databaseName),1);
       request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('searches'))request.result.createObjectStore('searches');};
       request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>db.close();resolve(db);};
       request.onerror=()=>reject(new Error('Could not open saved-search storage.'));
@@ -63,14 +64,14 @@ function openDatabase():Promise<IDBDatabase> {
 }
 export async function loadSavedSearches():Promise<SavedSearch[]> {
   const db=await openDatabase();
-  return new Promise((resolve,reject)=>{const request=db.transaction('searches','readonly').objectStore('searches').get('private');
+  return new Promise((resolve,reject)=>{const request=privateTransaction(db,'searches','readonly').objectStore('searches').get('private');
     request.onsuccess=()=>{try{resolve(request.result===undefined?[]:validateSavedSearches(request.result));}catch(error){reject(error);}};
     request.onerror=()=>reject(new Error('Could not read saved searches; existing records were not changed.'));
   });
 }
 export async function persistSavedSearches(items:SavedSearch[]):Promise<void> {
   const valid=validateSavedSearches(items),db=await openDatabase();
-  return new Promise((resolve,reject)=>{const tx=db.transaction('searches','readwrite');tx.objectStore('searches').put(valid,'private');
+  return new Promise((resolve,reject)=>{const tx=privateTransaction(db,'searches','readwrite');tx.objectStore('searches').put(valid,'private');
     tx.oncomplete=()=>resolve();tx.onerror=()=>reject(new Error('Saved searches were not written; storage may be full.'));
     tx.onabort=()=>reject(new Error('Saving saved searches was interrupted.'));
   });

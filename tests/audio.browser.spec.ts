@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures/verified-owner';
 
 interface FixtureUtterance {
   text: string; voice: { name: string; lang: string } | null; lang: string; rate: number;

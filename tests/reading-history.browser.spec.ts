@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './fixtures/verified-owner';
 import type { ReadingSessionState } from '../src/reading-session/model';
 
 type EditionId = 'eng-web' | 'eng-bsb';

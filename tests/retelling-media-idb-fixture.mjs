@@ -1,3 +1,4 @@
+import{ownerAwareIndexedDBFixture}from'./fixtures/idb-owner-contract.mjs';
 // Transaction-focused IndexedDB fixture: serialized requests, atomic commit/rollback and additive versions.
 export function fixture(initial, originals = []) {
   const stores = new Map([['workspace',new Map(initial === undefined ? [] : [['personal',structuredClone(initial)]])]]);
@@ -45,7 +46,7 @@ export function fixture(initial, originals = []) {
     if(options.blocked){request.onblocked?.();return;}
     request.result=db;if(requestedVersion>version){version=requestedVersion;request.onupgradeneeded?.();}request.onsuccess?.();
   });return request;}};
-  Object.defineProperty(globalThis,'indexedDB',{value:api,configurable:true,writable:true});
+  Object.defineProperty(globalThis,'indexedDB',{value:ownerAwareIndexedDBFixture(api),configurable:true,writable:true});
   return {options,finish,openedNames,openedVersions,whenHeld:()=>active?.mode==='readwrite'&&!active.ops.length&&active.draft?Promise.resolve():new Promise(resolve=>held.push(resolve)),stored:()=>structuredClone(stores.get('workspace').get('personal')),media:()=>structuredClone([...(stores.get('retelling-audio')?.values()||[])]),
     corruptMedia:file=>stores.get('retelling-audio').set(file.recording.id,file),version:()=>version,
     dispose:()=>{db.onversionchange?.();delete globalThis.indexedDB;}};

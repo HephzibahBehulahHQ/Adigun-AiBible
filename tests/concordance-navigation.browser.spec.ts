@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 
 test('tool directory and keyboard commands preserve the complete passage when opening concordance', async ({ page }) => {
   const query = 'JHN/3?verse=16&end=18&edition=eng-bsb';

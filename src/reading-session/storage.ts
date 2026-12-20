@@ -1,3 +1,4 @@
+import {privateDatabaseName,privateTransaction} from '../private-owner.ts';
 import { emptyReadingSession, validateReadingSession } from './model.ts';
 import type { ReadingSessionState } from './model';
 
@@ -22,7 +23,7 @@ let opening: Promise<IDBDatabase> | undefined;
 function database(): Promise<IDBDatabase> {
   if (!opening) opening = new Promise<IDBDatabase>((resolve, reject) => {
     if (typeof indexedDB === 'undefined') { reject(new Error('Reading session storage is unavailable in this browser.')); return; }
-    const request = indexedDB.open('adigun-aibible-reading-session', 1);
+    const request = indexedDB.open(privateDatabaseName('adigun-aibible-reading-session'), 1);
     let failed = false;
     const fail = (message: string) => { failed = true; reject(new Error(message)); };
     request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('sessions')) request.result.createObjectStore('sessions'); };
@@ -42,7 +43,7 @@ export async function loadReadingSession(): Promise<ReadingSessionState> {
   const db = await database();
   return new Promise((resolve, reject) => {
     let result: ReadingSessionState, failure: unknown;
-    const tx = db.transaction('sessions', 'readonly'), read = tx.objectStore('sessions').get('private');
+    const tx = privateTransaction(db,'sessions', 'readonly'), read = tx.objectStore('sessions').get('private');
     read.onsuccess = () => {
       try { result = read.result === undefined ? emptyReadingSession() : validateReadingSession(read.result); }
       catch { failure = new DamagedReadingSessionError(read.result); tx.abort(); }
@@ -59,7 +60,7 @@ export async function saveReadingSession(state: ReadingSessionState, expectedRev
   assertCurrent(guard);
   return new Promise((resolve, reject) => {
     let failure: unknown;
-    const tx = db.transaction('sessions', 'readwrite'), store = tx.objectStore('sessions'), read = store.get('private');
+    const tx = privateTransaction(db,'sessions', 'readwrite'), store = tx.objectStore('sessions'), read = store.get('private');
     const cancel = () => { failure = new ReadingSessionCancelledError(); try { tx.abort(); } catch { /* An already committed transaction cannot be reopened. */ } };
     guard.signal?.addEventListener('abort', cancel, { once: true });
     const cleanup = () => guard.signal?.removeEventListener('abort', cancel);
@@ -85,7 +86,7 @@ export async function resetDamagedReadingSession(expectedBackup: string | null, 
   return new Promise((resolve, reject) => {
     let failure: unknown;
     const next = { ...emptyReadingSession(), revision: Date.now() };
-    const tx = db.transaction('sessions', 'readwrite'), store = tx.objectStore('sessions'), read = store.get('private');
+    const tx = privateTransaction(db,'sessions', 'readwrite'), store = tx.objectStore('sessions'), read = store.get('private');
     const cancel = () => { failure = new ReadingSessionCancelledError(); try { tx.abort(); } catch { /* Transaction already ended. */ } };
     guard.signal?.addEventListener('abort', cancel, { once: true });
     const cleanup = () => guard.signal?.removeEventListener('abort', cancel);

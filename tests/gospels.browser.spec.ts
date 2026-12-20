@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Book, Manifest } from '../src/types';

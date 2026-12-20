@@ -39,6 +39,8 @@ test("product registration and every sign-in require email OTP before releasing 
   let account;
   let sent = 0;
   const mocked = mock.method(globalThis, "fetch", async (url, init) => {
+    if(url.pathname==='/auth/v1/user')return Response.json({id:'11111111-1111-4111-8111-111111111111',email,email_confirmed_at:'now',is_anonymous:false});
+    if(url.pathname.endsWith('_has_verified_product_session')||url.pathname.endsWith('_revoke_product_session')){assert.equal(init.headers.Authorization,'Bearer auth-access');return Response.json(true)}
     const payload = JSON.parse(init.body);
     if (url.pathname === "/auth/v1/otp") {
       assert.equal(url.searchParams.get("redirect_to"), origin);
@@ -52,8 +54,8 @@ test("product registration and every sign-in require email OTP before releasing 
       if (payload.token !== "123456") return Response.json({}, { status: 403 });
       return Response.json({
         access_token: "auth-access",
-        refresh_token: "auth-refresh",
-        user: { id: "test", email, email_confirmed_at: "2026-11-22" },
+        refresh_token: "auth-refresh",expires_in:3600,
+        user: { id: "11111111-1111-4111-8111-111111111111", email, email_confirmed_at: "2026-11-22" },
       });
     }
     assert.equal(init.headers["Content-Profile"], "public");
@@ -113,12 +115,9 @@ test("product registration and every sign-in require email OTP before releasing 
     assert.deepEqual(await login.json(), { step: "verify" });
     assert.equal(sent, 2);
     const signedIn = await verify(cookieFrom(login));
-    assert.equal(signedIn.headers.get("Cache-Control"), "no-store");
+    assert.equal(signedIn.headers.get("Cache-Control"), "private, no-store");
     assert.match(signedIn.headers.get("Set-Cookie"), /Max-Age=0/);
-    assert.deepEqual(await signedIn.json(), {
-      step: "signed-in",
-      remainingMs: 28_800_000,
-    });
+    const identity=await signedIn.json();assert.equal(identity.step,'signed-in');assert.equal(identity.userID,'11111111-1111-4111-8111-111111111111');assert.match(identity.identityEpoch,/^[a-f0-9-]{36}$/i);assert.ok(identity.remainingMs>0&&identity.remainingMs<=3600000);assert.equal(JSON.stringify(identity).includes('auth-access'),false);
     const sessionCookie = signedIn.headers.getSetCookie()[1].split(";")[0];
     assert.match(sessionCookie, /^__Host-adigunaibible-session=/);
     assert.equal((await (await post({ step: "guest" }, sessionCookie)).json()).step, "signed-in");
@@ -148,7 +147,7 @@ test("guest cookies retain one immutable four-minute deadline without Supabase",
   const clock = mock.method(Date, "now", () => now);
   try {
     const opened = await post({ step: "guest", allowStart: true });
-    assert.equal(opened.headers.get("Cache-Control"), "no-store");
+    assert.equal(opened.headers.get("Cache-Control"), "private, no-store");
     assert.match(
       opened.headers.get("Set-Cookie"),
       /^__Host-adigunaibible-trial=.*; Secure; HttpOnly; SameSite=Lax$/,
@@ -198,3 +197,8 @@ test('private AI POST rejects anonymous and expired leases before invoking any A
   assert.equal((await productWorker.fetch(request(trial),bindings,{})).status,401);assert.equal(calls,0);
  }finally{clock.mock.restore();}
 });
+
+async function storedSession(data,legacy=false){const bytes=new TextEncoder();const digest=await crypto.subtle.digest('SHA-256',bytes.encode('adigunaibible:challenge:'+env.ACCOUNT_SECRET));const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes.encode(JSON.stringify(data)));const hex=x=>[...new Uint8Array(x)].map(n=>n.toString(16).padStart(2,'0')).join('');const compact=x=>Buffer.from(x).toString('base64url');return'__Host-adigunaibible-session='+(legacy?hex(iv)+'.'+hex(cipher):'v2.'+compact(iv)+'.'+compact(cipher))}
+test('session restore revalidates stable owner and provider binding without returning credentials',async()=>{const A='11111111-1111-4111-8111-111111111111';const saved=await storedSession({kind:'session',userID:A,accessToken:'private-provider-token',identityEpoch:'epoch-A',expiresAt:Date.now()+3600000});let owner=A,allowed=true,failed=false;const p=mock.method(globalThis,'fetch',async url=>url.pathname==='/auth/v1/user'?failed?new Response(null,{status:503}):Response.json({id:owner,email,email_confirmed_at:'now'}):Response.json(allowed));try{const current=await(await post({step:'guest',userID:'not-authority'},saved)).json();assert.equal(current.userID,A);assert.equal(current.identityEpoch,'epoch-A');assert.equal(JSON.stringify(current).includes('private-provider-token'),false);allowed=false;assert.equal((await(await post({step:'guest'},saved)).json()).step,'guest');allowed=true;owner='22222222-2222-4222-8222-222222222222';assert.equal((await(await post({step:'guest'},saved)).json()).step,'guest');failed=true;assert.equal((await post({step:'guest'},saved)).status,503)}finally{p.mock.restore()}});
+test('false RPC result and ownerless legacy session never claim confirmed remote signout',async()=>{const old=await storedSession({kind:'session',expiresAt:Date.now()+3600000},true);const legacy=await post({step:'sign-out'},old);assert.equal((await legacy.json()).remoteRevocationConfirmed,false);const saved=await storedSession({kind:'session',userID:'11111111-1111-4111-8111-111111111111',accessToken:'token',identityEpoch:'A',expiresAt:Date.now()+3600000});const p=mock.method(globalThis,'fetch',async()=>Response.json(false));try{const result=await post({step:'sign-out'},saved);assert.equal((await result.json()).remoteRevocationConfirmed,false);assert.match(result.headers.get('Set-Cookie'),/Max-Age=0/)}finally{p.mock.restore()}});
+test('oversized bodies cancel the stream before JSON/provider work',async()=>{let cancelled=false;const stream=new ReadableStream({start(controller){controller.enqueue(new Uint8Array(5000))},cancel(){cancelled=true}});const request=new Request(origin+'/api/account',{method:'POST',duplex:'half',headers:{Origin:origin,'Content-Type':'application/json'},body:stream});const result=await worker.fetch(request,env);assert.equal(result.status,413);assert.equal(cancelled,true)});

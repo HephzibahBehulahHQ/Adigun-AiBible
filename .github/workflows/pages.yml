@@ -140,6 +140,10 @@ jobs:
         run: test -s dist/.well-known/hb-product.json
       - name: Confirm the artifact belongs to this revision
         run: node --input-type=module -e 'import fs from "node:fs"; const receipt = JSON.parse(fs.readFileSync("dist/build-info.json")); if (receipt.sourceCommit !== process.env.GITHUB_SHA) throw new Error("Release artifact commit mismatch.")'
+      - name: Reject a stale production source before publishing
+        run: |
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+          test "$current" = "$GITHUB_SHA"
       - name: Publish the verified Cloudflare Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
