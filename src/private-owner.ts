@@ -4,15 +4,16 @@ interface Scope {owner:string;epoch:string;current:boolean}
 const pageOwner='guest-page-'+crypto.randomUUID();let scope:Scope={owner:pageOwner,epoch:pageOwner,current:true};let initialized=false,version=0,reloading=false,conflict=false,guestDirty=false,denied=false;
 const transactions=new Set<IDBTransaction>();const databases=new Set<IDBDatabase>();
 export function privateOwnerVersion(){return version}
+export function privateOwnerIdentity(){return scope.current&&!scope.owner.startsWith('guest-page-')?{userID:scope.owner,identityEpoch:scope.epoch,version}:null}
 export function privateOwnerRefreshAllowed(){return !reloading&&!conflict}
-export function suspendPrivateOwner(){version++;scope.current=false;for(const transaction of transactions)try{transaction.abort()}catch{}transactions.clear();if(typeof document!=='undefined')document.getElementById('root')?.setAttribute('data-private-owner-pending','');}
+export function suspendPrivateOwner(){version++;scope.current=false;for(const transaction of transactions)try{transaction.abort()}catch{}transactions.clear();if(typeof document!=='undefined'){document.getElementById('root')?.setAttribute('data-private-owner-pending','');document.dispatchEvent?.(new Event('aibible:private-suspended'));}}
 function eraseSurface(){document.getElementById('root')?.replaceChildren();for(const db of databases)db.close();databases.clear()}
 const denyKey='adigunaibible:logout-deny';const denyCookie='__Host-adigunaibible-local-signout';
 const peers=typeof window!=='undefined'&&typeof BroadcastChannel!=='undefined'?new BroadcastChannel('adigunaibible-owner-lifecycle'):undefined;
 function heldDeny(){try{if(sessionStorage.getItem(denyKey)==='1')return true}catch{}return typeof document!=='undefined'&&typeof document.cookie==='string'&&document.cookie.split(';').some(value=>value.trim()===denyCookie+'=1')}
 function retainDeny(){let durable=false;try{sessionStorage.setItem(denyKey,'1');durable=sessionStorage.getItem(denyKey)==='1'}catch{}try{document.cookie=denyCookie+'=1; Path=/; Secure; SameSite=Strict; Max-Age=31536000';durable=heldDeny()||durable}catch{}return durable}
 function clearHeldDeny(){try{sessionStorage.removeItem(denyKey)}catch{}try{document.cookie=denyCookie+'=; Path=/; Secure; SameSite=Strict; Max-Age=0'}catch{}}
-export function denyPrivateOwner(){denied=true;conflict=true;guestDirty=false;suspendPrivateOwner();eraseSurface();let durable=retainDeny();try{localStorage.setItem('adigunaibible:active-owner',JSON.stringify({owner:'signed-out',epoch:crypto.randomUUID()}));durable=true}catch{}try{peers?.postMessage({kind:'signed-out'})}catch{}return durable}
+export function denyPrivateOwner(){denied=true;conflict=true;guestDirty=false;suspendPrivateOwner();document.dispatchEvent?.(new Event('aibible:private-signed-out'));eraseSurface();let durable=retainDeny();try{localStorage.setItem('adigunaibible:active-owner',JSON.stringify({owner:'signed-out',epoch:crypto.randomUUID()}));durable=true}catch{}try{peers?.postMessage({kind:'signed-out'})}catch{}return durable}
 if(peers)peers.onmessage=event=>{if(event.data?.kind!=='signed-out')return;denied=true;conflict=true;guestDirty=false;suspendPrivateOwner();eraseSurface();retainDeny();document.dispatchEvent(new Event('aibible:owner-denied'))};
 export function installPrivateOwner(result:Result,explicit=false):boolean{
  const signed=result.step==='signed-in';if(signed&&!explicit&&heldDeny()){denied=true;conflict=true;suspendPrivateOwner();eraseSurface();return false}if(signed&&(!/^[a-f0-9-]{36}$/i.test(result.userID||'')||!result.identityEpoch||!(Number(result.remainingMs)>0)))throw Error('Verified owner unavailable');
@@ -25,7 +26,7 @@ export function installPrivateOwner(result:Result,explicit=false):boolean{
   if(!result.localOnly)localStorage.setItem('adigunaibible:active-owner',JSON.stringify({owner:signed?owner:'guest',epoch:signed?epoch:'guest'}));if(signed&&explicit)clearHeldDeny();
  }catch{suspendPrivateOwner();throw Error('Private browser storage unavailable')}
  const changed=denied||initialized&&(scope.owner!==owner||scope.epoch!==epoch)&&!(explicit&&signed&&scope.owner===owner);if(changed){conflict=false;guestDirty=false;reloading=true;suspendPrivateOwner();eraseSurface();location.reload();return false}
- scope={owner,epoch,current:true};initialized=true;conflict=false;document.getElementById('root')?.removeAttribute('data-private-owner-pending');return true;
+ scope={owner,epoch,current:true};initialized=true;conflict=false;document.getElementById('root')?.removeAttribute('data-private-owner-pending');document.dispatchEvent?.(new Event('aibible:private-ready'));return true;
 }
 export function privateKey(key:string){if(!scope.current)throw Error('Verify your account before reopening private work.');return'adigunaibible:'+scope.owner+':'+key}
 export function privateDatabaseName(base:string){return privateKey(base)}

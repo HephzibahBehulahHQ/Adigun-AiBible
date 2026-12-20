@@ -6,11 +6,12 @@ preview_urls = false
 
 [vars]
 PRODUCT_ACCOUNT_PREFIX = "adigunaibible_preview"
+PRIVATE_PROJECTS_ENABLED = "false"
 
 [assets]
 directory = "dist"
 binding = "ASSETS"
-run_worker_first = ["/api/account", "/api/reader-translation"]
+run_worker_first = ["/api/account", "/api/account/*", "/api/private/*", "/api/projects", "/api/projects/*", "/api/reader-translation"]
 
 [ai]
 binding = "AI"
@@ -33,11 +34,12 @@ routes = [{ pattern = "adigun-aibible.hephzibahbehulah.com/*", zone_name = "heph
 
 [env.production.vars]
 PRODUCT_ACCOUNT_PREFIX = "adigunaibible"
+PRIVATE_PROJECTS_ENABLED = "false"
 
 [env.production.assets]
 directory = "dist"
 binding = "ASSETS"
-run_worker_first = ["/api/account", "/api/reader-translation"]
+run_worker_first = ["/api/account", "/api/account/*", "/api/private/*", "/api/projects", "/api/projects/*", "/api/reader-translation"]
 
 [env.production.ai]
 binding = "AI"

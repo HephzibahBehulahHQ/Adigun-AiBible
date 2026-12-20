@@ -5,5 +5,6 @@ const pcm=['AdigunAiBible account','Action','Sign in','Create account','Reset pa
 en.push('Save or export guest work before changing accounts. Continue?');de.push('Speichern oder exportieren Sie Gastarbeit vor einem Kontowechsel. Fortfahren?');yo.push('Fi iṣẹ́ àlejò pamọ́ tàbí gbé e jáde ṣáájú ìyípadà àkọọ́lẹ̀. Tẹ̀síwájú?');pcm.push('Save or export guest work before you change account. Continue?');
 en.push('Signed out in this browser. Remote session revocation could not be confirmed.');de.push('In diesem Browser abgemeldet. Die Serversitzungssperre konnte nicht bestätigt werden.');yo.push('A ti jáde nínú aṣàwákiri yìí. A kò lè jẹ́rìí pípa ìwọlé sáfà.');pcm.push('You don sign out for this browser. We no fit confirm remote session revocation.');
 en.push('Retry sign out');de.push('Abmeldung erneut versuchen');yo.push('Tún gbìyànjú láti jáde');pcm.push('Try sign out again');
+en.push('Profile & projects');de.push('Profil und Projekte');yo.push('Àkọsílẹ̀ àti àwọn iṣẹ́');pcm.push('Profile and projects');
 export const accountCopy=Object.freeze(Object.fromEntries(en.map((text,index)=>[text,{de:de[index],yo:yo[index],pcm:pcm[index]}])));
 export function accountText(text,locale){return accountCopy[text]?.[locale]||text}
