@@ -1,0 +1,24 @@
+name: Validate private profile and study projects
+on:
+  pull_request:
+    paths:
+      - cloudflare/**
+      - src/private-*.ts
+      - src/named-study-*.ts
+      - supabase/**
+      - tests/private-workspace*
+      - scripts/test-private-workspace-sql.py
+      - .github/workflows/private-workspace.yml
+permissions:
+  contents: read
+jobs:
+  isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - run: node --test tests/private-workspace-worker.test.mjs
+      - run: python3 scripts/test-private-workspace-sql.py

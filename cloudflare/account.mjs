@@ -353,3 +353,6 @@ async function checkedSession(request,env){
 export async function activeProductAccess(request,env){
  if(!env.ACCOUNT_SECRET)return null;const session=await checkedSession(request,env);if(session)return{kind:'session',expiresAt:session.expiresAt,userID:session.userID,identityEpoch:session.identityEpoch};const trial=await open(env,readCookie(request,guestCookieName));return trial?.kind==='guest'&&Number.isSafeInteger(trial.expiresAt)&&trial.expiresAt>Date.now()?{kind:'guest',expiresAt:trial.expiresAt}:null;
 }
+
+// Server-module use only. Never serialize this token-bearing object to a client.
+export const verifiedProductSession = checkedSession;

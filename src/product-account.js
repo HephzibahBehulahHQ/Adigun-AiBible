@@ -66,6 +66,10 @@ export function mountProductAccount({ gateWorkspace }) {
   const close = find("[data-close]");
   const signout = find("[data-signout]");
   const restart = find("[data-restart]");
+  const profileButton=document.createElement('button');profileButton.type='button';profileButton.textContent='Profile & projects';profileButton.hidden=true;find('.product-account-actions').append(profileButton);
+  profileButton.addEventListener('click',()=>{dialog.close();document.dispatchEvent(new Event('aibible:open-profile'))});
+  document.addEventListener('aibible:private-suspended',()=>{profileButton.disabled=true});
+  document.addEventListener('aibible:private-ready',()=>{profileButton.disabled=!privateOwnerHasAccount()});
   let timer;
   let trialAvailable = true;
   let signedIn = false;
@@ -108,7 +112,7 @@ export function mountProductAccount({ gateWorkspace }) {
   }
 
   function showAccount() {
-    form.hidden = signedIn;
+    form.hidden = signedIn;profileButton.hidden=!signedIn;profileButton.disabled=!signedIn||!privateOwnerCurrent();
     signout.hidden = !signedIn&&!logoutPending;
     signout.textContent=logoutPending?'Retry sign out':'Sign out';
     guest.hidden = !trialAvailable || !workspace.inert;
