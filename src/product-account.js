@@ -183,6 +183,7 @@ export function mountProductAccount({ gateWorkspace }) {
     if (!verifying) void refreshAccess();
   });
   window.addEventListener('storage',event=>{if(event.key==='adigunaibible:active-owner'){email.value='';password.value='';code.value='';}});
+  document.addEventListener('aibible:owner-denied',()=>{clearTimeout(timer);signedIn=false;expiresAt=0;trialAvailable=false;logoutPending=true;workspace.inert=true;email.value='';setVerification(false);message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';showAccount();displayClock()});
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
