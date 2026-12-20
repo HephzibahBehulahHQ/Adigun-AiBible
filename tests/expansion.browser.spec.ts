@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 import { readFileSync } from 'node:fs';
 const john=JSON.parse(readFileSync(new URL('../data/books/JHN.json',import.meta.url),'utf8'));
 const verse:string=john.chapters.find((chapter:{number:number})=>chapter.number===3).verses.find((row:{number:number})=>row.number===16).text;

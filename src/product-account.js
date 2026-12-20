@@ -1,16 +1,16 @@
 import {accountCopy,accountText} from './account-copy.mjs';
-import {installPrivateOwner,suspendPrivateOwner,privateOwnerVersion,privateOwnerRefreshAllowed,privateGuestHasDraft,acknowledgeGuestTransition,privateOwnerHasAccount,denyPrivateOwner} from './private-owner.ts';
+import {installPrivateOwner,suspendPrivateOwner,privateOwnerVersion,privateOwnerRefreshAllowed,privateGuestHasDraft,acknowledgeGuestTransition,privateOwnerHasAccount,denyPrivateOwner,privateOwnerCurrent} from './private-owner.ts';
 import "./product-account.css";
 import {isProductWorkspace,remainingLease} from "./product-access-policy.mjs";
 
-async function accountRequest(data) {
+async function accountRequest(data,isCurrent) {
   const ticket=privateOwnerVersion();const response = await fetch("/api/account", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
   const result = await response.json();
-  if(ticket!==privateOwnerVersion())throw Error('account-changed');
+  if(isCurrent?!isCurrent():ticket!==privateOwnerVersion())throw Error('account-changed');
   if (!response.ok) throw new Error(result.error);
   return result;
 }
@@ -73,6 +73,17 @@ export function mountProductAccount({ gateWorkspace }) {
   let expiresAt = 0;
   let pendingAccess = null;
   let logoutPending=false;
+  let authGeneration=0,authBusy=false;
+  async function authenticationRequest(data){
+    const attempt=++authGeneration;authBusy=true;
+    try{return await accountRequest(data,()=>attempt===authGeneration)}finally{
+      if(attempt===authGeneration){
+        authBusy=false;
+        // Resume only this page's guest work within its original lease, never an account cache.
+        if(!privateOwnerCurrent()&&!privateOwnerHasAccount()&&privateOwnerRefreshAllowed()&&(!workspaceRoute()||remainingLease(expiresAt)>0))installPrivateOwner({step:'guest',remainingMs:remainingLease(expiresAt),localOnly:true});
+      }
+    }
+  }
   // Offline display continuity only: this marker never authorises a server operation.
   const leaseKey = "adigunaibible.last-verified-ui-lease.v1";
   const workspaceRoute=()=>gateWorkspace&&isProductWorkspace(location.hash);
@@ -151,25 +162,29 @@ export function mountProductAccount({ gateWorkspace }) {
     password.autocomplete = mode.value === "sign-in" ? "current-password" : "new-password";
   });
   function refreshAccess(allowStart=false) {
+    if(verifying||authBusy||logoutPending)return Promise.resolve();
     if(pendingAccess)return pendingAccess;
-    const started=Date.now();suspendPrivateOwner();const ticket=privateOwnerVersion();
+    const started=Date.now(),authStamp=authGeneration;suspendPrivateOwner();const ticket=privateOwnerVersion();
     pendingAccess=accountRequest({step:"guest",allowStart:allowStart&&workspaceRoute()}).then(result=>{
-      if(ticket!==privateOwnerVersion())return;
+      if(ticket!==privateOwnerVersion()||authStamp!==authGeneration)return;
       // Subtract request time so network latency cannot lengthen a server lease.
       updateAccess({...result,remainingMs:Math.max(0,(Number(result.remainingMs)||0)-(Date.now()-started))},false);if(result.challengePending&&!signedIn){mode.value=result.mode;setVerification(true);message.textContent='Your existing email-code step is still open.';showAccount();}
     },()=>{
-      if(ticket!==privateOwnerVersion())return;
+      if(ticket!==privateOwnerVersion()||authStamp!==authGeneration)return;
       const guestRemaining=!signedIn?remainingLease(expiresAt):0;if(guestRemaining>0){updateAccess({step:'guest',remainingMs:guestRemaining},false);return}
       installPrivateOwner({step:'guest',remainingMs:0,localOnly:true});signedIn=false;expiresAt=0;
       workspace.inert=workspaceRoute();
       message.textContent="Account service unavailable. Connect to verify access or sign in.";
       if(workspace.inert)showAccount();
-    }).finally(()=>{pendingAccess=null;if(ticket!==privateOwnerVersion()&&!document.hidden&&privateOwnerRefreshAllowed())queueMicrotask(()=>refreshAccess(false));});
+    }).finally(()=>{pendingAccess=null;if(authStamp===authGeneration&&ticket!==privateOwnerVersion()&&!document.hidden&&privateOwnerRefreshAllowed())queueMicrotask(()=>refreshAccess(false));});
     return pendingAccess;
   }
   function enterRoute(){
     if(!workspaceRoute()){workspace.inert=false;if(dialog.open&&!verifying)dialog.close();displayClock();return;}
     workspace.inert=!signedIn&&remainingLease(expiresAt)<=0;
+    // Ordinary same-document navigation retains the verified current lease.
+    // Foreground/BFCache/account changes still suspend and revalidate separately.
+    if(privateOwnerCurrent()&&privateOwnerHasAccount()===signedIn&&remainingLease(expiresAt)>0){displayClock();return}
     void refreshAccess(true);
   }
   window.addEventListener('hashchange',enterRoute);
@@ -182,14 +197,14 @@ export function mountProductAccount({ gateWorkspace }) {
     showAccount();
     if (!verifying) void refreshAccess();
   });
-  window.addEventListener('storage',event=>{if(event.key==='adigunaibible:active-owner'){email.value='';password.value='';code.value='';}});
-  document.addEventListener('aibible:owner-denied',()=>{clearTimeout(timer);signedIn=false;expiresAt=0;trialAvailable=false;logoutPending=true;workspace.inert=true;email.value='';setVerification(false);message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';showAccount();displayClock()});
+  window.addEventListener('storage',event=>{if(event.key==='adigunaibible:active-owner'){authGeneration++;authBusy=false;email.value='';setVerification(false);}});
+  document.addEventListener('aibible:owner-denied',()=>{authGeneration++;authBusy=false;clearTimeout(timer);signedIn=false;expiresAt=0;trialAvailable=false;logoutPending=true;workspace.inert=true;email.value='';setVerification(false);message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';showAccount();displayClock()});
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
   });
   restart.addEventListener("click", () => {
-    setVerification(false);
+    authGeneration++;authBusy=false;setVerification(false);
     message.textContent = "";
     email.focus();
   });
@@ -203,7 +218,7 @@ export function mountProductAccount({ gateWorkspace }) {
   signout.addEventListener("click", () => run(signout, async () => {
     if(!confirm(accountText('Save or export any unfinished work before signing out. Continue and close this workspace?',document.documentElement.lang)))return;
     // Deny locally and notify peer tabs before any network can stall or fail.
-    clearTimeout(timer);signedIn=false;expiresAt=0;trialAvailable=false;logoutPending=true;workspace.inert=true;
+    authGeneration++;authBusy=false;clearTimeout(timer);signedIn=false;expiresAt=0;trialAvailable=false;logoutPending=true;workspace.inert=true;
     email.value='';setVerification(false);denyPrivateOwner();showAccount();displayClock();
     message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';
     try{sessionStorage.setItem('adigunaibible.remote-signout-pending','1')}catch{}
@@ -216,12 +231,12 @@ export function mountProductAccount({ gateWorkspace }) {
     void run(submit, async () => {
       if (!verifying) {
         if(privateGuestHasDraft()&&!confirm(accountText('Save or export guest work before changing accounts. Continue?',document.documentElement.lang)))return;
-        await accountRequest({ step: "begin", mode: mode.value, email: email.value, password: password.value });
+        await authenticationRequest({ step: "begin", mode: mode.value, email: email.value, password: password.value });
         setVerification(true);
         message.textContent = "Enter the code sent to your email.";
         return;
       }
-      const result = await accountRequest({ step: "verify", code: code.value });
+      const result = await authenticationRequest({ step: "verify", code: code.value });
       setVerification(false);
       mode.value = "sign-in";
       mode.dispatchEvent(new Event("change"));

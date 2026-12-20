@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/verified-owner';
 import { readFileSync } from 'node:fs';
 
 const installed = JSON.parse(readFileSync(new URL('../data/editions/catalog.json', import.meta.url), 'utf8')).editions;
