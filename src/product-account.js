@@ -1,5 +1,5 @@
 import {accountCopy,accountText} from './account-copy.mjs';
-import {installPrivateOwner,suspendPrivateOwner,privateOwnerVersion,privateOwnerRefreshAllowed,privateGuestHasDraft,acknowledgeGuestTransition,privateOwnerHasAccount} from './private-owner.ts';
+import {installPrivateOwner,suspendPrivateOwner,privateOwnerVersion,privateOwnerRefreshAllowed,privateGuestHasDraft,acknowledgeGuestTransition,privateOwnerHasAccount,denyPrivateOwner} from './private-owner.ts';
 import "./product-account.css";
 import {isProductWorkspace,remainingLease} from "./product-access-policy.mjs";
 
@@ -72,6 +72,7 @@ export function mountProductAccount({ gateWorkspace }) {
   let verifying = false;
   let expiresAt = 0;
   let pendingAccess = null;
+  let logoutPending=false;
   // Offline display continuity only: this marker never authorises a server operation.
   const leaseKey = "adigunaibible.last-verified-ui-lease.v1";
   const workspaceRoute=()=>gateWorkspace&&isProductWorkspace(location.hash);
@@ -97,7 +98,8 @@ export function mountProductAccount({ gateWorkspace }) {
 
   function showAccount() {
     form.hidden = signedIn;
-    signout.hidden = !signedIn;
+    signout.hidden = !signedIn&&!logoutPending;
+    signout.textContent=logoutPending?'Retry sign out':'Sign out';
     guest.hidden = !trialAvailable || !workspace.inert;
     close.hidden = workspace.inert;
     if (!dialog.open) dialog.showModal();
@@ -195,13 +197,18 @@ export function mountProductAccount({ gateWorkspace }) {
     const result = await accountRequest({ step: "guest", allowStart: true });
     trialAvailable = false;
     if (!result.remainingMs) message.textContent = "Your guest trial ended. Sign in to continue.";
-    acknowledgeGuestTransition();updateAccess(result,true,true);
+    acknowledgeGuestTransition();updateAccess(result,true,result.step!=='signed-in');
   }));
   signout.addEventListener("click", () => run(signout, async () => {
     if(!confirm(accountText('Save or export any unfinished work before signing out. Continue and close this workspace?',document.documentElement.lang)))return;
-    suspendPrivateOwner();
-    const result=await accountRequest({ step: "sign-out" });if(result.remoteRevocationConfirmed!==true)try{sessionStorage.setItem('adigunaibible.remote-signout-pending','1')}catch{}
-    acknowledgeGuestTransition();updateAccess(await accountRequest({ step: "guest" }),true,true);
+    // Deny locally and notify peer tabs before any network can stall or fail.
+    clearTimeout(timer);signedIn=false;expiresAt=0;trialAvailable=false;logoutPending=true;workspace.inert=true;
+    email.value='';setVerification(false);denyPrivateOwner();showAccount();displayClock();
+    message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';
+    try{sessionStorage.setItem('adigunaibible.remote-signout-pending','1')}catch{}
+    let result;try{result=await accountRequest({step:'sign-out'})}catch{return}
+    if(result.remoteRevocationConfirmed===true){logoutPending=false;try{sessionStorage.removeItem('adigunaibible.remote-signout-pending')}catch{}acknowledgeGuestTransition();location.reload()}
+    else showAccount();
   }));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -218,6 +225,7 @@ export function mountProductAccount({ gateWorkspace }) {
       mode.value = "sign-in";
       mode.dispatchEvent(new Event("change"));
       if (result.step === "signed-in") {
+        logoutPending=false;try{sessionStorage.removeItem('adigunaibible.remote-signout-pending')}catch{}
         acknowledgeGuestTransition();
         if(!workspaceRoute())location.hash='/read/GEN/1';
         message.textContent = "";
@@ -229,7 +237,7 @@ export function mountProductAccount({ gateWorkspace }) {
       }
     });
   });
-  function showSignoutNotice(){try{if(sessionStorage.getItem('adigunaibible.remote-signout-pending')){sessionStorage.removeItem('adigunaibible.remote-signout-pending');message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';showAccount()}}catch{}}
+  function showSignoutNotice(){try{if(sessionStorage.getItem('adigunaibible.remote-signout-pending')){logoutPending=true;message.textContent='Signed out in this browser. Remote session revocation could not be confirmed.';showAccount()}}catch{}}
   if(gateWorkspace&&workspaceRoute()){enterRoute();return refreshAccess(false).then(showSignoutNotice)}
   installPrivateOwner({step:'guest',remainingMs:0,localOnly:true});showSignoutNotice();return Promise.resolve();
 }
