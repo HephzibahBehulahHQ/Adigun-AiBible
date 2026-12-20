@@ -211,7 +211,8 @@ export function mountProductAccount({ gateWorkspace }) {
   });
   guest.addEventListener("click", () => run(guest, async () => {
     if(privateOwnerHasAccount()&&!confirm(accountText('Save or export guest work before changing accounts. Continue?',document.documentElement.lang)))return;
-    const result = await accountRequest({ step: "guest", allowStart: true });
+    const authStamp=authGeneration;const result = await accountRequest({ step: "guest", allowStart: true });
+    if(authStamp!==authGeneration)return;
     trialAvailable = false;
     if (!result.remainingMs) message.textContent = "Your guest trial ended. Sign in to continue.";
     acknowledgeGuestTransition();updateAccess(result,true,result.step!=='signed-in');
