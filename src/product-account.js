@@ -188,6 +188,7 @@ export function mountProductAccount({ gateWorkspace }) {
     void refreshAccess(true);
   }
   window.addEventListener('hashchange',enterRoute);
+  window.addEventListener('pagehide',()=>{authGeneration++;authBusy=false;setVerification(false);});
   window.addEventListener('pageshow',()=>{if(workspaceRoute())void refreshAccess(true);});
   window.addEventListener('focus',()=>{if(workspaceRoute())void refreshAccess(true);});
   window.addEventListener('online',()=>{if(workspaceRoute())void refreshAccess(true);});
